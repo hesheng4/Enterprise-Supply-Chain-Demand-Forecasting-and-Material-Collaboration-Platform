@@ -115,7 +115,7 @@
     {
       "name": "S23 签收超收拦截 40921",
       "ok": true,
-      "detail": "http=409(exp 409) code=40921(exp 40921) msg=实收数量超过送货单行剩余数量，禁止超收（本行剩余 26，本次提交 36）"
+      "detail": "http=409(exp 409) code=40921(exp 40921) msg=实收数量超过送货单行剩余数量，禁止超收（本行剩余 24，本次提交 34）"
     },
     {
       "name": "S24 正常签收返回 stockSyncMode=ASYNC_MQ",
@@ -125,12 +125,12 @@
     {
       "name": "S25 相同 requestId 重复签收拦截 40903",
       "ok": true,
-      "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：requestId=SMK-RCV-8e35... 已处理过，重复提交已拒绝，库存未重复增加！"
+      "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：requestId=SMK-RCV-8dd5... 已处理过，重复提交已拒绝，库存未重复增加！"
     },
     {
       "name": "S26 RocketMQ 异步入库使库存精确增加一次（防重复扣加）",
       "ok": true,
-      "detail": "144.0->146.0 (+2.0)"
+      "detail": "146.0->148.0 (+2.0)"
     },
     {
       "name": "S27 手动出库成功",
@@ -145,7 +145,7 @@
     {
       "name": "S29 超库存出库拦截 40910（防负库存）",
       "ok": true,
-      "detail": "http=409(exp 409) code=40910(exp 40910) msg=库存不足拦截：当前可用库存仅 872.30，无法出库 999999999，库存不会被扣成负数"
+      "detail": "http=409(exp 409) code=40910(exp 40910) msg=库存不足拦截：当前可用库存仅 869.30，无法出库 999999999，库存不会被扣成负数"
     },
     {
       "name": "S30 全量对账导出进入 PENDING 审批态",
@@ -175,7 +175,7 @@
     {
       "name": "S35 MQ 监控显示 brokerStatus=UP、Outbox NEW 异步收敛到 0、SENT>0",
       "ok": true,
-      "detail": "broker=UP outboxStats={'NEW': 0, 'SENT': 41, 'FAIL': 0}"
+      "detail": "broker=UP outboxStats={'NEW': 0, 'SENT': 47, 'FAIL': 0}"
     }
   ]
 }
