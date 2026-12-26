@@ -1,0 +1,84 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: demand-service
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3307/db_demand?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+      config:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+        file-extension: yaml
+    openfeign:
+      circuitbreaker:
+        enabled: true
+      client:
+        config:
+          default:
+            connectTimeout: 3000
+            readTimeout: 8000
+          mlForecastClient:
+            connectTimeout: 2000
+            readTimeout: 5000
+  config:
+    import:
+      - optional:nacos:demand-service.yaml
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    banner: false
+    db-config:
+      id-type: auto
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: PG_DEMAND_SERVICE
+    send-message-timeout: 5000
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:sc-supply-chain-jwt-secret-key-2026-at-least-32chars}
+    expire-hours: 12
+
+app:
+  demo-mode: true
+
+logging:
+  level:
+    com.sc: info
+    com.alibaba.nacos: warn
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      mlForecastClient:
+        sliding-window-type: COUNT_BASED
+        sliding-window-size: 10
+        minimum-number-of-calls: 10
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s
+        register-health-indicator: false
+  timelimiter:
+    instances:
+      internalFeign:
+        timeout-duration: 5s
+      mlForecastClient:
+        timeout-duration: 5s
+
+forecast:
+  use-cache: true
+  ml-url: http://127.0.0.1:8000
+  internal-api-key: sc-internal-ml-key-2026

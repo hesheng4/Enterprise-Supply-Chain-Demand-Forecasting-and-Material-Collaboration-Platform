@@ -1,0 +1,1234 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1870 2748" width="1870" height="2748" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif">
+  <rect x="0" y="0" width="1870" height="2748" fill="#f1f5f9"/>
+  <defs>
+    <marker id="m-dark-1" markerWidth="10" markerHeight="14" refX="3" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M3 2 L3 12" stroke="#475569" stroke-width="1.6"/></marker>
+    <marker id="m-dark-n" markerWidth="12" markerHeight="14" refX="1" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M11 7 L1 1 M11 7 L1 7 M11 7 L1 13" fill="none" stroke="#475569" stroke-width="1.4"/></marker>
+    <marker id="m-dark-0n" markerWidth="12" markerHeight="14" refX="1" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M11 7 L1 1 M11 7 L1 7 M11 7 L1 13 M-1 4 A3 3 0 0 0 -1 10" fill="none" stroke="#475569" stroke-width="1.2"/></marker>
+    <marker id="m-org-n" markerWidth="12" markerHeight="14" refX="1" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M11 7 L1 1 M11 7 L1 7 M11 7 L1 13" fill="none" stroke="#ea580c" stroke-width="1.4"/></marker>
+    <marker id="m-org-0n" markerWidth="12" markerHeight="14" refX="1" refY="7" orient="auto" markerUnits="userSpaceOnUse"><path d="M11 7 L1 1 M11 7 L1 7 M11 7 L1 13 M-1 4 A3 3 0 0 0 -1 10" fill="none" stroke="#ea580c" stroke-width="1.3"/></marker>
+  </defs>
+<text x="44" y="40" font-size="23" font-weight="700" fill="#0f172a">企业供应链需求预测与物料协同平台 · 微服务分库 E-R 关系图</text>
+<line x1="46" y1="66" x2="86" y2="66" stroke="#475569" stroke-width="2"/>
+<text x="94" y="71" font-size="13" fill="#334155">同库物理外键（实线，14 条，数据库强制约束）</text>
+<line x1="404" y1="66" x2="444" y2="66" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="6 4"/>
+<text x="452" y="71" font-size="13" fill="#c2410c">跨服务逻辑引用（橙色虚线，18 条，不建物理外键）</text>
+<text x="834" y="71" font-size="12.5" fill="#475569">PK=主键 ｜ FK=物理外键 ｜ LFK=逻辑外键 ｜ 4 个彩色大框 = 4 个独立微服务数据库</text>
+<text x="44" y="96" font-size="12.5" fill="#64748b">物理表共 26 张：18 张业务与审计表 + 4 个微服务库各自独立的 mq_outbox 与 mq_consume_log（共 8 张）。各微服务之间通过 OpenFeign 与 RocketMQ 交互，严禁直连他库。</text>
+  <rect x="44" y="120" width="816" height="1236" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <text x="62" y="147" font-size="16" font-weight="700" fill="#2563eb">系统、主数据与审计服务（system-service，端口 8081）</text>
+  <text x="62" y="168" font-size="12.5" fill="#334155">专属数据库：db_system ｜ 本库 7 张物理表（其他微服务禁止直连此库）</text>
+  <rect x="1010" y="120" width="816" height="898" rx="14" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="1028" y="147" font-size="16" font-weight="700" fill="#0d9488">需求与评审服务（demand-service，端口 8082）</text>
+  <text x="1028" y="168" font-size="12.5" fill="#334155">专属数据库：db_demand ｜ 本库 6 张物理表（其他微服务禁止直连此库）</text>
+  <rect x="44" y="1486" width="816" height="1212" rx="14" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <text x="62" y="1513" font-size="16" font-weight="700" fill="#7c3aed">采购履约与交付服务（procurement-service，端口 8083）</text>
+  <text x="62" y="1534" font-size="12.5" fill="#334155">专属数据库：db_procurement ｜ 本库 8 张物理表（其他微服务禁止直连此库）</text>
+  <rect x="1010" y="1486" width="816" height="970" rx="14" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <text x="1028" y="1513" font-size="16" font-weight="700" fill="#16a34a">库存与缺料预警服务（inventory-service，端口 8084）</text>
+  <text x="1028" y="1534" font-size="12.5" fill="#334155">专属数据库：db_inventory ｜ 本库 5 张物理表（其他微服务禁止直连此库）</text>
+  <path d="M 400 228.0 C 442 228.0, 442 614.0, 400 614.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-0n)"/>
+  <circle cx="400.0" cy="228.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 838 228.0 C 880 228.0, 880 468.0, 838 468.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-0n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 494.0 C 665.4 494.0, 766.6 276.0, 1032 276.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 1366 228.0 C 1408 228.0, 1408 542.0, 1366 542.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="1366.0" cy="228.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 838 228.0 C 919.5 228.0, 950.5 566.0, 1032 566.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 1366 228.0 C 1409.7 228.0, 1426.3 252.0, 1470 252.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="1366.0" cy="228.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 494.0 C 849.4 494.0, 1020.6 276.0, 1470 276.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 838 228.0 C 1103.4 228.0, 1204.6 470.0, 1470 470.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 494.0 C 849.4 494.0, 1020.6 686.0, 1470 686.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-0n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 228.0 C 442 228.0, 442 1642.0, 400 1642.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="400.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 494.0 C 442 494.0, 442 1666.0, 400 1666.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 1594.0 C 442 1594.0, 442 1980.0, 400 1980.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="1594.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 1032 518.0 C 766.6 518.0, 665.4 2004.0, 400 2004.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-0n)"/>
+  <circle cx="1032.0" cy="518.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 504 228.0 C 460.3 228.0, 443.7 2028.0, 400 2028.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="504.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 1594.0 C 443.7 1594.0, 460.3 1618.0, 504 1618.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="1594.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 1594.0 C 442 1594.0, 442 2270.0, 400 2270.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="1594.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 228.0 C 442 228.0, 442 2294.0, 400 2294.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="400.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 2222.0 C 442 2222.0, 442 2512.0, 400 2512.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="2222.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 1956.0 C 442 1956.0, 442 2536.0, 400 2536.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="1956.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 504 228.0 C 460.3 228.0, 443.7 2560.0, 400 2560.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="504.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 2222.0 C 443.7 2222.0, 460.3 1956.0, 504 1956.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="2222.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 2488.0 C 443.7 2488.0, 460.3 1980.0, 504 1980.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="2488.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 1594.0 C 443.7 1594.0, 460.3 2004.0, 504 2004.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="1594.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 838 228.0 C 880 228.0, 880 2028.0, 838 2028.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 494.0 C 443.7 494.0, 460.3 2076.0, 504 2076.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 838 228.0 C 919.5 228.0, 950.5 1618.0, 1032 1618.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 838 228.0 C 919.5 228.0, 950.5 1860.0, 1032 1860.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 494.0 C 665.4 494.0, 766.6 2004.0, 1032 2004.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-0n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 838 228.0 C 1103.4 228.0, 1204.6 1618.0, 1470 1618.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-n)"/>
+  <circle cx="838.0" cy="228.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 494.0 C 849.4 494.0, 1020.6 1858.0, 1470 1858.0" fill="none" stroke="#ea580c" stroke-width="1.35" opacity="0.8" stroke-dasharray="6 4" marker-end="url(#m-org-0n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#ea580c" opacity="0.8"/>
+  <path d="M 400 494.0 C 443.7 494.0, 460.3 662.0, 504 662.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <path d="M 400 494.0 C 442 494.0, 442 784.0, 400 784.0" fill="none" stroke="#475569" stroke-width="1.4" opacity="0.85" marker-end="url(#m-dark-0n)"/>
+  <circle cx="400.0" cy="494.0" r="2.6" fill="#475569" opacity="0.85"/>
+  <g id="card-db_system__sys_user">
+    <rect x="66" y="448" width="334" height="232" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 66 454 A 6 6 0 0 1 72 448 L 394 448 A 6 6 0 0 1 400 454 L 400 482 L 66 482 Z" fill="#2563eb"/>
+    <text x="76" y="470" font-size="12.5" font-weight="700" fill="#ffffff">sys_user</text>
+    <text x="390" y="469" font-size="11" fill="#f1f5f9" text-anchor="end">系统用户表</text>
+    <rect x="67" y="482" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="482" x2="400" y2="482" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="485.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="497.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="498" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="498" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="506" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="506" x2="400" y2="506" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="85" y="521.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="110" y="522" font-size="11.5" font-weight="normal" fill="#0f172a">username</text>
+    <text x="166.6" y="522" font-size="10" fill="#64748b">VARCHAR(50)</text>
+    <line x1="66" y1="530" x2="400" y2="530" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="546" font-size="11.5" font-weight="normal" fill="#0f172a">password_hash</text>
+    <text x="200.1" y="546" font-size="10" fill="#64748b">VARCHAR(100)</text>
+    <rect x="67" y="554" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="554" x2="400" y2="554" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="570" font-size="11.5" font-weight="normal" fill="#0f172a">real_name</text>
+    <text x="173.3" y="570" font-size="10" fill="#64748b">VARCHAR(50)</text>
+    <line x1="66" y1="578" x2="400" y2="578" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="594" font-size="11.5" font-weight="normal" fill="#0f172a">role</text>
+    <text x="139.8" y="594" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <rect x="67" y="602" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="602" x2="400" y2="602" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="605.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="87" y="617.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="110" y="618" font-size="11.5" font-weight="normal" fill="#0f172a">supplier_id</text>
+    <text x="186.7" y="618" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="626" x2="400" y2="626" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="642" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="153.2" y="642" font-size="10" fill="#64748b">TINYINT</text>
+    <rect x="67" y="650" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="650" x2="400" y2="650" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="666" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="180.0" y="666" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_system__supplier">
+    <rect x="66" y="182" width="334" height="232" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 66 188 A 6 6 0 0 1 72 182 L 394 182 A 6 6 0 0 1 400 188 L 400 216 L 66 216 Z" fill="#2563eb"/>
+    <text x="76" y="204" font-size="12.5" font-weight="700" fill="#ffffff">supplier</text>
+    <text x="390" y="203" font-size="11" fill="#f1f5f9" text-anchor="end">供应商主数据表</text>
+    <rect x="67" y="216" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="216" x2="400" y2="216" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="219.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="231.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="232" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="232" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="240" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="240" x2="400" y2="240" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="85" y="255.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="110" y="256" font-size="11.5" font-weight="normal" fill="#0f172a">supplier_code</text>
+    <text x="200.1" y="256" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="66" y1="264" x2="400" y2="264" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="280" font-size="11.5" font-weight="normal" fill="#0f172a">supplier_name</text>
+    <text x="200.1" y="280" font-size="10" fill="#64748b">VARCHAR(100)</text>
+    <rect x="67" y="288" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="288" x2="400" y2="288" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="304" font-size="11.5" font-weight="normal" fill="#0f172a">contact_name</text>
+    <text x="193.4" y="304" font-size="10" fill="#64748b">VARCHAR(50)</text>
+    <line x1="66" y1="312" x2="400" y2="312" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="328" font-size="11.5" font-weight="normal" fill="#0f172a">contact_phone</text>
+    <text x="200.1" y="328" font-size="10" fill="#64748b">VARCHAR(30)</text>
+    <rect x="67" y="336" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="336" x2="400" y2="336" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="352" font-size="11.5" font-weight="normal" fill="#0f172a">lead_time_days</text>
+    <text x="206.8" y="352" font-size="10" fill="#64748b">INT</text>
+    <line x1="66" y1="360" x2="400" y2="360" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="376" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="153.2" y="376" font-size="10" fill="#64748b">TINYINT</text>
+    <rect x="67" y="384" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="384" x2="400" y2="384" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="400" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="180.0" y="400" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_system__material">
+    <rect x="504" y="182" width="334" height="352" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 504 188 A 6 6 0 0 1 510 182 L 832 182 A 6 6 0 0 1 838 188 L 838 216 L 504 216 Z" fill="#2563eb"/>
+    <text x="514" y="204" font-size="12.5" font-weight="700" fill="#ffffff">material</text>
+    <text x="828" y="203" font-size="11" fill="#f1f5f9" text-anchor="end">物料主数据表</text>
+    <rect x="505" y="216" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="216" x2="838" y2="216" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="219.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="231.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="232" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="232" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="240" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="240" x2="838" y2="240" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="523" y="255.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="548" y="256" font-size="11.5" font-weight="normal" fill="#0f172a">material_code</text>
+    <text x="638.1" y="256" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="504" y1="264" x2="838" y2="264" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="280" font-size="11.5" font-weight="normal" fill="#0f172a">material_name</text>
+    <text x="638.1" y="280" font-size="10" fill="#64748b">VARCHAR(100)</text>
+    <rect x="505" y="288" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="288" x2="838" y2="288" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="304" font-size="11.5" font-weight="normal" fill="#0f172a">spec</text>
+    <text x="577.8" y="304" font-size="10" fill="#64748b">VARCHAR(100)</text>
+    <line x1="504" y1="312" x2="838" y2="312" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="328" font-size="11.5" font-weight="normal" fill="#0f172a">unit</text>
+    <text x="577.8" y="328" font-size="10" fill="#64748b">VARCHAR(16)</text>
+    <rect x="505" y="336" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="336" x2="838" y2="336" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="352" font-size="11.5" font-weight="normal" fill="#0f172a">category</text>
+    <text x="604.6" y="352" font-size="10" fill="#64748b">VARCHAR(50)</text>
+    <line x1="504" y1="360" x2="838" y2="360" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="376" font-size="11.5" font-weight="normal" fill="#0f172a">safety_stock</text>
+    <text x="631.4" y="376" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="505" y="384" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="384" x2="838" y2="384" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="400" font-size="11.5" font-weight="normal" fill="#0f172a">moq</text>
+    <text x="571.1" y="400" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="504" y1="408" x2="838" y2="408" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="424" font-size="11.5" font-weight="normal" fill="#0f172a">lead_time_days</text>
+    <text x="644.8" y="424" font-size="10" fill="#64748b">INT</text>
+    <rect x="505" y="432" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="432" x2="838" y2="432" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="448" font-size="11.5" font-weight="normal" fill="#0f172a">ref_price</text>
+    <text x="611.3" y="448" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="504" y1="456" x2="838" y2="456" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="459.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="525" y="471.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="548" y="472" font-size="11.5" font-weight="normal" fill="#0f172a">substitute_id</text>
+    <text x="638.1" y="472" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="480" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="480" x2="838" y2="480" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="496" font-size="11.5" font-weight="normal" fill="#0f172a">enabled</text>
+    <text x="597.9" y="496" font-size="10" fill="#64748b">TINYINT</text>
+    <line x1="504" y1="504" x2="838" y2="504" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="520" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="520" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_demand__demand_apply">
+    <rect x="1032" y="182" width="334" height="256" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <path d="M 1032 188 A 6 6 0 0 1 1038 182 L 1360 182 A 6 6 0 0 1 1366 188 L 1366 216 L 1032 216 Z" fill="#0d9488"/>
+    <text x="1042" y="204" font-size="12.5" font-weight="700" fill="#ffffff">demand_apply</text>
+    <text x="1356" y="203" font-size="11" fill="#f1f5f9" text-anchor="end">需求申请主表</text>
+    <rect x="1033" y="216" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1032" y1="216" x2="1366" y2="216" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1038" y="219.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1052" y="231.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1076" y="232" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1092.4" y="232" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="240" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="240" x2="1366" y2="240" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1051" y="255.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="1076" y="256" font-size="11.5" font-weight="normal" fill="#0f172a">apply_no</text>
+    <text x="1132.6" y="256" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <rect x="1033" y="264" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1032" y1="264" x2="1366" y2="264" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1036" y="267.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1053" y="279.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1076" y="280" font-size="11.5" font-weight="normal" fill="#0f172a">applicant_id</text>
+    <text x="1159.4" y="280" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="288" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="288" x2="1366" y2="288" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="304" font-size="11.5" font-weight="normal" fill="#0f172a">reason</text>
+    <text x="1119.2" y="304" font-size="10" fill="#64748b">VARCHAR(255)</text>
+    <line x1="1032" y1="312" x2="1366" y2="312" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="328" font-size="11.5" font-weight="normal" fill="#0f172a">expected_date</text>
+    <text x="1166.1" y="328" font-size="10" fill="#64748b">DATE</text>
+    <rect x="1033" y="336" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="336" x2="1366" y2="336" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="352" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="1119.2" y="352" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="1032" y1="360" x2="1366" y2="360" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="376" font-size="11.5" font-weight="normal" fill="#0f172a">version</text>
+    <text x="1125.9" y="376" font-size="10" fill="#64748b">INT</text>
+    <rect x="1033" y="384" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="384" x2="1366" y2="384" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="400" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1146.0" y="400" font-size="10" fill="#64748b">DATETIME</text>
+    <line x1="1032" y1="408" x2="1366" y2="408" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="424" font-size="11.5" font-weight="normal" fill="#0f172a">updated_at</text>
+    <text x="1146.0" y="424" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_demand__demand_item">
+    <rect x="1032" y="472" width="334" height="160" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <path d="M 1032 478 A 6 6 0 0 1 1038 472 L 1360 472 A 6 6 0 0 1 1366 478 L 1366 506 L 1032 506 Z" fill="#0d9488"/>
+    <text x="1042" y="494" font-size="12.5" font-weight="700" fill="#ffffff">demand_item</text>
+    <text x="1356" y="493" font-size="11" fill="#f1f5f9" text-anchor="end">需求申请明细表</text>
+    <rect x="1033" y="506" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1032" y1="506" x2="1366" y2="506" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1038" y="509.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1052" y="521.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1076" y="522" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1092.4" y="522" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="530" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="530" x2="1366" y2="530" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1036" y="533.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="1053" y="545.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="1076" y="546" font-size="11.5" font-weight="normal" fill="#0f172a">apply_id</text>
+    <text x="1132.6" y="546" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="554" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1032" y1="554" x2="1366" y2="554" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1036" y="557.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1053" y="569.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1076" y="570" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="1152.7" y="570" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="578" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="578" x2="1366" y2="578" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="594" font-size="11.5" font-weight="normal" fill="#0f172a">quantity</text>
+    <text x="1132.6" y="594" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1032" y1="602" x2="1366" y2="602" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="618" font-size="11.5" font-weight="normal" fill="#0f172a">ordered_qty</text>
+    <text x="1152.7" y="618" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+  </g>
+  <g id="card-db_demand__review_record">
+    <rect x="1470" y="182" width="334" height="184" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <path d="M 1470 188 A 6 6 0 0 1 1476 182 L 1798 182 A 6 6 0 0 1 1804 188 L 1804 216 L 1470 216 Z" fill="#0d9488"/>
+    <text x="1480" y="204" font-size="12.5" font-weight="700" fill="#ffffff">review_record</text>
+    <text x="1794" y="203" font-size="11" fill="#f1f5f9" text-anchor="end">需求评审记录表</text>
+    <rect x="1471" y="216" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1470" y1="216" x2="1804" y2="216" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1476" y="219.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1490" y="231.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1514" y="232" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1530.4" y="232" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="240" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="240" x2="1804" y2="240" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1474" y="243.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="1491" y="255.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="1514" y="256" font-size="11.5" font-weight="normal" fill="#0f172a">apply_id</text>
+    <text x="1570.6" y="256" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="264" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1470" y1="264" x2="1804" y2="264" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1474" y="267.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1491" y="279.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1514" y="280" font-size="11.5" font-weight="normal" fill="#0f172a">reviewer_id</text>
+    <text x="1590.7" y="280" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="288" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="288" x2="1804" y2="288" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="304" font-size="11.5" font-weight="normal" fill="#0f172a">decision</text>
+    <text x="1570.6" y="304" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="1470" y1="312" x2="1804" y2="312" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="328" font-size="11.5" font-weight="normal" fill="#0f172a">opinion</text>
+    <text x="1563.9" y="328" font-size="10" fill="#64748b">VARCHAR(255)</text>
+    <rect x="1471" y="336" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="336" x2="1804" y2="336" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="352" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1584.0" y="352" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_demand__forecast_record">
+    <rect x="1470" y="400" width="334" height="328" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <path d="M 1470 406 A 6 6 0 0 1 1476 400 L 1798 400 A 6 6 0 0 1 1804 406 L 1804 434 L 1470 434 Z" fill="#0d9488"/>
+    <text x="1480" y="422" font-size="12.5" font-weight="700" fill="#ffffff">forecast_record</text>
+    <text x="1794" y="421" font-size="11" fill="#f1f5f9" text-anchor="end">需求预测记录表</text>
+    <rect x="1471" y="434" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1470" y1="434" x2="1804" y2="434" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1476" y="437.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1490" y="449.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1514" y="450" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1530.4" y="450" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="458" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1470" y1="458" x2="1804" y2="458" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1474" y="461.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1491" y="473.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1514" y="474" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="1590.7" y="474" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="1470" y1="482" x2="1804" y2="482" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="498" font-size="11.5" font-weight="normal" fill="#0f172a">model_name</text>
+    <text x="1584.0" y="498" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <rect x="1471" y="506" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="506" x2="1804" y2="506" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="522" font-size="11.5" font-weight="normal" fill="#0f172a">window_months</text>
+    <text x="1604.1" y="522" font-size="10" fill="#64748b">INT</text>
+    <line x1="1470" y1="530" x2="1804" y2="530" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="546" font-size="11.5" font-weight="normal" fill="#0f172a">forecast_month</text>
+    <text x="1610.8" y="546" font-size="10" fill="#64748b">CHAR(7)</text>
+    <rect x="1471" y="554" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="554" x2="1804" y2="554" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="570" font-size="11.5" font-weight="normal" fill="#0f172a">predict_qty</text>
+    <text x="1590.7" y="570" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1470" y1="578" x2="1804" y2="578" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="594" font-size="11.5" font-weight="normal" fill="#0f172a">mae</text>
+    <text x="1537.1" y="594" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="1471" y="602" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="602" x2="1804" y2="602" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="618" font-size="11.5" font-weight="normal" fill="#0f172a">rmse</text>
+    <text x="1543.8" y="618" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1470" y1="626" x2="1804" y2="626" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="642" font-size="11.5" font-weight="normal" fill="#0f172a">wape</text>
+    <text x="1543.8" y="642" font-size="10" fill="#64748b">DECIMAL(8,2)</text>
+    <rect x="1471" y="650" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="650" x2="1804" y2="650" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="666" font-size="11.5" font-weight="normal" fill="#0f172a">model_version</text>
+    <text x="1604.1" y="666" font-size="10" fill="#64748b">VARCHAR(40)</text>
+    <rect x="1471" y="674" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1470" y1="674" x2="1804" y2="674" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1474" y="677.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1491" y="689.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1514" y="690" font-size="11.5" font-weight="normal" fill="#0f172a">created_by</text>
+    <text x="1584.0" y="690" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="698" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="698" x2="1804" y2="698" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="714" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1584.0" y="714" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_procurement__purchase_order">
+    <rect x="66" y="1548" width="334" height="328" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 66 1554 A 6 6 0 0 1 72 1548 L 394 1548 A 6 6 0 0 1 400 1554 L 400 1582 L 66 1582 Z" fill="#7c3aed"/>
+    <text x="76" y="1570" font-size="12.5" font-weight="700" fill="#ffffff">purchase_order</text>
+    <text x="390" y="1569" font-size="11" fill="#f1f5f9" text-anchor="end">采购订单主表</text>
+    <rect x="67" y="1582" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="1582" x2="400" y2="1582" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="1585.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="1597.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="1598" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="1598" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="1606" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1606" x2="400" y2="1606" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="85" y="1621.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="110" y="1622" font-size="11.5" font-weight="normal" fill="#0f172a">po_no</text>
+    <text x="146.5" y="1622" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <rect x="67" y="1630" width="332" height="24" fill="#fff7ed"/>
+    <line x1="66" y1="1630" x2="400" y2="1630" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="1633.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="87" y="1645.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="110" y="1646" font-size="11.5" font-weight="normal" fill="#0f172a">supplier_id</text>
+    <text x="186.7" y="1646" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="1654" width="332" height="24" fill="#fff7ed"/>
+    <line x1="66" y1="1654" x2="400" y2="1654" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="1657.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="87" y="1669.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="110" y="1670" font-size="11.5" font-weight="normal" fill="#0f172a">buyer_id</text>
+    <text x="166.6" y="1670" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="1678" x2="400" y2="1678" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1694" font-size="11.5" font-weight="normal" fill="#0f172a">total_amount</text>
+    <text x="193.4" y="1694" font-size="10" fill="#64748b">DECIMAL(14,2)</text>
+    <rect x="67" y="1702" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1702" x2="400" y2="1702" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1718" font-size="11.5" font-weight="normal" fill="#0f172a">expected_date</text>
+    <text x="200.1" y="1718" font-size="10" fill="#64748b">DATE</text>
+    <line x1="66" y1="1726" x2="400" y2="1726" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1742" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="153.2" y="1742" font-size="10" fill="#64748b">VARCHAR(24)</text>
+    <rect x="67" y="1750" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1750" x2="400" y2="1750" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1766" font-size="11.5" font-weight="normal" fill="#0f172a">cancel_reason</text>
+    <text x="200.1" y="1766" font-size="10" fill="#64748b">VARCHAR(255)</text>
+    <line x1="66" y1="1774" x2="400" y2="1774" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1790" font-size="11.5" font-weight="normal" fill="#0f172a">confirm_deadline</text>
+    <text x="220.2" y="1790" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="67" y="1798" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1798" x2="400" y2="1798" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1814" font-size="11.5" font-weight="normal" fill="#0f172a">version</text>
+    <text x="159.9" y="1814" font-size="10" fill="#64748b">INT</text>
+    <line x1="66" y1="1822" x2="400" y2="1822" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1838" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="180.0" y="1838" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="67" y="1846" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1846" x2="400" y2="1846" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1862" font-size="11.5" font-weight="normal" fill="#0f172a">updated_at</text>
+    <text x="180.0" y="1862" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_procurement__po_item">
+    <rect x="66" y="1910" width="334" height="232" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 66 1916 A 6 6 0 0 1 72 1910 L 394 1910 A 6 6 0 0 1 400 1916 L 400 1944 L 66 1944 Z" fill="#7c3aed"/>
+    <text x="76" y="1932" font-size="12.5" font-weight="700" fill="#ffffff">po_item</text>
+    <text x="390" y="1931" font-size="11" fill="#f1f5f9" text-anchor="end">采购订单明细表</text>
+    <rect x="67" y="1944" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="1944" x2="400" y2="1944" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="1947.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="1959.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="1960" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="1960" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="1968" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1968" x2="400" y2="1968" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="1971.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="87" y="1983.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="110" y="1984" font-size="11.5" font-weight="normal" fill="#0f172a">po_id</text>
+    <text x="146.5" y="1984" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="1992" width="332" height="24" fill="#fff7ed"/>
+    <line x1="66" y1="1992" x2="400" y2="1992" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="1995.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="87" y="2007.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="110" y="2008" font-size="11.5" font-weight="normal" fill="#0f172a">demand_item_id</text>
+    <text x="206.8" y="2008" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="2016" width="332" height="24" fill="#fff7ed"/>
+    <line x1="66" y1="2016" x2="400" y2="2016" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="2019.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="87" y="2031.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="110" y="2032" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="186.7" y="2032" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="2040" x2="400" y2="2040" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2056" font-size="11.5" font-weight="normal" fill="#0f172a">quantity</text>
+    <text x="166.6" y="2056" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="67" y="2064" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2064" x2="400" y2="2064" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2080" font-size="11.5" font-weight="normal" fill="#0f172a">unit_price</text>
+    <text x="180.0" y="2080" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="66" y1="2088" x2="400" y2="2088" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2104" font-size="11.5" font-weight="normal" fill="#0f172a">amount</text>
+    <text x="153.2" y="2104" font-size="10" fill="#64748b">DECIMAL(14,2)</text>
+    <rect x="67" y="2112" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2112" x2="400" y2="2112" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2128" font-size="11.5" font-weight="normal" fill="#0f172a">received_qty</text>
+    <text x="193.4" y="2128" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+  </g>
+  <g id="card-db_procurement__po_negotiation">
+    <rect x="504" y="1548" width="334" height="256" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 504 1554 A 6 6 0 0 1 510 1548 L 832 1548 A 6 6 0 0 1 838 1554 L 838 1582 L 504 1582 Z" fill="#7c3aed"/>
+    <text x="514" y="1570" font-size="12.5" font-weight="700" fill="#ffffff">po_negotiation</text>
+    <text x="828" y="1569" font-size="11" fill="#f1f5f9" text-anchor="end">交期异议协商表</text>
+    <rect x="505" y="1582" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="1582" x2="838" y2="1582" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="1585.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="1597.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="1598" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="1598" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="1606" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1606" x2="838" y2="1606" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="1609.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="525" y="1621.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="548" y="1622" font-size="11.5" font-weight="normal" fill="#0f172a">po_id</text>
+    <text x="584.5" y="1622" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="504" y1="1630" x2="838" y2="1630" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1646" font-size="11.5" font-weight="normal" fill="#0f172a">old_date</text>
+    <text x="604.6" y="1646" font-size="10" fill="#64748b">DATE</text>
+    <rect x="505" y="1654" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1654" x2="838" y2="1654" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1670" font-size="11.5" font-weight="normal" fill="#0f172a">proposed_date</text>
+    <text x="638.1" y="1670" font-size="10" fill="#64748b">DATE</text>
+    <line x1="504" y1="1678" x2="838" y2="1678" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1694" font-size="11.5" font-weight="normal" fill="#0f172a">reason</text>
+    <text x="591.2" y="1694" font-size="10" fill="#64748b">VARCHAR(255)</text>
+    <rect x="505" y="1702" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1702" x2="838" y2="1702" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1718" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="591.2" y="1718" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="504" y1="1726" x2="838" y2="1726" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1742" font-size="11.5" font-weight="normal" fill="#0f172a">reply</text>
+    <text x="584.5" y="1742" font-size="10" fill="#64748b">VARCHAR(255)</text>
+    <rect x="505" y="1750" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1750" x2="838" y2="1750" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1766" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="1766" font-size="10" fill="#64748b">DATETIME</text>
+    <line x1="504" y1="1774" x2="838" y2="1774" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1790" font-size="11.5" font-weight="normal" fill="#0f172a">handled_at</text>
+    <text x="618.0" y="1790" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_procurement__delivery_note">
+    <rect x="66" y="2176" width="334" height="232" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 66 2182 A 6 6 0 0 1 72 2176 L 394 2176 A 6 6 0 0 1 400 2182 L 400 2210 L 66 2210 Z" fill="#7c3aed"/>
+    <text x="76" y="2198" font-size="12.5" font-weight="700" fill="#ffffff">delivery_note</text>
+    <text x="390" y="2197" font-size="11" fill="#f1f5f9" text-anchor="end">发货通知单主表</text>
+    <rect x="67" y="2210" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="2210" x2="400" y2="2210" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="2213.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="2225.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="2226" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="2226" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="2234" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2234" x2="400" y2="2234" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="85" y="2249.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="110" y="2250" font-size="11.5" font-weight="normal" fill="#0f172a">asn_no</text>
+    <text x="153.2" y="2250" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="66" y1="2258" x2="400" y2="2258" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="2261.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="87" y="2273.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="110" y="2274" font-size="11.5" font-weight="normal" fill="#0f172a">po_id</text>
+    <text x="146.5" y="2274" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="2282" width="332" height="24" fill="#fff7ed"/>
+    <line x1="66" y1="2282" x2="400" y2="2282" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="2285.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="87" y="2297.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="110" y="2298" font-size="11.5" font-weight="normal" fill="#0f172a">supplier_id</text>
+    <text x="186.7" y="2298" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="2306" x2="400" y2="2306" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2322" font-size="11.5" font-weight="normal" fill="#0f172a">logistics_no</text>
+    <text x="193.4" y="2322" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="67" y="2330" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2330" x2="400" y2="2330" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2346" font-size="11.5" font-weight="normal" fill="#0f172a">ship_date</text>
+    <text x="173.3" y="2346" font-size="10" fill="#64748b">DATE</text>
+    <line x1="66" y1="2354" x2="400" y2="2354" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2370" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="153.2" y="2370" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <rect x="67" y="2378" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2378" x2="400" y2="2378" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2394" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="180.0" y="2394" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_procurement__delivery_item">
+    <rect x="66" y="2442" width="334" height="184" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 66 2448 A 6 6 0 0 1 72 2442 L 394 2442 A 6 6 0 0 1 400 2448 L 400 2476 L 66 2476 Z" fill="#7c3aed"/>
+    <text x="76" y="2464" font-size="12.5" font-weight="700" fill="#ffffff">delivery_item</text>
+    <text x="390" y="2463" font-size="11" fill="#f1f5f9" text-anchor="end">发货通知明细表</text>
+    <rect x="67" y="2476" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="2476" x2="400" y2="2476" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="2479.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="2491.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="2492" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="2492" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="2500" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2500" x2="400" y2="2500" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="2503.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="87" y="2515.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="110" y="2516" font-size="11.5" font-weight="normal" fill="#0f172a">delivery_id</text>
+    <text x="186.7" y="2516" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="2524" x2="400" y2="2524" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="2527.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="87" y="2539.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="110" y="2540" font-size="11.5" font-weight="normal" fill="#0f172a">po_item_id</text>
+    <text x="180.0" y="2540" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="2548" width="332" height="24" fill="#fff7ed"/>
+    <line x1="66" y1="2548" x2="400" y2="2548" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="2551.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="87" y="2563.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="110" y="2564" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="186.7" y="2564" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="2572" x2="400" y2="2572" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2588" font-size="11.5" font-weight="normal" fill="#0f172a">ship_qty</text>
+    <text x="166.6" y="2588" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="67" y="2596" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="2596" x2="400" y2="2596" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="2612" font-size="11.5" font-weight="normal" fill="#0f172a">received_qty</text>
+    <text x="193.4" y="2612" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+  </g>
+  <g id="card-db_procurement__receipt_record">
+    <rect x="504" y="1838" width="334" height="280" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 504 1844 A 6 6 0 0 1 510 1838 L 832 1838 A 6 6 0 0 1 838 1844 L 838 1872 L 504 1872 Z" fill="#7c3aed"/>
+    <text x="514" y="1860" font-size="12.5" font-weight="700" fill="#ffffff">receipt_record</text>
+    <text x="828" y="1859" font-size="11" fill="#f1f5f9" text-anchor="end">到货签收记录表</text>
+    <rect x="505" y="1872" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="1872" x2="838" y2="1872" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="1875.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="1887.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="1888" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="1888" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="1896" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1896" x2="838" y2="1896" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1912" font-size="11.5" font-weight="normal" fill="#0f172a">receipt_no</text>
+    <text x="618.0" y="1912" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="504" y1="1920" x2="838" y2="1920" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1936" font-size="11.5" font-weight="normal" fill="#0f172a">request_id</text>
+    <text x="618.0" y="1936" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="505" y="1944" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1944" x2="838" y2="1944" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="1947.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="525" y="1959.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="548" y="1960" font-size="11.5" font-weight="normal" fill="#0f172a">delivery_id</text>
+    <text x="624.7" y="1960" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="504" y1="1968" x2="838" y2="1968" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="1971.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="525" y="1983.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="548" y="1984" font-size="11.5" font-weight="normal" fill="#0f172a">delivery_item_id</text>
+    <text x="658.2" y="1984" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="1992" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1992" x2="838" y2="1992" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="1995.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="525" y="2007.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="548" y="2008" font-size="11.5" font-weight="normal" fill="#0f172a">po_id</text>
+    <text x="584.5" y="2008" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="2016" width="332" height="24" fill="#fff7ed"/>
+    <line x1="504" y1="2016" x2="838" y2="2016" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="2019.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="525" y="2031.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="548" y="2032" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="624.7" y="2032" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="2040" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2040" x2="838" y2="2040" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2056" font-size="11.5" font-weight="normal" fill="#0f172a">received_qty</text>
+    <text x="631.4" y="2056" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="505" y="2064" width="332" height="24" fill="#fff7ed"/>
+    <line x1="504" y1="2064" x2="838" y2="2064" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="2067.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="525" y="2079.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="548" y="2080" font-size="11.5" font-weight="normal" fill="#0f172a">receiver_id</text>
+    <text x="624.7" y="2080" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="2088" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2088" x2="838" y2="2088" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2104" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="2104" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_inventory__stock_balance">
+    <rect x="1032" y="1548" width="334" height="160" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <path d="M 1032 1554 A 6 6 0 0 1 1038 1548 L 1360 1548 A 6 6 0 0 1 1366 1554 L 1366 1582 L 1032 1582 Z" fill="#16a34a"/>
+    <text x="1042" y="1570" font-size="12.5" font-weight="700" fill="#ffffff">stock_balance</text>
+    <text x="1356" y="1569" font-size="11" fill="#f1f5f9" text-anchor="end">库存余额表</text>
+    <rect x="1033" y="1582" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1032" y1="1582" x2="1366" y2="1582" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1038" y="1585.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1052" y="1597.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1076" y="1598" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1092.4" y="1598" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="1606" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1032" y1="1606" x2="1366" y2="1606" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1036" y="1609.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1053" y="1621.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1076" y="1622" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="1152.7" y="1622" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="1032" y1="1630" x2="1366" y2="1630" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1646" font-size="11.5" font-weight="normal" fill="#0f172a">on_hand_qty</text>
+    <text x="1152.7" y="1646" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="1033" y="1654" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="1654" x2="1366" y2="1654" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1670" font-size="11.5" font-weight="normal" fill="#0f172a">version</text>
+    <text x="1125.9" y="1670" font-size="10" fill="#64748b">INT</text>
+    <line x1="1032" y1="1678" x2="1366" y2="1678" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1694" font-size="11.5" font-weight="normal" fill="#0f172a">updated_at</text>
+    <text x="1146.0" y="1694" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_inventory__stock_txn">
+    <rect x="1032" y="1742" width="334" height="328" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <path d="M 1032 1748 A 6 6 0 0 1 1038 1742 L 1360 1742 A 6 6 0 0 1 1366 1748 L 1366 1776 L 1032 1776 Z" fill="#16a34a"/>
+    <text x="1042" y="1764" font-size="12.5" font-weight="700" fill="#ffffff">stock_txn</text>
+    <text x="1356" y="1763" font-size="11" fill="#f1f5f9" text-anchor="end">库存出入库流水</text>
+    <rect x="1033" y="1776" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1032" y1="1776" x2="1366" y2="1776" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1038" y="1779.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1052" y="1791.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1076" y="1792" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1092.4" y="1792" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="1800" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="1800" x2="1366" y2="1800" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1051" y="1815.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="1076" y="1816" font-size="11.5" font-weight="normal" fill="#0f172a">txn_no</text>
+    <text x="1119.2" y="1816" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="1032" y1="1824" x2="1366" y2="1824" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1051" y="1839.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="1076" y="1840" font-size="11.5" font-weight="normal" fill="#0f172a">idempotency_key</text>
+    <text x="1179.5" y="1840" font-size="10" fill="#64748b">VARCHAR(100)</text>
+    <rect x="1033" y="1848" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1032" y1="1848" x2="1366" y2="1848" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1036" y="1851.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1053" y="1863.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1076" y="1864" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="1152.7" y="1864" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="1032" y1="1872" x2="1366" y2="1872" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1888" font-size="11.5" font-weight="normal" fill="#0f172a">change_type</text>
+    <text x="1152.7" y="1888" font-size="10" fill="#64748b">VARCHAR(10)</text>
+    <rect x="1033" y="1896" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="1896" x2="1366" y2="1896" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1912" font-size="11.5" font-weight="normal" fill="#0f172a">quantity</text>
+    <text x="1132.6" y="1912" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1032" y1="1920" x2="1366" y2="1920" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1936" font-size="11.5" font-weight="normal" fill="#0f172a">after_qty</text>
+    <text x="1139.3" y="1936" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="1033" y="1944" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="1944" x2="1366" y2="1944" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1960" font-size="11.5" font-weight="normal" fill="#0f172a">biz_type</text>
+    <text x="1132.6" y="1960" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="1032" y1="1968" x2="1366" y2="1968" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="1984" font-size="11.5" font-weight="normal" fill="#0f172a">biz_no</text>
+    <text x="1119.2" y="1984" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <rect x="1033" y="1992" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1032" y1="1992" x2="1366" y2="1992" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1036" y="1995.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1053" y="2007.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1076" y="2008" font-size="11.5" font-weight="normal" fill="#0f172a">operator_id</text>
+    <text x="1152.7" y="2008" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="1032" y1="2016" x2="1366" y2="2016" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2032" font-size="11.5" font-weight="normal" fill="#0f172a">remark</text>
+    <text x="1119.2" y="2032" font-size="10" fill="#64748b">VARCHAR(200)</text>
+    <rect x="1033" y="2040" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2040" x2="1366" y2="2040" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2056" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1146.0" y="2056" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_inventory__alert_event">
+    <rect x="1470" y="1548" width="334" height="376" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <path d="M 1470 1554 A 6 6 0 0 1 1476 1548 L 1798 1548 A 6 6 0 0 1 1804 1554 L 1804 1582 L 1470 1582 Z" fill="#16a34a"/>
+    <text x="1480" y="1570" font-size="12.5" font-weight="700" fill="#ffffff">alert_event</text>
+    <text x="1794" y="1569" font-size="11" fill="#f1f5f9" text-anchor="end">物料缺料预警表</text>
+    <rect x="1471" y="1582" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1470" y1="1582" x2="1804" y2="1582" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1476" y="1585.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1490" y="1597.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1514" y="1598" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1530.4" y="1598" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="1606" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1470" y1="1606" x2="1804" y2="1606" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1474" y="1609.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1491" y="1621.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1514" y="1622" font-size="11.5" font-weight="normal" fill="#0f172a">material_id</text>
+    <text x="1590.7" y="1622" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="1470" y1="1630" x2="1804" y2="1630" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1646" font-size="11.5" font-weight="normal" fill="#0f172a">alert_level</text>
+    <text x="1590.7" y="1646" font-size="10" fill="#64748b">VARCHAR(10)</text>
+    <rect x="1471" y="1654" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="1654" x2="1804" y2="1654" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1670" font-size="11.5" font-weight="normal" fill="#0f172a">on_hand_qty</text>
+    <text x="1590.7" y="1670" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1470" y1="1678" x2="1804" y2="1678" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1694" font-size="11.5" font-weight="normal" fill="#0f172a">in_transit_qty</text>
+    <text x="1610.8" y="1694" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <rect x="1471" y="1702" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="1702" x2="1804" y2="1702" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1718" font-size="11.5" font-weight="normal" fill="#0f172a">forecast_daily_qty</text>
+    <text x="1637.6" y="1718" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1470" y1="1726" x2="1804" y2="1726" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1742" font-size="11.5" font-weight="normal" fill="#0f172a">cover_days</text>
+    <text x="1584.0" y="1742" font-size="10" fill="#64748b">DECIMAL(8,1)</text>
+    <rect x="1471" y="1750" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="1750" x2="1804" y2="1750" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1766" font-size="11.5" font-weight="normal" fill="#0f172a">suggested_qty</text>
+    <text x="1604.1" y="1766" font-size="10" fill="#64748b">DECIMAL(12,2)</text>
+    <line x1="1470" y1="1774" x2="1804" y2="1774" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1790" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="1557.2" y="1790" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <rect x="1471" y="1798" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="1798" x2="1804" y2="1798" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1814" font-size="11.5" font-weight="normal" fill="#0f172a">close_type</text>
+    <text x="1584.0" y="1814" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="1470" y1="1822" x2="1804" y2="1822" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1838" font-size="11.5" font-weight="normal" fill="#0f172a">close_reason</text>
+    <text x="1597.4" y="1838" font-size="10" fill="#64748b">VARCHAR(255)</text>
+    <rect x="1471" y="1846" width="332" height="24" fill="#fff7ed"/>
+    <line x1="1470" y1="1846" x2="1804" y2="1846" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1474" y="1849.5" width="34" height="17" rx="3" fill="#ffedd5"/>
+    <text x="1491" y="1861.5" font-size="9.5" font-weight="700" fill="#c2410c" text-anchor="middle">LFK</text>
+    <text x="1514" y="1862" font-size="11.5" font-weight="normal" fill="#0f172a">handler_id</text>
+    <text x="1584.0" y="1862" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="1470" y1="1870" x2="1804" y2="1870" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1886" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1584.0" y="1886" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="1471" y="1894" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="1894" x2="1804" y2="1894" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="1910" font-size="11.5" font-weight="normal" fill="#0f172a">updated_at</text>
+    <text x="1584.0" y="1910" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_system__export_audit_log">
+    <rect x="504" y="568" width="334" height="376" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 504 574 A 6 6 0 0 1 510 568 L 832 568 A 6 6 0 0 1 838 574 L 838 602 L 504 602 Z" fill="#2563eb"/>
+    <text x="514" y="590" font-size="12.5" font-weight="700" fill="#ffffff">export_audit_log</text>
+    <text x="828" y="589" font-size="11" fill="#f1f5f9" text-anchor="end">数据导出审计表</text>
+    <rect x="505" y="602" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="602" x2="838" y2="602" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="605.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="617.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="618" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="618" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="626" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="626" x2="838" y2="626" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="523" y="641.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="548" y="642" font-size="11.5" font-weight="normal" fill="#0f172a">export_no</text>
+    <text x="611.3" y="642" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="504" y1="650" x2="838" y2="650" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="508" y="653.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="525" y="665.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="548" y="666" font-size="11.5" font-weight="normal" fill="#0f172a">user_id</text>
+    <text x="597.9" y="666" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="674" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="674" x2="838" y2="674" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="690" font-size="11.5" font-weight="normal" fill="#0f172a">export_type</text>
+    <text x="624.7" y="690" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="504" y1="698" x2="838" y2="698" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="714" font-size="11.5" font-weight="normal" fill="#0f172a">query_condition</text>
+    <text x="651.5" y="714" font-size="10" fill="#64748b">VARCHAR(500)</text>
+    <rect x="505" y="722" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="722" x2="838" y2="722" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="738" font-size="11.5" font-weight="normal" fill="#0f172a">mask_rule</text>
+    <text x="611.3" y="738" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="504" y1="746" x2="838" y2="746" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="762" font-size="11.5" font-weight="normal" fill="#0f172a">need_approve</text>
+    <text x="631.4" y="762" font-size="10" fill="#64748b">TINYINT</text>
+    <rect x="505" y="770" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="770" x2="838" y2="770" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="786" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="591.2" y="786" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="504" y1="794" x2="838" y2="794" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="810" font-size="11.5" font-weight="normal" fill="#0f172a">file_name</text>
+    <text x="611.3" y="810" font-size="10" fill="#64748b">VARCHAR(128)</text>
+    <rect x="505" y="818" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="818" x2="838" y2="818" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="834" font-size="11.5" font-weight="normal" fill="#0f172a">file_sha256</text>
+    <text x="624.7" y="834" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="504" y1="842" x2="838" y2="842" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="858" font-size="11.5" font-weight="normal" fill="#0f172a">row_count</text>
+    <text x="611.3" y="858" font-size="10" fill="#64748b">INT</text>
+    <rect x="505" y="866" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="866" x2="838" y2="866" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="882" font-size="11.5" font-weight="normal" fill="#0f172a">downloaded_count</text>
+    <text x="658.2" y="882" font-size="10" fill="#64748b">INT</text>
+    <line x1="504" y1="890" x2="838" y2="890" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="906" font-size="11.5" font-weight="normal" fill="#0f172a">ip</text>
+    <text x="564.4" y="906" font-size="10" fill="#64748b">VARCHAR(45)</text>
+    <rect x="505" y="914" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="914" x2="838" y2="914" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="930" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="930" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_system__operation_log">
+    <rect x="66" y="714" width="334" height="256" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 66 720 A 6 6 0 0 1 72 714 L 394 714 A 6 6 0 0 1 400 720 L 400 748 L 66 748 Z" fill="#2563eb"/>
+    <text x="76" y="736" font-size="12.5" font-weight="700" fill="#ffffff">operation_log</text>
+    <text x="390" y="735" font-size="11" fill="#f1f5f9" text-anchor="end">业务操作日志表</text>
+    <rect x="67" y="748" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="748" x2="400" y2="748" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="751.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="763.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="764" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="764" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="772" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="772" x2="400" y2="772" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="70" y="775.5" width="34" height="17" rx="3" fill="#dbeafe"/>
+    <text x="87" y="787.5" font-size="9.5" font-weight="700" fill="#1d4ed8" text-anchor="middle">FK</text>
+    <text x="110" y="788" font-size="11.5" font-weight="normal" fill="#0f172a">user_id</text>
+    <text x="159.9" y="788" font-size="10" fill="#64748b">BIGINT</text>
+    <line x1="66" y1="796" x2="400" y2="796" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="812" font-size="11.5" font-weight="normal" fill="#0f172a">user_name</text>
+    <text x="173.3" y="812" font-size="10" fill="#64748b">VARCHAR(50)</text>
+    <rect x="67" y="820" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="820" x2="400" y2="820" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="836" font-size="11.5" font-weight="normal" fill="#0f172a">role</text>
+    <text x="139.8" y="836" font-size="10" fill="#64748b">VARCHAR(20)</text>
+    <line x1="66" y1="844" x2="400" y2="844" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="860" font-size="11.5" font-weight="normal" fill="#0f172a">action</text>
+    <text x="153.2" y="860" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="67" y="868" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="868" x2="400" y2="868" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="884" font-size="11.5" font-weight="normal" fill="#0f172a">detail</text>
+    <text x="153.2" y="884" font-size="10" fill="#64748b">VARCHAR(500)</text>
+    <line x1="66" y1="892" x2="400" y2="892" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="908" font-size="11.5" font-weight="normal" fill="#0f172a">trace_id</text>
+    <text x="166.6" y="908" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <rect x="67" y="916" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="916" x2="400" y2="916" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="932" font-size="11.5" font-weight="normal" fill="#0f172a">ip</text>
+    <text x="126.4" y="932" font-size="10" fill="#64748b">VARCHAR(45)</text>
+    <line x1="66" y1="940" x2="400" y2="940" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="956" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="180.0" y="956" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_system__mq_outbox">
+    <rect x="66" y="1004" width="334" height="328" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 66 1010 A 6 6 0 0 1 72 1004 L 394 1004 A 6 6 0 0 1 400 1010 L 400 1038 L 66 1038 Z" fill="#2563eb"/>
+    <text x="76" y="1026" font-size="12.5" font-weight="700" fill="#ffffff">mq_outbox</text>
+    <text x="390" y="1025" font-size="11" fill="#f1f5f9" text-anchor="end">Outbox可</text>
+    <rect x="67" y="1038" width="332" height="24" fill="#fffbeb"/>
+    <line x1="66" y1="1038" x2="400" y2="1038" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="72" y="1041.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="86" y="1053.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="110" y="1054" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="126.4" y="1054" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="1062" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1062" x2="400" y2="1062" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="85" y="1077.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="110" y="1078" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="166.6" y="1078" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="66" y1="1086" x2="400" y2="1086" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1102" font-size="11.5" font-weight="normal" fill="#0f172a">routing_key</text>
+    <text x="186.7" y="1102" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="67" y="1110" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1110" x2="400" y2="1110" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1126" font-size="11.5" font-weight="normal" fill="#0f172a">biz_type</text>
+    <text x="166.6" y="1126" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="66" y1="1134" x2="400" y2="1134" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1150" font-size="11.5" font-weight="normal" fill="#0f172a">biz_id</text>
+    <text x="153.2" y="1150" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="67" y="1158" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1158" x2="400" y2="1158" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1174" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="186.7" y="1174" font-size="10" fill="#64748b">INT</text>
+    <line x1="66" y1="1182" x2="400" y2="1182" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1198" font-size="11.5" font-weight="normal" fill="#0f172a">payload</text>
+    <text x="159.9" y="1198" font-size="10" fill="#64748b">TEXT</text>
+    <rect x="67" y="1206" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1206" x2="400" y2="1206" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1222" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="153.2" y="1222" font-size="10" fill="#64748b">VARCHAR(16)</text>
+    <line x1="66" y1="1230" x2="400" y2="1230" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1246" font-size="11.5" font-weight="normal" fill="#0f172a">retry_count</text>
+    <text x="186.7" y="1246" font-size="10" fill="#64748b">INT</text>
+    <rect x="67" y="1254" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1254" x2="400" y2="1254" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1270" font-size="11.5" font-weight="normal" fill="#0f172a">next_retry_at</text>
+    <text x="200.1" y="1270" font-size="10" fill="#64748b">DATETIME</text>
+    <line x1="66" y1="1278" x2="400" y2="1278" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1294" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="180.0" y="1294" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="67" y="1302" width="332" height="24" fill="#f8fafc"/>
+    <line x1="66" y1="1302" x2="400" y2="1302" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="110" y="1318" font-size="11.5" font-weight="normal" fill="#0f172a">sent_at</text>
+    <text x="159.9" y="1318" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_system__mq_consume_log">
+    <rect x="504" y="978" width="334" height="160" rx="6" fill="#ffffff" stroke="#2563eb" stroke-width="1.2"/>
+    <path d="M 504 984 A 6 6 0 0 1 510 978 L 832 978 A 6 6 0 0 1 838 984 L 838 1012 L 504 1012 Z" fill="#2563eb"/>
+    <text x="514" y="1000" font-size="12.5" font-weight="700" fill="#ffffff">mq_consume_log</text>
+    <text x="828" y="999" font-size="11" fill="#f1f5f9" text-anchor="end">MQ消费幂等记</text>
+    <rect x="505" y="1012" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="1012" x2="838" y2="1012" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="1015.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="1027.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="1028" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="1028" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="1036" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1036" x2="838" y2="1036" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1052" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="604.6" y="1052" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="504" y1="1060" x2="838" y2="1060" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1076" font-size="11.5" font-weight="normal" fill="#0f172a">consumer_group</text>
+    <text x="644.8" y="1076" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="505" y="1084" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="1084" x2="838" y2="1084" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1100" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="624.7" y="1100" font-size="10" fill="#64748b">INT</text>
+    <line x1="504" y1="1108" x2="838" y2="1108" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="1124" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="1124" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_demand__mq_outbox">
+    <rect x="1032" y="666" width="334" height="328" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <path d="M 1032 672 A 6 6 0 0 1 1038 666 L 1360 666 A 6 6 0 0 1 1366 672 L 1366 700 L 1032 700 Z" fill="#0d9488"/>
+    <text x="1042" y="688" font-size="12.5" font-weight="700" fill="#ffffff">mq_outbox</text>
+    <text x="1356" y="687" font-size="11" fill="#f1f5f9" text-anchor="end">Outbox可</text>
+    <rect x="1033" y="700" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1032" y1="700" x2="1366" y2="700" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1038" y="703.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1052" y="715.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1076" y="716" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1092.4" y="716" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="724" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="724" x2="1366" y2="724" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1051" y="739.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="1076" y="740" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="1132.6" y="740" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="1032" y1="748" x2="1366" y2="748" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="764" font-size="11.5" font-weight="normal" fill="#0f172a">routing_key</text>
+    <text x="1152.7" y="764" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="1033" y="772" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="772" x2="1366" y2="772" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="788" font-size="11.5" font-weight="normal" fill="#0f172a">biz_type</text>
+    <text x="1132.6" y="788" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="1032" y1="796" x2="1366" y2="796" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="812" font-size="11.5" font-weight="normal" fill="#0f172a">biz_id</text>
+    <text x="1119.2" y="812" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="820" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="820" x2="1366" y2="820" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="836" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="1152.7" y="836" font-size="10" fill="#64748b">INT</text>
+    <line x1="1032" y1="844" x2="1366" y2="844" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="860" font-size="11.5" font-weight="normal" fill="#0f172a">payload</text>
+    <text x="1125.9" y="860" font-size="10" fill="#64748b">TEXT</text>
+    <rect x="1033" y="868" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="868" x2="1366" y2="868" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="884" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="1119.2" y="884" font-size="10" fill="#64748b">VARCHAR(16)</text>
+    <line x1="1032" y1="892" x2="1366" y2="892" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="908" font-size="11.5" font-weight="normal" fill="#0f172a">retry_count</text>
+    <text x="1152.7" y="908" font-size="10" fill="#64748b">INT</text>
+    <rect x="1033" y="916" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="916" x2="1366" y2="916" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="932" font-size="11.5" font-weight="normal" fill="#0f172a">next_retry_at</text>
+    <text x="1166.1" y="932" font-size="10" fill="#64748b">DATETIME</text>
+    <line x1="1032" y1="940" x2="1366" y2="940" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="956" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1146.0" y="956" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="1033" y="964" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="964" x2="1366" y2="964" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="980" font-size="11.5" font-weight="normal" fill="#0f172a">sent_at</text>
+    <text x="1125.9" y="980" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_demand__mq_consume_log">
+    <rect x="1470" y="762" width="334" height="160" rx="6" fill="#ffffff" stroke="#0d9488" stroke-width="1.2"/>
+    <path d="M 1470 768 A 6 6 0 0 1 1476 762 L 1798 762 A 6 6 0 0 1 1804 768 L 1804 796 L 1470 796 Z" fill="#0d9488"/>
+    <text x="1480" y="784" font-size="12.5" font-weight="700" fill="#ffffff">mq_consume_log</text>
+    <text x="1794" y="783" font-size="11" fill="#f1f5f9" text-anchor="end">MQ消费幂等记</text>
+    <rect x="1471" y="796" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1470" y1="796" x2="1804" y2="796" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1476" y="799.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1490" y="811.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1514" y="812" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1530.4" y="812" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="820" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="820" x2="1804" y2="820" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="836" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="1570.6" y="836" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="1470" y1="844" x2="1804" y2="844" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="860" font-size="11.5" font-weight="normal" fill="#0f172a">consumer_group</text>
+    <text x="1610.8" y="860" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="1471" y="868" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="868" x2="1804" y2="868" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="884" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="1590.7" y="884" font-size="10" fill="#64748b">INT</text>
+    <line x1="1470" y1="892" x2="1804" y2="892" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="908" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1584.0" y="908" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_procurement__mq_outbox">
+    <rect x="504" y="2152" width="334" height="328" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 504 2158 A 6 6 0 0 1 510 2152 L 832 2152 A 6 6 0 0 1 838 2158 L 838 2186 L 504 2186 Z" fill="#7c3aed"/>
+    <text x="514" y="2174" font-size="12.5" font-weight="700" fill="#ffffff">mq_outbox</text>
+    <text x="828" y="2173" font-size="11" fill="#f1f5f9" text-anchor="end">Outbox可</text>
+    <rect x="505" y="2186" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="2186" x2="838" y2="2186" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="2189.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="2201.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="2202" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="2202" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="2210" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2210" x2="838" y2="2210" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="523" y="2225.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="548" y="2226" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="604.6" y="2226" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="504" y1="2234" x2="838" y2="2234" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2250" font-size="11.5" font-weight="normal" fill="#0f172a">routing_key</text>
+    <text x="624.7" y="2250" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="505" y="2258" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2258" x2="838" y2="2258" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2274" font-size="11.5" font-weight="normal" fill="#0f172a">biz_type</text>
+    <text x="604.6" y="2274" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="504" y1="2282" x2="838" y2="2282" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2298" font-size="11.5" font-weight="normal" fill="#0f172a">biz_id</text>
+    <text x="591.2" y="2298" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="2306" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2306" x2="838" y2="2306" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2322" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="624.7" y="2322" font-size="10" fill="#64748b">INT</text>
+    <line x1="504" y1="2330" x2="838" y2="2330" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2346" font-size="11.5" font-weight="normal" fill="#0f172a">payload</text>
+    <text x="597.9" y="2346" font-size="10" fill="#64748b">TEXT</text>
+    <rect x="505" y="2354" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2354" x2="838" y2="2354" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2370" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="591.2" y="2370" font-size="10" fill="#64748b">VARCHAR(16)</text>
+    <line x1="504" y1="2378" x2="838" y2="2378" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2394" font-size="11.5" font-weight="normal" fill="#0f172a">retry_count</text>
+    <text x="624.7" y="2394" font-size="10" fill="#64748b">INT</text>
+    <rect x="505" y="2402" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2402" x2="838" y2="2402" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2418" font-size="11.5" font-weight="normal" fill="#0f172a">next_retry_at</text>
+    <text x="638.1" y="2418" font-size="10" fill="#64748b">DATETIME</text>
+    <line x1="504" y1="2426" x2="838" y2="2426" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2442" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="2442" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="505" y="2450" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2450" x2="838" y2="2450" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2466" font-size="11.5" font-weight="normal" fill="#0f172a">sent_at</text>
+    <text x="597.9" y="2466" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_procurement__mq_consume_log">
+    <rect x="504" y="2514" width="334" height="160" rx="6" fill="#ffffff" stroke="#7c3aed" stroke-width="1.2"/>
+    <path d="M 504 2520 A 6 6 0 0 1 510 2514 L 832 2514 A 6 6 0 0 1 838 2520 L 838 2548 L 504 2548 Z" fill="#7c3aed"/>
+    <text x="514" y="2536" font-size="12.5" font-weight="700" fill="#ffffff">mq_consume_log</text>
+    <text x="828" y="2535" font-size="11" fill="#f1f5f9" text-anchor="end">MQ消费幂等记</text>
+    <rect x="505" y="2548" width="332" height="24" fill="#fffbeb"/>
+    <line x1="504" y1="2548" x2="838" y2="2548" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="510" y="2551.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="524" y="2563.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="548" y="2564" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="564.4" y="2564" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="505" y="2572" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2572" x2="838" y2="2572" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2588" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="604.6" y="2588" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="504" y1="2596" x2="838" y2="2596" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2612" font-size="11.5" font-weight="normal" fill="#0f172a">consumer_group</text>
+    <text x="644.8" y="2612" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="505" y="2620" width="332" height="24" fill="#f8fafc"/>
+    <line x1="504" y1="2620" x2="838" y2="2620" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2636" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="624.7" y="2636" font-size="10" fill="#64748b">INT</text>
+    <line x1="504" y1="2644" x2="838" y2="2644" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="548" y="2660" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="618.0" y="2660" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_inventory__mq_outbox">
+    <rect x="1032" y="2104" width="334" height="328" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <path d="M 1032 2110 A 6 6 0 0 1 1038 2104 L 1360 2104 A 6 6 0 0 1 1366 2110 L 1366 2138 L 1032 2138 Z" fill="#16a34a"/>
+    <text x="1042" y="2126" font-size="12.5" font-weight="700" fill="#ffffff">mq_outbox</text>
+    <text x="1356" y="2125" font-size="11" fill="#f1f5f9" text-anchor="end">Outbox可</text>
+    <rect x="1033" y="2138" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1032" y1="2138" x2="1366" y2="2138" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1038" y="2141.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1052" y="2153.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1076" y="2154" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1092.4" y="2154" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="2162" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2162" x2="1366" y2="2162" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1051" y="2177.5" font-size="9" font-weight="600" fill="#64748b" text-anchor="middle">UQ</text>
+    <text x="1076" y="2178" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="1132.6" y="2178" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="1032" y1="2186" x2="1366" y2="2186" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2202" font-size="11.5" font-weight="normal" fill="#0f172a">routing_key</text>
+    <text x="1152.7" y="2202" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="1033" y="2210" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2210" x2="1366" y2="2210" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2226" font-size="11.5" font-weight="normal" fill="#0f172a">biz_type</text>
+    <text x="1132.6" y="2226" font-size="10" fill="#64748b">VARCHAR(32)</text>
+    <line x1="1032" y1="2234" x2="1366" y2="2234" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2250" font-size="11.5" font-weight="normal" fill="#0f172a">biz_id</text>
+    <text x="1119.2" y="2250" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1033" y="2258" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2258" x2="1366" y2="2258" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2274" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="1152.7" y="2274" font-size="10" fill="#64748b">INT</text>
+    <line x1="1032" y1="2282" x2="1366" y2="2282" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2298" font-size="11.5" font-weight="normal" fill="#0f172a">payload</text>
+    <text x="1125.9" y="2298" font-size="10" fill="#64748b">TEXT</text>
+    <rect x="1033" y="2306" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2306" x2="1366" y2="2306" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2322" font-size="11.5" font-weight="normal" fill="#0f172a">status</text>
+    <text x="1119.2" y="2322" font-size="10" fill="#64748b">VARCHAR(16)</text>
+    <line x1="1032" y1="2330" x2="1366" y2="2330" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2346" font-size="11.5" font-weight="normal" fill="#0f172a">retry_count</text>
+    <text x="1152.7" y="2346" font-size="10" fill="#64748b">INT</text>
+    <rect x="1033" y="2354" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2354" x2="1366" y2="2354" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2370" font-size="11.5" font-weight="normal" fill="#0f172a">next_retry_at</text>
+    <text x="1166.1" y="2370" font-size="10" fill="#64748b">DATETIME</text>
+    <line x1="1032" y1="2378" x2="1366" y2="2378" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2394" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1146.0" y="2394" font-size="10" fill="#64748b">DATETIME</text>
+    <rect x="1033" y="2402" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1032" y1="2402" x2="1366" y2="2402" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1076" y="2418" font-size="11.5" font-weight="normal" fill="#0f172a">sent_at</text>
+    <text x="1125.9" y="2418" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+  <g id="card-db_inventory__mq_consume_log">
+    <rect x="1470" y="1958" width="334" height="160" rx="6" fill="#ffffff" stroke="#16a34a" stroke-width="1.2"/>
+    <path d="M 1470 1964 A 6 6 0 0 1 1476 1958 L 1798 1958 A 6 6 0 0 1 1804 1964 L 1804 1992 L 1470 1992 Z" fill="#16a34a"/>
+    <text x="1480" y="1980" font-size="12.5" font-weight="700" fill="#ffffff">mq_consume_log</text>
+    <text x="1794" y="1979" font-size="11" fill="#f1f5f9" text-anchor="end">MQ消费幂等记</text>
+    <rect x="1471" y="1992" width="332" height="24" fill="#fffbeb"/>
+    <line x1="1470" y1="1992" x2="1804" y2="1992" stroke="#f1f5f9" stroke-width="0.8"/>
+    <rect x="1476" y="1995.5" width="28" height="17" rx="3" fill="#fde68a"/>
+    <text x="1490" y="2007.5" font-size="10" font-weight="700" fill="#92400e" text-anchor="middle">PK</text>
+    <text x="1514" y="2008" font-size="11.5" font-weight="bold" fill="#0f172a">id</text>
+    <text x="1530.4" y="2008" font-size="10" fill="#64748b">BIGINT</text>
+    <rect x="1471" y="2016" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="2016" x2="1804" y2="2016" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="2032" font-size="11.5" font-weight="normal" fill="#0f172a">event_id</text>
+    <text x="1570.6" y="2032" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <line x1="1470" y1="2040" x2="1804" y2="2040" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="2056" font-size="11.5" font-weight="normal" fill="#0f172a">consumer_group</text>
+    <text x="1610.8" y="2056" font-size="10" fill="#64748b">VARCHAR(64)</text>
+    <rect x="1471" y="2064" width="332" height="24" fill="#f8fafc"/>
+    <line x1="1470" y1="2064" x2="1804" y2="2064" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="2080" font-size="11.5" font-weight="normal" fill="#0f172a">biz_version</text>
+    <text x="1590.7" y="2080" font-size="10" fill="#64748b">INT</text>
+    <line x1="1470" y1="2088" x2="1804" y2="2088" stroke="#f1f5f9" stroke-width="0.8"/>
+    <text x="1514" y="2104" font-size="11.5" font-weight="normal" fill="#0f172a">created_at</text>
+    <text x="1584.0" y="2104" font-size="10" fill="#64748b">DATETIME</text>
+  </g>
+</svg>

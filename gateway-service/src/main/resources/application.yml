@@ -1,0 +1,79 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway-service
+  main:
+    web-application-type: reactive
+  cloud:
+    nacos:
+      server-addr: 127.0.0.1:8848
+      discovery:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+      config:
+        server-addr: 127.0.0.1:8848
+        namespace: public
+        file-extension: yaml
+    gateway:
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Credentials Access-Control-Allow-Origin
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+      routes:
+        # 1. 认证登录、账号、物料主数据、导出与审计 -> system-service
+        # 注意：/api/portal/materials 放在 /api/portal/** 规则之前，确保精确优先匹配到 system-service
+        - id: route-system-auth
+          uri: lb://system-service
+          predicates:
+            - Path=/api/auth/**,/api/users/**,/api/materials/**,/api/suppliers/**
+        - id: route-system-audit-export
+          uri: lb://system-service
+          predicates:
+            - Path=/api/exports/**,/api/audit/**,/api/demo/**
+        - id: route-portal-materials
+          uri: lb://system-service
+          predicates:
+            - Path=/api/portal/materials
+
+        # 2. 需求申请评审与预测 -> demand-service
+        - id: route-demand
+          uri: lb://demand-service
+          predicates:
+            - Path=/api/demands/**,/api/forecasts/**
+
+        # 3. 采购订单、交付签收、供应商门户（除 /api/portal/materials 外）-> procurement-service
+        - id: route-procurement-internal
+          uri: lb://procurement-service
+          predicates:
+            - Path=/api/orders/**,/api/deliveries/**
+        - id: route-procurement-portal
+          uri: lb://procurement-service
+          predicates:
+            - Path=/api/portal/**
+
+        # 4. 库存台账与预警中心 -> inventory-service
+        - id: route-inventory
+          uri: lb://inventory-service
+          predicates:
+            - Path=/api/inventory/**,/api/alerts/**
+
+  config:
+    import:
+      - optional:nacos:gateway-service.yaml
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:sc-supply-chain-jwt-secret-key-2026-at-least-32chars}
+
+logging:
+  level:
+    com.sc: info
+    org.springframework.cloud.gateway: info
+    com.alibaba.nacos: warn

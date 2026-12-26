@@ -1,0 +1,32 @@
+# Nacos Data ID: procurement-service.yaml  (Group: DEFAULT_GROUP, 格式: YAML)
+server:
+  port: 8083
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3307/db_procurement?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: PG_PROCUREMENT_SERVICE
+    send-message-timeout: 3000
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:sc-supply-chain-jwt-secret-key-2026-at-least-32chars}
+
+purchase:
+  confirm-remind-delay-level: 16   # S02 超时催办：使用 RocketMQ 第 16 级延迟消息（30 分钟），生产可调 17 级(1h) 或配合定时兜底扫描
+  confirm-timeout-hours: 48

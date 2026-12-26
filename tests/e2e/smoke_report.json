@@ -1,0 +1,181 @@
+{
+  "passed": 35,
+  "total": 35,
+  "results": [
+    {
+      "name": "S01 未登录访问返回 40101",
+      "ok": true,
+      "detail": "http=401(exp 401) code=40101(exp 40101) msg=未登录或登录令牌已过期，请重新登录"
+    },
+    {
+      "name": "S02 伪造身份头仍被网关拦截 40101",
+      "ok": true,
+      "detail": "http=401(exp 401) code=40101(exp 40101) msg=未登录或登录令牌已过期，请重新登录"
+    },
+    {
+      "name": "S03 网关拦截外网穿透 /internal/**",
+      "ok": true,
+      "detail": "http=404"
+    },
+    {
+      "name": "S04 错误密码登录 40101",
+      "ok": true,
+      "detail": "http=401(exp 401) code=40101(exp 40101) msg=用户名或密码错误"
+    },
+    {
+      "name": "S05 6 个核心角色演示账号 BCrypt 登录全部成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S06 供应商访问内部接口角色拦截 40300",
+      "ok": true,
+      "detail": "http=403(exp 403) code=40300(exp 40300) msg=当前角色 SUPPLIER 无权执行此操作"
+    },
+    {
+      "name": "S07 计划员参考单价脱敏为 *** 且行标记 masked=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S08 采购员参考单价为明文",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S09 供应商门户物料只含 6 个非敏感字段（无 refPrice / safetyStock）",
+      "ok": true,
+      "detail": "keys=['leadTimeDays', 'materialCode', 'materialName', 'moq', 'spec', 'unit']"
+    },
+    {
+      "name": "S10 供应商A门户订单只返回本企业（supplier_id=1）",
+      "ok": true,
+      "detail": "supplierIds={1}"
+    },
+    {
+      "name": "S11 供应商A访问供应商B订单 IDOR 拦截 40301",
+      "ok": true,
+      "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+    },
+    {
+      "name": "S12 供应商篡改 URL supplierId 拦截 40301",
+      "ok": true,
+      "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+    },
+    {
+      "name": "S13 申请人审批本人申请拦截 40901（职责分离）",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40901(exp 40901) msg=职责分离限制：不能审批本人提交的需求申请"
+    },
+    {
+      "name": "S14 另一计划员评审通过",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S15 过期 version 重复评审乐观锁拦截 40902",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40902(exp 40902) msg=乐观锁冲突：该申请已被他人处理，请刷新后重试"
+    },
+    {
+      "name": "S16 ML 四模型在线预测成功（mlAvailable=true，LightGBM/WAPE 均非空）",
+      "ok": true,
+      "detail": "LGB=452.91 WAPE=7.68 推荐=HOLT_WINTERS"
+    },
+    {
+      "name": "S17 采购员下单成功并声明 quotaSyncMode=ASYNC_MQ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S18 RocketMQ CG_DEMAND_QUOTA 异步核销 50 件并将申请流转为 ORDERED",
+      "ok": true,
+      "detail": "got=(50.0, 'ORDERED')"
+    },
+    {
+      "name": "S19 待确认订单取消成功（本地事务写 Outbox）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S20 RocketMQ 取消事件异步回退 ordered_qty=0 并恢复申请为 APPROVED",
+      "ok": true,
+      "detail": "got=(0.0, 'APPROVED')"
+    },
+    {
+      "name": "S21 关闭测试申请完成现场清理（不污染需求池）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S22 ASN 超发拦截 40920",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40920(exp 40920) msg=超过订单未发数量，禁止超发：订购 300，已发 80，本次最多可发 220"
+    },
+    {
+      "name": "S23 签收超收拦截 40921",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40921(exp 40921) msg=实收数量超过送货单行剩余数量，禁止超收（本行剩余 26，本次提交 36）"
+    },
+    {
+      "name": "S24 正常签收返回 stockSyncMode=ASYNC_MQ",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S25 相同 requestId 重复签收拦截 40903",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：requestId=SMK-RCV-8e35... 已处理过，重复提交已拒绝，库存未重复增加！"
+    },
+    {
+      "name": "S26 RocketMQ 异步入库使库存精确增加一次（防重复扣加）",
+      "ok": true,
+      "detail": "144.0->146.0 (+2.0)"
+    },
+    {
+      "name": "S27 手动出库成功",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S28 手动出库重复 requestId 拦截 40903",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：该出库请求已提交过，未重复扣减库存"
+    },
+    {
+      "name": "S29 超库存出库拦截 40910（防负库存）",
+      "ok": true,
+      "detail": "http=409(exp 409) code=40910(exp 40910) msg=库存不足拦截：当前可用库存仅 872.30，无法出库 999999999，库存不会被扣成负数"
+    },
+    {
+      "name": "S30 全量对账导出进入 PENDING 审批态",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S31 未审批导出下载拦截 40303",
+      "ok": true,
+      "detail": "http=403(exp 403) code=40303(exp 40303) msg=该导出文件当前状态不可下载（状态：PENDING，需管理员审批通过）"
+    },
+    {
+      "name": "S32 他人下载导出文件拦截 40302",
+      "ok": true,
+      "detail": "http=403(exp 403) code=40302(exp 40302) msg=导出文件归属校验失败：只能下载本人创建的导出文件（或管理员），已记录日志"
+    },
+    {
+      "name": "S33 管理员审批通过导出",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S34 审批后本人下载 xlsx 字节流且 SHA-256 与登记指纹一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "S35 MQ 监控显示 brokerStatus=UP、Outbox NEW 异步收敛到 0、SENT>0",
+      "ok": true,
+      "detail": "broker=UP outboxStats={'NEW': 0, 'SENT': 41, 'FAIL': 0}"
+    }
+  ]
+}

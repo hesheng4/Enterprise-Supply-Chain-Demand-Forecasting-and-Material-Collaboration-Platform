@@ -1,0 +1,59 @@
+# Nacos Data ID: demand-service.yaml  (Group: DEFAULT_GROUP, 格式: YAML)
+server:
+  port: 8082
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3307/db_demand?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: true   # 开启 Feign 集成 Resilience4j 熔断降级
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: PG_DEMAND_SERVICE
+    send-message-timeout: 3000
+
+# Resilience4j 超时与熔断配置（对应调用 Python ML 预测微服务的 Feign 客户端名称 mlForecastClient）
+resilience4j:
+  circuitbreaker:
+    instances:
+      mlForecastClient:
+        sliding-window-type: COUNT_BASED      # 基于调用次数滑动窗口
+        sliding-window-size: 10
+        minimum-number-of-calls: 10           # 关键！默认是100，不设成10的话前10次失败不会触发熔断
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 15s   # 熔断打开后 15 秒进入半开试探，避免一直打挂 ML 服务
+        register-health-indicator: false
+  timelimiter:
+    instances:
+      internalFeign:
+        timeout-duration: 5s
+      mlForecastClient:
+        timeout-duration: 5s               # ML 预测最多等 5 秒，超时立即触发 fallback 降级到本地 WMA/SMA
+  thread-pool-bulkhead:
+    instances:
+      mlForecastClient:
+        max-thread-pool-size: 8
+        core-thread-pool-size: 4
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:sc-supply-chain-jwt-secret-key-2026-at-least-32chars}
+
+# ML 预测微服务调用参数（Feign 直连内网地址；若把 ML 也注册进 Nacos 可改为服务名）
+forecast:
+  use-cache: true                         # 历史数据指纹缓存开关（支持 Nacos 热更新演示与 S07 能耗对比）
+  ml-url: http://127.0.0.1:8000
+  internal-api-key: sc-internal-ml-key-2026
+  connect-timeout-ms: 2000
+  read-timeout-ms: 5000

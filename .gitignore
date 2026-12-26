@@ -1,0 +1,36 @@
+# ===== Java / Maven 构建产物 =====
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+hs_err_pid*
+
+# ===== 前端构建与依赖 =====
+node_modules/
+frontend/dist/
+frontend/node_modules/
+*.local
+.vite/
+
+# ===== Python 虚拟环境与缓存 =====
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# ===== 本机便携运行时与临时缓存（不纳入版本库） =====
+.runtime/
+.cache/
+.workbuddy/
+*.log
+
+# ===== IDE / 操作系统 =====
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+.DS_Store
+Thumbs.db

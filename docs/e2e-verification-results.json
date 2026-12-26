@@ -1,0 +1,842 @@
+{
+  "generatedAt": "2026-12-26 16:13:51",
+  "summary": {
+    "passed": 152,
+    "total": 152,
+    "allPassed": true
+  },
+  "suites": [
+    {
+      "suite": "S-A 核心业务与安全全链路（经网关 8080）",
+      "passed": 68,
+      "total": 68,
+      "note": "覆盖鉴权 40101、角色 40300、IDOR 隔离 40301、价格脱敏、40901/40902、MQ 额度核销与取消回退、超发 40920/超收 40921/幂等 40903/负库存 40910、预警 MQ 触发与跨服务转草稿、导出审批与 SHA-256/Excel 脱敏/水印。",
+      "results": [
+        {
+          "name": "A01 未登录访问受保护接口返回 40101",
+          "ok": true,
+          "detail": "http=401(exp 401) code=40101(exp 40101) msg=未登录或登录令牌已过期，请重新登录"
+        },
+        {
+          "name": "A02 伪造 X-Role 请求头被网关剥离仍 40101",
+          "ok": true,
+          "detail": "http=401(exp 401) code=40101(exp 40101) msg=未登录或登录令牌已过期，请重新登录"
+        },
+        {
+          "name": "A03 网关禁止外网穿透 /internal/**",
+          "ok": true,
+          "detail": "http=404 body={'code': 40401, 'message': '接口路径不存在：/internal/materials/all', 'data': None}"
+        },
+        {
+          "name": "A04 错误密码登录返回 40101",
+          "ok": true,
+          "detail": "http=401(exp 401) code=40101(exp 40101) msg=用户名或密码错误"
+        },
+        {
+          "name": "A05 7 个演示账号全部 BCrypt 校验登录成功",
+          "ok": true,
+          "detail": "admin:ADMIN,zhangwei:PLANNER,liufang:PLANNER,lina:BUYER,supplierA:SUPPLIER,supplierB:SUPPLIER,supplierC:SUPPLIER"
+        },
+        {
+          "name": "A06 /auth/me 返回当前用户且带 X-Trace-Id 链路头",
+          "ok": true,
+          "detail": "traceId=c0b2d002"
+        },
+        {
+          "name": "A07 供应商访问内部接口按角色拦截 40300",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40300(exp 40300) msg=当前角色 SUPPLIER 无权执行此操作"
+        },
+        {
+          "name": "A08 采购员新建物料被角色矩阵拒绝 40300",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40300(exp 40300) msg=当前角色 BUYER 无权执行此操作"
+        },
+        {
+          "name": "A09 计划员查询物料列表成功",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "A10 计划员参考单价脱敏为 *** 且行标记 masked=true",
+          "ok": true,
+          "detail": "refPrice=*** masked=True"
+        },
+        {
+          "name": "A11 采购员查询物料列表成功",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "A12 采购员参考单价为明文",
+          "ok": true,
+          "detail": "refPrice=120.00"
+        },
+        {
+          "name": "A13 供应商门户物料接口成功",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "A14 门户物料只暴露 6 个非敏感字段（无 refPrice/safetyStock）",
+          "ok": true,
+          "detail": "keys=['leadTimeDays', 'materialCode', 'materialName', 'moq', 'spec', 'unit']"
+        },
+        {
+          "name": "A15 供应商A门户订单列表成功",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "A16 供应商A只能看到本企业订单（supplier_id 强制隔离）",
+          "ok": true,
+          "detail": "count=3 supplierIds={1}"
+        },
+        {
+          "name": "A17 采购员查询内部订单列表",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "A18 供应商A访问供应商B订单详情 IDOR 拦截 40301",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+        },
+        {
+          "name": "A19 供应商A给供应商B订单发货 IDOR 拦截 40301",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+        },
+        {
+          "name": "A20 供应商篡改 URL supplierId=2 拦截 40301",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+        },
+        {
+          "name": "B01 计划员新建并提交需求申请",
+          "ok": true,
+          "detail": "http=200 code=0 msg=申请已保存"
+        },
+        {
+          "name": "B02 查询申请详情（含版本与明细）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "B03 申请人审批本人申请硬性拦截 40901（职责分离）",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40901(exp 40901) msg=职责分离限制：不能审批本人提交的需求申请"
+        },
+        {
+          "name": "B04 非本人计划员评审通过",
+          "ok": true,
+          "detail": "http=200 code=0 msg=评审已提交"
+        },
+        {
+          "name": "B05 过期 version 并发重复评审拦截 40902",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40902(exp 40902) msg=乐观锁冲突：该申请已被他人处理，请刷新后重试"
+        },
+        {
+          "name": "B06 停用物料 M-1099 禁止新建申请 40900",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40900(exp 40900) msg=物料 M-1099 已停用，不允许新建申请"
+        },
+        {
+          "name": "C01 采购员按已批准明细全量下单成功",
+          "ok": true,
+          "detail": "http=200 code=0 msg=下单成功，已发送给供应商确认"
+        },
+        {
+          "name": "C02 下单响应声明 quotaSyncMode=ASYNC_MQ",
+          "ok": true,
+          "detail": "resp={'id': 5, 'poNo': 'PO202612261542271753', 'status': 'PENDING_CONFIRM', 'totalAmount': '47400.00', 'version': 0, 'quotaSyncMode': 'ASYNC_MQ', 'applyStatusNote': '申请明细 ordered_qty 与状态由 demand-service 消费 RocketMQ 事件后在秒级内更新'}"
+        },
+        {
+          "name": "C03 RocketMQ CG_DEMAND_QUOTA 异步核销 ordered_qty 达全量",
+          "ok": true,
+          "detail": "ordered_qty=400.0 expected=400.0"
+        },
+        {
+          "name": "C04 全部下完自动流转申请状态 ORDERED",
+          "ok": true,
+          "detail": "status=ORDERED"
+        },
+        {
+          "name": "C05 异步核销后额度稳定未发生重复累加",
+          "ok": true,
+          "detail": "ordered_qty=400.0"
+        },
+        {
+          "name": "C06 已全部转采购的明细再次下单同步拦截 40900",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40900(exp 40900) msg=该申请明细尚未通过评审或已全部转采购，不能下单"
+        },
+        {
+          "name": "C07 供应商A门户确认订单 CONFIRMED",
+          "ok": true,
+          "detail": "http=200 code=0 msg=已确认按期交货"
+        },
+        {
+          "name": "C08 已确认订单不可直接取消 40900",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40900(exp 40900) msg=只有待确认（PENDING_CONFIRM）状态的订单可以取消"
+        },
+        {
+          "name": "C09 取消测试申请审批通过",
+          "ok": true,
+          "detail": "http=200 code=0 msg=评审已提交"
+        },
+        {
+          "name": "C09b 取消测试下单成功",
+          "ok": true,
+          "detail": "{'code': 0, 'message': '下单成功，已发送给供应商确认', 'data': {'id': 6, 'poNo': 'PO202612261542326985', 'status': 'PENDING_CONFIRM', 'totalAmount': '1680.00', 'version': 0, 'quotaSyncMode': 'ASYNC_MQ', 'applyStatu"
+        },
+        {
+          "name": "C10 待确认订单取消成功（本地事务写 Outbox）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=订单已取消，申请下单额度通过 RocketMQ 异步回退"
+        },
+        {
+          "name": "C11 RocketMQ 取消事件触发 ordered_qty 异步回退到 0",
+          "ok": true,
+          "detail": "before=60.00, after=0.00"
+        },
+        {
+          "name": "C12 回退后申请状态恢复 APPROVED",
+          "ok": true,
+          "detail": "status=APPROVED"
+        },
+        {
+          "name": "D01 采购员接受交期异议（处理协商记录）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=异议已处理"
+        },
+        {
+          "name": "D02 协商接受后订单状态流转 CONFIRMED",
+          "ok": true,
+          "detail": "status=CONFIRMED"
+        },
+        {
+          "name": "D03 查询在途送货单详情",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "D04 供应商 ASN 发货超订购剩余量拦截 40920（防超发）",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40920(exp 40920) msg=超过订单未发数量，禁止超发：订购 300，已发 80，本次最多可发 220"
+        },
+        {
+          "name": "D05 实收超送货行剩余数量拦截 40921（防超收）",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40921(exp 40921) msg=实收数量超过送货单行剩余数量，禁止超收（本行剩余 80，本次提交 90）"
+        },
+        {
+          "name": "D06 到货签收成功（本地事务提交并写 Outbox）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=签收成功，入库事件已通过 RocketMQ 异步同步至库存服务"
+        },
+        {
+          "name": "D07 签收响应 stockSyncMode=ASYNC_MQ 且事件已投递",
+          "ok": true,
+          "detail": "{'receiptNo': 'RC202612261542380798', 'deliveryId': 1, 'status': 'PART_RECEIVED', 'poStatus': 'PART_RECEIVED', 'stockSyncMode': 'ASYNC_MQ', 'inboundEventStatus': 'SENT（已投递库存服务消费入账）', 'stockChanged': 1, 'affectedMaterials': 1, 'mqEventWritten': True}"
+        },
+        {
+          "name": "D08 相同 requestId 重复签收幂等拦截 40903",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：requestId=E2E-RCV-94dd... 已处理过，重复提交已拒绝，库存未重复增加！"
+        },
+        {
+          "name": "D09 RocketMQ CG_INV_STOCK 异步入库库存精确增加且未重复加",
+          "ok": true,
+          "detail": "before=90.0 expected=120.0 actual=120.0"
+        },
+        {
+          "name": "D10 手动出库 10 件成功",
+          "ok": true,
+          "detail": "http=200 code=0 msg=领料出库成功"
+        },
+        {
+          "name": "D11 手动出库重复 requestId 幂等拦截 40903",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：该出库请求已提交过，未重复扣减库存"
+        },
+        {
+          "name": "D12 重复出库拦截后库存仅扣减一次（10 件）",
+          "ok": true,
+          "detail": "before=918.3 after=908.3"
+        },
+        {
+          "name": "D13 出库数量超过现有库存拦截 40910（防负库存）",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40910(exp 40910) msg=库存不足拦截：当前可用库存仅 908.30，无法出库 99999999，库存不会被扣成负数"
+        },
+        {
+          "name": "F00 物料 2 领料出库 790 件（触发 changed MQ 事件）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=领料出库成功"
+        },
+        {
+          "name": "F00 物料 5 领料出库 233 件（触发 changed MQ 事件）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=领料出库成功"
+        },
+        {
+          "name": "F03 MQ 事件驱动（CG_ALERT 消费 SC_STOCK_EVENT:changed）自动生成 OPEN 缺料预警，无需手动重算",
+          "ok": true,
+          "detail": "OPEN alerts=[(2, 'HIGH', '200.0'), (5, 'HIGH', '150.0')]"
+        },
+        {
+          "name": "F04 预警一键转补货草稿（跨服务 Feign 调 demand 建单）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=已生成补货申请草稿，请前往需求申请页确认后提交评审"
+        },
+        {
+          "name": "F05 生成的 DRAFT 草稿真实写入 demand 库且申请人非管理员代建",
+          "ok": true,
+          "detail": "draftApplyNo=DA20261226966882 status=DRAFT"
+        },
+        {
+          "name": "F06 忽略预警填写原因后关闭（closeType=IGNORE）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=已忽略该预警并记录忽略原因"
+        },
+        {
+          "name": "G01 计划员申请全量对账导出（触发审批）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=该导出涉及大批量敏感价格数据，已提交管理员审批（S01）"
+        },
+        {
+          "name": "G02 全量对账导出进入 PENDING 审批态（needApprove=true）",
+          "ok": true,
+          "detail": "{'id': 1, 'exportNo': 'EXP202612261542472260', 'status': 'PENDING', 'needApprove': True, 'rowCount': 6, 'fileSha256': '2e6ef0bbb809ecc14175c623c0b63a7fa310dfc33d7e65a480d671897af65be1', 'maskRule': 'PRICE_FULL_MASK'}"
+        },
+        {
+          "name": "G03 未审批导出文件下载拦截 40303",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40303(exp 40303) msg=该导出文件当前状态不可下载（状态：PENDING，需管理员审批通过）"
+        },
+        {
+          "name": "G04 非本人下载他人导出文件归属拦截 40302",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40302(exp 40302) msg=导出文件归属校验失败：只能下载本人创建的导出文件（或管理员），已记录日志"
+        },
+        {
+          "name": "G05 管理员审批通过导出申请",
+          "ok": true,
+          "detail": "http=200 code=0 msg=审批已提交"
+        },
+        {
+          "name": "G06 审批后本人可下载 Excel 且 SHA-256 与登记指纹完全一致",
+          "ok": true,
+          "detail": "size=4309 sha256=2e6ef0bbb809ecc14175c623..."
+        },
+        {
+          "name": "G07 导出的 xlsx 结构合法、含水印且计划员价格列在 Excel 内为 ***",
+          "ok": true,
+          "detail": "含水印=True 含脱敏***=True"
+        },
+        {
+          "name": "G08 供应商导出内部库存台账被拒绝 40300",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40300(exp 40300) msg=库存台账与需求汇总属于企业内部数据，供应商仅支持导出本企业 PO 或 DELIVERY"
+        },
+        {
+          "name": "G09 管理员查询操作审计日志（MQ SC_AUDIT_LOG 异步落库）",
+          "ok": true,
+          "detail": "http=200 code=0 msg=ok"
+        },
+        {
+          "name": "G10 越权拦截（IDOR）与关键业务动作已记入审计日志",
+          "ok": true,
+          "detail": "actions sample=['下载导出文件', '导出审批通过', '越权下载导出文件拦截', '创建数据导出', '忽略缺料预警', '预警转补货申请草稿', '创建需求申请', '领料出库', '领料出库', '领料出库', '到货签收', '处理交期异议', '取消采购订单', '创建采购订单', '需求评审通过', '创建需求申请', '供应商确认交期', '创建采购订单', '需求评审通过', '创建需求申请']"
+        }
+      ]
+    },
+    {
+      "suite": "S-B ML 在线预测、强制重训与留档",
+      "passed": 6,
+      "total": 6,
+      "note": "修复 OpenFeign 默认 TimeLimiter 命名导致的 1s 误超时后，ML 在线四模型、forceRetrain=true 重训与在线留档验证结果。",
+      "results": [
+        {
+          "name": "E01 ML 在线预测分析接口返回 200 code=0 且未降级",
+          "ok": true,
+          "detail": "mlAvailable=True degradeReason=None"
+        },
+        {
+          "name": "E02 四模型（LightGBM/Holt-Winters/SMA/WMA）预测与 WAPE 齐全",
+          "ok": true,
+          "detail": "LGB=452.91(WAPE=7.68) HW=471.91(WAPE=5.97) SMA=428.13(WAPE=13.58) WMA=429.1(WAPE=14.04)"
+        },
+        {
+          "name": "E03 推荐模型与特征重要性来自真实 ML 服务",
+          "ok": true,
+          "detail": "recommended=HOLT_WINTERS featureImportance=5条"
+        },
+        {
+          "name": "E03b 强制重训（forceRetrain=true）LightGBM 在 5s 超时内成功（TimeLimiter 配置已生效）",
+          "ok": true,
+          "detail": "耗时1.64s LGB predictQty=452.91 wape=7.68 modelVersion=lgb_a4de0df9873a"
+        },
+        {
+          "name": "E05 在线强制重训后执行预测留档成功",
+          "ok": true,
+          "detail": "msg=预测已执行并写入 forecast_record 留档"
+        },
+        {
+          "name": "E07 最新预测留档记录非 fallback（真实在线模型版本）",
+          "ok": true,
+          "detail": "latest modelVersion=hw_additive modelName=HOLT_WINTERS"
+        }
+      ]
+    },
+    {
+      "suite": "S-C ML 宕机、Resilience4j 熔断与业务隔离（真实杀掉 Python 进程）",
+      "passed": 8,
+      "total": 8,
+      "note": "真实停止 127.0.0.1:8000 上的 uvicorn 进程后验证：HTTP 200 降级、本地 SMA/WMA 兜底、modelVersion=fallback 留档、10 次窗口触发熔断 CallNotPermittedException 快速失败、其余业务不受影响。",
+      "results": [
+        {
+          "name": "M01 确认 ML 微服务（127.0.0.1:8000）已真实宕机（TCP 端口不通）",
+          "ok": true,
+          "detail": "mlClosed=True"
+        },
+        {
+          "name": "M02 ML 宕机时预测接口仍返回 HTTP 200 code=0（业务不崩溃）",
+          "ok": true,
+          "detail": "http=200 code=0 耗时=0.11s"
+        },
+        {
+          "name": "M03 正确标记 mlAvailable=false、degraded=true 并给出降级原因",
+          "ok": true,
+          "detail": "mlAvailable=False degraded=True reason=ML 预测微服务暂不可用（连接超时或离线，已触发 Resilience4j 熔断降级）：RetryableException，当前展示本地移动平均兜底建议，不影响正常业务"
+        },
+        {
+          "name": "M04 降级后本地 SMA / WMA 兜底预测正常输出数值，不可用的 ML 模型明确置空并注明原因",
+          "ok": true,
+          "detail": "SMA=704.77 WMA=740.37 LGB=None 推荐=WMA"
+        },
+        {
+          "name": "M05 ML 宕机时手动执行预测仍可落库留档（降级模式留档）",
+          "ok": true,
+          "detail": "msg=预测已留档（ML 降级模式，model_version 标记 fallback） modelVersion=None modelName=None"
+        },
+        {
+          "name": "M06 降级留档记录 modelVersion='fallback' 与在线记录严格区分",
+          "ok": true,
+          "detail": "latest modelVersion=fallback modelName=WMA"
+        },
+        {
+          "name": "M07 连续失败触发 Resilience4j 熔断器打开（后续请求快速失败不继续打击 ML 服务）",
+          "ok": true,
+          "detail": "第11/12次耗时=[0.051, 0.054]s 末次原因=ML 预测微服务暂不可用（连接超时或离线，已触发 Resilience4j 熔断降级）：CallNotPermittedException，当前展示本地移动平均兜底建议，不影响正常业务"
+        },
+        {
+          "name": "M08 ML 微服务宕机时库存/物料/交付等核心供应链业务完全正常（故障隔离）",
+          "ok": true,
+          "detail": "inventory=0 materials=0 deliveries=0"
+        }
+      ]
+    },
+    {
+      "suite": "S-D ML 恢复自动闭合熔断 + Nacos 热更新延迟级别与延迟消息催办",
+      "passed": 5,
+      "total": 5,
+      "note": "重启 ML 服务后经半开窗口自动恢复（无需重启 Java 服务）；Nacos 热改延迟级 16→3 后 RocketMQ 延迟消息约 11.5s 触发 S02 自动催办审计，测试后自动恢复 16。",
+      "results": [
+        {
+          "name": "MR01 Python ML 微服务重新启动并恢复 8000 端口监听",
+          "ok": true,
+          "detail": "mlUp=True 等待0.0s"
+        },
+        {
+          "name": "MR02 熔断器经过半开试探后自动闭合，ML 在线预测恢复正常（无需重启 demand 服务）",
+          "ok": true,
+          "detail": "mlAvailable=True degraded=False LGB=702.07 恢复尝试次数=1"
+        },
+        {
+          "name": "DLY01 Nacos 热发布 purchase.confirm-remind-delay-level: 3（10 秒延迟级）成功",
+          "ok": true,
+          "detail": "Nacos 返回=true"
+        },
+        {
+          "name": "DLY02 下一张保持 PENDING_CONFIRM 的测试采购单用于触发延迟催办",
+          "ok": true,
+          "detail": "poId=7 poNo=PO202612261550023660"
+        },
+        {
+          "name": "DLY03 RocketMQ 延迟消息到期触发自动催办并写入操作审计（非默认30分钟，证明热刷新延迟级与延迟消息均生效）",
+          "ok": true,
+          "detail": "发现耗时=11.5s row={\"id\": 47, \"userId\": null, \"userName\": \"系统/游客\", \"role\": \"ANONYMOUS\", \"action\": \"S02超时未确认自动催办\", \"detail\": \"订单 PO202612261550023660 延迟消息到期仍处于待确认状态，系统自动催办供应商确认（RocketMQ 延迟级别消息生效）\", \"traceId\": null, \"ip\": \"127.0.0.1\", \"createdAt\": \"2026-12-26 1"
+        }
+      ]
+    },
+    {
+      "suite": "S-E MQ 监控聚合、双层幂等与 RocketMQ Broker 宕机",
+      "passed": 12,
+      "total": 12,
+      "note": "MQ 监控跨 4 库聚合精确匹配；DUPLICATE 消息级幂等与手动重投幂等；真实 taskkill Broker 后本地事务照常毫秒级提交、Outbox 积压重试零丢失、库存未提前变、监控报 DOWN。",
+      "results": [
+        {
+          "name": "M00 MQ 监控汇总正常：brokerStatus=UP，跨 4 库聚合 outboxStats 非零（修复 Integer/Long 类型转换后生效）",
+          "ok": true,
+          "detail": "brokerStatus=UP outboxStats={'NEW': 0, 'SENT': 20, 'FAIL': 0}"
+        },
+        {
+          "name": "M01 监控大屏 outboxStats.SENT 与 4 个数据库实际 SENT 总数精确一致",
+          "ok": true,
+          "detail": "api SENT=20 db SENT=20"
+        },
+        {
+          "name": "M02 通过监控接口注入 DUPLICATE 重复消息（同一 eventId 连发 2 条）成功",
+          "ok": true,
+          "detail": "resp={'code': 0, 'message': 'ok', 'data': {'mode': 'DUPLICATE', 'expectedResult': '业务只执行一次，第二条因 (event_id, consumer_group) 唯一索引冲突被拦截并 ACK', 'keys': '68b89474b5c448a99275cefe0baca71f', '"
+        },
+        {
+          "name": "M03 mq_consume_log (event_id, consumer_group) 唯一索引拦截重复消费：库存未二次增加且幂等日志仍仅 1 条",
+          "ok": true,
+          "detail": "material=1 stock 130.0->130.0, consumeLog count 1->1"
+        },
+        {
+          "name": "M04 手动触发 Outbox 补偿重投接口返回成功（状态 SENT）",
+          "ok": true,
+          "detail": "{'code': 0, 'message': 'ok', 'data': {'sourceService': 'procurement-service', 'outboxId': 9, 'routingKey': 'SC_STOCK_EVENT:inbound', 'status': 'SENT'}"
+        },
+        {
+          "name": "M05 历史消息人工重投后消费端幂等兜底，不重复入库",
+          "ok": true,
+          "detail": "stock=130.0 logCount=1"
+        },
+        {
+          "name": "BK-D1 RocketMQ Broker 已停止（10911 端口关闭）",
+          "ok": true,
+          "detail": "killed pids=['53612']"
+        },
+        {
+          "name": "BK-D2 Broker 宕机时出库/签收/需求提交 3 类核心业务全部本地提交成功（200 code=0，均小于 2s 不阻塞）",
+          "ok": true,
+          "detail": "耗时 issue=0.13s receive=0.11s demand=0.40s"
+        },
+        {
+          "name": "BK-D3 签收响应明确返回 stockSyncMode=ASYNC_MQ 且入库事件状态为 NEW Outbox 积压",
+          "ok": true,
+          "detail": "NEW（Outbox 积压，库存暂未入账）"
+        },
+        {
+          "name": "BK-D4 三库 Outbox 各自积压 NEW 消息且 Relay 重试计数持续增长、零丢失",
+          "ok": true,
+          "detail": "NEW(proc/inv/demand)=(1/1/1) maxRetry=5"
+        },
+        {
+          "name": "BK-D5 宕机期间签收库存未提前变（120->130 不会发生），本地出库库存已扣减 15",
+          "ok": true,
+          "detail": "material1 130.0->130.0; material4 896.3->881.3"
+        },
+        {
+          "name": "BK-D6 MQ 监控如实上报 brokerStatus=DOWN 且聚合各库 NEW 积压 >= 3",
+          "ok": true,
+          "detail": "brokerStatus=DOWN outboxStats={'NEW': 3, 'SENT': 20, 'FAIL': 0}"
+        }
+      ]
+    },
+    {
+      "suite": "S-F RocketMQ Broker 重启自动恢复与最终一致性",
+      "passed": 5,
+      "total": 5,
+      "note": "带完整 --add-opens 重启 Broker 后，Outbox Relay 自动补投积压清零，宕机期间未入账的 10 件库存精确补入一次，mq_consume_log 无重复消费。",
+      "results": [
+        {
+          "name": "BK-R1 Broker 重启完成，10911 端口恢复监听并向 NameServer 重新注册",
+          "ok": true,
+          "detail": "耗时 0.0s"
+        },
+        {
+          "name": "BK-R2 Outbox Relay 在 Broker 恢复后自动补投全部宕机期间积压消息（4 库 NEW 归零，零人工干预）",
+          "ok": true,
+          "detail": "耗时 0.8s 4库合计 NEW=0"
+        },
+        {
+          "name": "BK-R3 宕机期间签收未入账的 10 件物料在 Broker 恢复后通过 MQ 精确自动补入库（最终一致性闭环）",
+          "ok": true,
+          "detail": "库存由 130.0 变为 140.00（期望 140.0）"
+        },
+        {
+          "name": "BK-R4 幂等键 stock_txn.idempotency_key 唯一且 mq_consume_log 无任何重复消费记录",
+          "ok": true,
+          "detail": "stock_txn 对应入库流水条数=1 重复消费组记录组数=0"
+        },
+        {
+          "name": "BK-R5 恢复后 MQ 监控显示 brokerStatus=UP、NEW=0，recentOutbox 时间格式统一 yyyy-MM-dd HH:mm:ss",
+          "ok": true,
+          "detail": "brokerStatus=UP outboxStats={'NEW': 0, 'SENT': 23, 'FAIL': 0} sampleTime=2026-12-26 15:55:49"
+        }
+      ]
+    },
+    {
+      "suite": "S-G 第二层业务幂等键 idempotency_key 防重注入测试",
+      "passed": 1,
+      "total": 1,
+      "note": "验证除消息级 mq_consume_log (event_id, consumer_group) 之外，业务层 stock_txn.idempotency_key 唯一索引构成的第二层防线。",
+      "results": [
+        {
+          "name": "BIZ-IDEM 乱序/迟到重放注入（新 eventId + 旧 bizVersion）被业务幂等键 idempotencyKey 拦截",
+          "ok": true,
+          "detail": "使用 outbound 记录 eventId=RCV_E2E-BK-DOWN-2-RCV_1 对应载荷，OUT_OF_ORDER 模式换发新 KEYS eventId 投递；实测库存 140.0->140.0（未变），stock_txn 中 idempotency_key=RCV_E2E-BK-DOWN-2-RCV_1 流水仍为 1 条"
+        }
+      ]
+    },
+    {
+      "suite": "S-H 独立可重复执行的纯 HTTP 冒烟测试（tests/e2e/smoke_test.py）",
+      "passed": 35,
+      "total": 35,
+      "note": "纯 Python 标准库 HTTP 测试，不依赖 mysql.exe 路径，测试自清理可无限重复执行，35 项断言全部通过。",
+      "results": [
+        {
+          "name": "S01 未登录访问返回 40101",
+          "ok": true,
+          "detail": "http=401(exp 401) code=40101(exp 40101) msg=未登录或登录令牌已过期，请重新登录"
+        },
+        {
+          "name": "S02 伪造身份头仍被网关拦截 40101",
+          "ok": true,
+          "detail": "http=401(exp 401) code=40101(exp 40101) msg=未登录或登录令牌已过期，请重新登录"
+        },
+        {
+          "name": "S03 网关拦截外网穿透 /internal/**",
+          "ok": true,
+          "detail": "http=404"
+        },
+        {
+          "name": "S04 错误密码登录 40101",
+          "ok": true,
+          "detail": "http=401(exp 401) code=40101(exp 40101) msg=用户名或密码错误"
+        },
+        {
+          "name": "S05 6 个核心角色演示账号 BCrypt 登录全部成功",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S06 供应商访问内部接口角色拦截 40300",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40300(exp 40300) msg=当前角色 SUPPLIER 无权执行此操作"
+        },
+        {
+          "name": "S07 计划员参考单价脱敏为 *** 且行标记 masked=true",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S08 采购员参考单价为明文",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S09 供应商门户物料只含 6 个非敏感字段（无 refPrice / safetyStock）",
+          "ok": true,
+          "detail": "keys=['leadTimeDays', 'materialCode', 'materialName', 'moq', 'spec', 'unit']"
+        },
+        {
+          "name": "S10 供应商A门户订单只返回本企业（supplier_id=1）",
+          "ok": true,
+          "detail": "supplierIds={1}"
+        },
+        {
+          "name": "S11 供应商A访问供应商B订单 IDOR 拦截 40301",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+        },
+        {
+          "name": "S12 供应商篡改 URL supplierId 拦截 40301",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40301(exp 40301) msg=无权访问该数据（单据不存在或不属于当前供应商）"
+        },
+        {
+          "name": "S13 申请人审批本人申请拦截 40901（职责分离）",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40901(exp 40901) msg=职责分离限制：不能审批本人提交的需求申请"
+        },
+        {
+          "name": "S14 另一计划员评审通过",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S15 过期 version 重复评审乐观锁拦截 40902",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40902(exp 40902) msg=乐观锁冲突：该申请已被他人处理，请刷新后重试"
+        },
+        {
+          "name": "S16 ML 四模型在线预测成功（mlAvailable=true，LightGBM/WAPE 均非空）",
+          "ok": true,
+          "detail": "LGB=452.91 WAPE=7.68 推荐=HOLT_WINTERS"
+        },
+        {
+          "name": "S17 采购员下单成功并声明 quotaSyncMode=ASYNC_MQ",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S18 RocketMQ CG_DEMAND_QUOTA 异步核销 50 件并将申请流转为 ORDERED",
+          "ok": true,
+          "detail": "got=(50.0, 'ORDERED')"
+        },
+        {
+          "name": "S19 待确认订单取消成功（本地事务写 Outbox）",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S20 RocketMQ 取消事件异步回退 ordered_qty=0 并恢复申请为 APPROVED",
+          "ok": true,
+          "detail": "got=(0.0, 'APPROVED')"
+        },
+        {
+          "name": "S21 关闭测试申请完成现场清理（不污染需求池）",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S22 ASN 超发拦截 40920",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40920(exp 40920) msg=超过订单未发数量，禁止超发：订购 300，已发 80，本次最多可发 220"
+        },
+        {
+          "name": "S23 签收超收拦截 40921",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40921(exp 40921) msg=实收数量超过送货单行剩余数量，禁止超收（本行剩余 30，本次提交 40）"
+        },
+        {
+          "name": "S24 正常签收返回 stockSyncMode=ASYNC_MQ",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S25 相同 requestId 重复签收拦截 40903",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：requestId=SMK-RCV-a2bd... 已处理过，重复提交已拒绝，库存未重复增加！"
+        },
+        {
+          "name": "S26 RocketMQ 异步入库使库存精确增加一次（防重复扣加）",
+          "ok": true,
+          "detail": "140.0->142.0 (+2.0)"
+        },
+        {
+          "name": "S27 手动出库成功",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S28 手动出库重复 requestId 拦截 40903",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40903(exp 40903) msg=幂等拦截：该出库请求已提交过，未重复扣减库存"
+        },
+        {
+          "name": "S29 超库存出库拦截 40910（防负库存）",
+          "ok": true,
+          "detail": "http=409(exp 409) code=40910(exp 40910) msg=库存不足拦截：当前可用库存仅 878.30，无法出库 999999999，库存不会被扣成负数"
+        },
+        {
+          "name": "S30 全量对账导出进入 PENDING 审批态",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S31 未审批导出下载拦截 40303",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40303(exp 40303) msg=该导出文件当前状态不可下载（状态：PENDING，需管理员审批通过）"
+        },
+        {
+          "name": "S32 他人下载导出文件拦截 40302",
+          "ok": true,
+          "detail": "http=403(exp 403) code=40302(exp 40302) msg=导出文件归属校验失败：只能下载本人创建的导出文件（或管理员），已记录日志"
+        },
+        {
+          "name": "S33 管理员审批通过导出",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S34 审批后本人下载 xlsx 字节流且 SHA-256 与登记指纹一致",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "S35 MQ 监控显示 brokerStatus=UP、Outbox NEW=0 积压、SENT>0",
+          "ok": true,
+          "detail": "broker=UP outboxStats={'NEW': 0, 'SENT': 29, 'FAIL': 0}"
+        }
+      ]
+    },
+    {
+      "suite": "S-I 真实无头 Chrome 浏览器渲染与前端联调（http://127.0.0.1:5173）",
+      "passed": 12,
+      "total": 12,
+      "note": "无头 Chromium 通过 CDP 驱动真实 Vue3 前端，4 角色切换遍历页面并截取 13 张高清图（docs/screenshots/frontend/），全程 0 未捕获 JS 异常、0 HTTP 5xx。",
+      "results": [
+        {
+          "name": "01 登录页正常渲染",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "02 计划员张伟一键登录进入工作台",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "03 计划员工作台加载真实预警与待评审数据",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "04 物料主数据页展示价格脱敏 ***",
+          "ok": true,
+          "detail": "calls=/api/materials?page=1&pageSize=10&keyword="
+        },
+        {
+          "name": "05 预测页真实拉取 ML 四模型结果（LightGBM/Holt-Winters/SMA/WMA 数值可见）",
+          "ok": true,
+          "detail": "apiCalls=/api/materials?enabled=1&pageSize=100, /api/forecasts/1/analysis?windowMonths=3&forceRetrain=false, /api/forecasts/records?materialId=1&limit=15"
+        },
+        {
+          "name": "06 切换采购员李娜登录成功",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "07 切换供应商A门户登录成功",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "08 供应商A门户订单列表只展示本企业订单（不显示供应商B单号 PO202612040004）",
+          "ok": true,
+          "detail": "hasA=true hasB=false"
+        },
+        {
+          "name": "09 切换管理员 admin 登录成功",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "10 MQ 监控台实时展示 Broker 在线 UP 且 SENT 统计非零",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "11 全程浏览器无未捕获 JavaScript 异常",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "12 全程浏览正常页面无 HTTP 5xx 接口异常",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

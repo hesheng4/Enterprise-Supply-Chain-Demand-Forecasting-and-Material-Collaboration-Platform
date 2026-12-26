@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1250" width="1600" height="1250" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#334155"/>
+    </marker>
+    <marker id="arr-teal" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#0d9488"/>
+    </marker>
+    <marker id="arr-mq" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1600" height="1250" fill="#ffffff"/>
+  <text x="40" y="38" font-size="24" font-weight="700" fill="#0f172a">企业供应链需求预测与物料协同平台 · Spring Cloud 微服务总体架构图</text>
+  <text x="40" y="64" font-size="13.5" fill="#475569">Spring Boot 3.2.4 + Spring Cloud 2023.0.1 + Spring Cloud Alibaba 2023.0.1.0 ｜ Nacos 2.3.2 ｜ RocketMQ 4.9.6 ｜ Python FastAPI LightGBM 预测微服务</text>
+
+  <!-- L0 Browser -->
+  <rect x="40" y="84" width="1520" height="84" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="56" y="104" font-size="12.5" font-weight="700" fill="#1d4ed8">【浏览器前端】Vue 3 + Element Plus（正式） / 纯 HTML 原型 ｜ 只做展示与表单收集，所有接口请求只发往网关 :8080</text>
+  <g>
+    <rect x="56" y="112" width="354" height="46" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="233" y="140" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">计划员工作台（申请/预测/库存/预警）</text>
+    <rect x="430" y="112" width="354" height="46" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="607" y="140" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">采购管理工作台（下单/异议/签收）</text>
+    <rect x="804" y="112" width="354" height="46" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="981" y="140" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">供应商专属门户（仅 /api/portal/**）</text>
+    <rect x="1178" y="112" width="366" height="46" rx="6" fill="#ffffff" stroke="#bfdbfe"/>
+    <text x="1361" y="140" font-size="13" font-weight="600" fill="#1e3a8a" text-anchor="middle">系统管理后台（账号/审批/审计）</text>
+  </g>
+
+  <line x1="720" y1="168" x2="720" y2="204" stroke="#334155" stroke-width="2" marker-end="url(#arr)"/>
+  <rect x="380" y="176" width="680" height="21" rx="4" fill="#ffffff"/>
+  <text x="720" y="191" font-size="12.5" fill="#334155" text-anchor="middle">HTTP JSON ｜ Base URL = http://localhost:8080/api（接口地址与单体版完全一致！）｜ Bearer JWT</text>
+
+  <!-- L1 Gateway + Nacos -->
+  <rect x="40" y="208" width="1220" height="82" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="58" y="233" font-size="14.5" font-weight="700" fill="#0f766e">【接入网关】Spring Cloud Gateway（gateway-service · 端口 8080 · Nacos 服务名 gateway-service）</text>
+  <text x="58" y="258" font-size="12.5" fill="#334155">全局 JWT 鉴权过滤器（白名单 /api/auth/login）｜ 生成并透传 traceId ｜ 角色与路径预检 ｜ 拦截外部访问 /internal/**</text>
+  <text x="58" y="279" font-size="12" fill="#64748b">路由方式：lb://服务名（向 Nacos 拉取健康实例列表负载均衡）｜ 注意：Gateway 基于 WebFlux/Netty，切勿引入 spring-boot-starter-web</text>
+
+  <rect x="1280" y="208" width="280" height="82" rx="10" fill="#eef2ff" stroke="#4f46e5" stroke-width="1.8"/>
+  <text x="1294" y="233" font-size="13.5" font-weight="700" fill="#4338ca">Nacos 2.3.2（Docker）</text>
+  <text x="1294" y="255" font-size="12" fill="#334155">端口 8848 / 9848（gRPC）</text>
+  <text x="1294" y="277" font-size="11.5" fill="#4338ca">注册中心 + 配置中心（二合一）</text>
+
+  <!-- Fan-out from Gateway -->
+  <line x1="650" y1="290" x2="650" y2="312" stroke="#334155" stroke-width="1.8"/>
+  <line x1="224" y1="312" x2="1376" y2="312" stroke="#334155" stroke-width="1.8"/>
+  <line x1="224" y1="312" x2="224" y2="332" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="608" y1="312" x2="608" y2="332" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="992" y1="312" x2="992" y2="332" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+  <line x1="1376" y1="312" x2="1376" y2="332" stroke="#334155" stroke-width="1.8" marker-end="url(#arr)"/>
+
+  <!-- Nacos dashed line to right side -->
+  <path d="M 1420 290 L 1420 301 L 1536 301 L 1536 336" fill="none" stroke="#4f46e5" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="1442" y="328" font-size="10.5" fill="#4338ca">注册/配置下发</text>
+
+  <!-- L2 Java Microservices -->
+  <!-- system -->
+  <rect x="40" y="336" width="368" height="236" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.8"/>
+  <rect x="40" y="336" width="368" height="38" rx="10" fill="#2563eb"/>
+  <rect x="40" y="362" width="368" height="12" fill="#2563eb"/>
+  <text x="224" y="361" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">system-service（:8081）</text>
+  <text x="56" y="396" font-size="12.5" font-weight="700" fill="#1e3a8a">系统、主数据与审计服务（Java Spring Cloud）</text>
+  <text x="56" y="420" font-size="12" fill="#334155">• 登录 BCrypt 校验与 JWT 签发、用户/角色管理</text>
+  <text x="56" y="442" font-size="12" fill="#334155">• 物料、供应商主数据维护（Caffeine 字典缓存）</text>
+  <text x="56" y="464" font-size="12" fill="#334155">• 导出 Excel 生成、脱敏复用、S01 审批与下载</text>
+  <text x="56" y="486" font-size="12" fill="#334155">• 消费 SC_AUDIT_LOG 异步写操作日志 operation_log</text>
+  <line x1="54" y1="500" x2="394" y2="500" stroke="#bfdbfe"/>
+  <text x="56" y="522" font-size="12" font-weight="700" fill="#1d4ed8">独占库 db_system（7 张表，账号 svc_system）</text>
+  <text x="56" y="544" font-size="11.5" fill="#475569">对外接口：/api/auth/**、/api/materials/**、/api/users/**、</text>
+  <text x="56" y="562" font-size="11.5" fill="#475569">/api/exports/**、/api/audit/**、/api/portal/materials</text>
+
+  <!-- demand -->
+  <rect x="424" y="336" width="368" height="236" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+  <rect x="424" y="336" width="368" height="38" rx="10" fill="#0d9488"/>
+  <rect x="424" y="362" width="368" height="12" fill="#0d9488"/>
+  <text x="608" y="361" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">demand-service（:8082）</text>
+  <text x="440" y="396" font-size="12.5" font-weight="700" fill="#115e59">需求与评审服务（Java Spring Cloud）</text>
+  <text x="440" y="420" font-size="12" fill="#334155">• 需求申请草稿、提交、防自审评审（本库事务）</text>
+  <text x="440" y="442" font-size="12" fill="#334155">• 调 Python ML 服务预测 + Resilience4j 降级兜底</text>
+  <text x="440" y="464" font-size="12" fill="#334155">• 消费 SC_PO_EVENT 回写/回退申请已下单量（幂等）</text>
+  <text x="440" y="486" font-size="12" fill="#334155">• 向内部提供申请额度查询/校验 Feign 接口</text>
+  <line x1="438" y1="500" x2="778" y2="500" stroke="#99f6e4"/>
+  <text x="440" y="522" font-size="12" font-weight="700" fill="#0f766e">独占库 db_demand（6 张表，账号 svc_demand）</text>
+  <text x="440" y="544" font-size="11.5" fill="#475569">对外接口：/api/demands/**、/api/forecasts/**</text>
+  <text x="440" y="562" font-size="11.5" fill="#475569">发布事件：Topic SC_DEMAND_EVENT（Tag: approved 等）</text>
+
+  <!-- procurement -->
+  <rect x="808" y="336" width="368" height="236" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8"/>
+  <rect x="808" y="336" width="368" height="38" rx="10" fill="#7c3aed"/>
+  <rect x="808" y="362" width="368" height="12" fill="#7c3aed"/>
+  <text x="992" y="361" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">procurement-service（:8083）</text>
+  <text x="824" y="396" font-size="12.5" font-weight="700" fill="#5b21b6">采购履约与交付服务（强一致聚合服务）</text>
+  <text x="824" y="420" font-size="12" fill="#334155">• 核价下单、取消回退（本库事务 + Outbox 事件）</text>
+  <text x="824" y="442" font-size="12" fill="#334155">• 供应商确认、交期异议协商与处理（/api/portal/**）</text>
+  <text x="824" y="464" font-size="12" fill="#334155">• ASN 发货防超发、到货签收防超收（同库强一致）</text>
+  <text x="824" y="486" font-size="12" fill="#334155">• 发送 S02 延迟消息催办；签收后发入库消息到 MQ</text>
+  <line x1="822" y1="500" x2="1162" y2="500" stroke="#ddd6fe"/>
+  <text x="824" y="522" font-size="12" font-weight="700" fill="#6d28d9">独占库 db_procurement（8 张表，账号 svc_proc）</text>
+  <text x="824" y="544" font-size="11.5" fill="#475569">对外接口：/api/orders/**、/api/deliveries/**、</text>
+  <text x="824" y="562" font-size="11.5" fill="#475569">/api/portal/**（除 /api/portal/materials）</text>
+
+  <!-- inventory -->
+  <rect x="1192" y="336" width="368" height="236" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
+  <rect x="1192" y="336" width="368" height="38" rx="10" fill="#16a34a"/>
+  <rect x="1192" y="362" width="368" height="12" fill="#16a34a"/>
+  <text x="1376" y="361" font-size="14.5" font-weight="700" fill="#ffffff" text-anchor="middle">inventory-service（:8084）</text>
+  <text x="1208" y="396" font-size="12.5" font-weight="700" fill="#15803d">库存与缺料预警服务（Java Spring Cloud）</text>
+  <text x="1208" y="420" font-size="12" fill="#334155">• 消费 MQ 采购入库消息异步入库（幂等键防重）</text>
+  <text x="1208" y="442" font-size="12" fill="#334155">• 生产领料出库防负库存（条件 UPDATE 强一致）</text>
+  <text x="1208" y="464" font-size="12" fill="#334155">• 缺料净缺口计算、防刷屏合并、补足自动关闭</text>
+  <text x="1208" y="486" font-size="12" fill="#334155">• 提供 Feign 内部接口：月度出库序列、库存快照</text>
+  <line x1="1206" y1="500" x2="1546" y2="500" stroke="#bbf7d0"/>
+  <text x="1208" y="522" font-size="12" font-weight="700" fill="#15803d">独占库 db_inventory（5 张表，账号 svc_inventory）</text>
+  <text x="1208" y="544" font-size="11.5" fill="#475569">对外接口：/api/inventory/**、/api/alerts/**</text>
+  <text x="1208" y="562" font-size="11.5" fill="#475569">消费组：CG_INV_STOCK（入库）、CG_ALERT（预警重算）</text>
+
+  <!-- L3 Sync calls & ML -->
+  <text x="40" y="600" font-size="12.5" font-weight="700" fill="#334155">▼ 同步调用层（OpenFeign HTTP 调用 / Python ML 内网调用；同步强一致校验走 Feign，跨库最终一致走下方 RocketMQ）</text>
+
+  <!-- Left sync card -->
+  <rect x="40" y="616" width="368" height="138" rx="8" fill="#ffffff" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="56" y="640" font-size="12.5" font-weight="700" fill="#334155">主数据字典与导出协同（OpenFeign）</text>
+  <text x="56" y="664" font-size="11.5" fill="#475569">• system 提供内部 Feign：/internal/materials/batch</text>
+  <text x="56" y="686" font-size="11.5" fill="#475569">• procurement 下单时调它核对物料启用状态与单位</text>
+  <text x="56" y="708" font-size="11.5" fill="#475569">• 导出 PO/库存时 system 通过 Feign 分页拉业务 VO</text>
+  <text x="56" y="732" font-size="11.5" fill="#0d9488">字典缓存：Caffeine 5 分钟 + 物料变更 MQ 清缓存</text>
+
+  <!-- ML microservice (under demand) -->
+  <line x1="594" y1="572" x2="594" y2="612" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <line x1="624" y1="612" x2="624" y2="576" stroke="#0d9488" stroke-width="2" marker-end="url(#arr-teal)"/>
+  <rect x="424" y="616" width="368" height="138" rx="8" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.8"/>
+  <text x="440" y="640" font-size="13" font-weight="700" fill="#0f766e">Python ML 预测微服务 forecast-service（:8000）</text>
+  <text x="440" y="662" font-size="11.5" fill="#115e59">FastAPI + LightGBM（主模型）+ Holt-Winters + SMA/WMA</text>
+  <text x="440" y="683" font-size="11.5" fill="#115e59">接口：POST /predict、POST /train、GET /health</text>
+  <text x="440" y="704" font-size="11" fill="#334155">OpenFeign 直连 http://127.0.0.1:8000（带内部密钥头）</text>
+  <text x="440" y="724" font-size="11" fill="#b45309">降级：5s 超时或熔断 → Java 本地算 WMA/SMA</text>
+  <text x="440" y="742" font-size="10.5" fill="#64748b">（demand 先从 inventory Feign 拉历史出库序列再喂给 ML）</text>
+
+  <!-- Right sync card -->
+  <rect x="808" y="616" width="752" height="138" rx="8" fill="#ffffff" stroke="#64748b" stroke-dasharray="5 3"/>
+  <text x="824" y="640" font-size="12.5" font-weight="700" fill="#334155">跨微服务 OpenFeign 只读/校验调用清单（Feign 客户端接口定义 + Nacos lb:// 负载均衡）</text>
+  <text x="824" y="664" font-size="11.5" fill="#475569">① procurement → demand：查询申请单状态与明细剩余可下单量（下单前预校验，防未审先买）</text>
+  <text x="824" y="686" font-size="11.5" fill="#475569">② inventory → system：批量查物料安全库存、提前期、MOQ（带本地缓存，预警公式入参）</text>
+  <text x="824" y="708" font-size="11.5" fill="#475569">③ inventory → procurement：实时查询物料在途采购量 SUM（替代跨库 JOIN 查询在途）</text>
+  <text x="824" y="730" font-size="11.5" fill="#475569">④ demand → inventory：按物料拉取近 18~24 个月领料出库汇总序列（喂给 Python ML 训练预测）</text>
+
+  <!-- MQ band arrows -->
+  <line x1="90" y1="756" x2="90" y2="806" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-mq)"/>
+  <line x1="1508" y1="812" x2="1508" y2="762" stroke="#ea580c" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arr-mq)"/>
+  <text x="800" y="790" font-size="12.5" font-weight="700" fill="#c2410c" text-anchor="middle">▼▲ 异步消息流（本地事务写本库 mq_outbox → Relay 投递 RocketMQ；消费端 mq_consume_log 同库事务幂等）</text>
+
+  <!-- L4 RocketMQ -->
+  <rect x="40" y="812" width="1520" height="192" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="58" y="838" font-size="14.5" font-weight="700" fill="#c2410c">【消息队列】Apache RocketMQ 4.9.6（Docker 两容器：NameServer :9876 ｜ Broker :10911，brokerIP1=127.0.0.1）</text>
+  <text x="58" y="860" font-size="12" fill="#9a3412">可靠性与特色：Outbox 防宕机丢消息 ｜ mq_consume_log 联合唯一键幂等 ｜ 消费失败 maxReconsumeTimes=3 后进 %DLQ% 死信队列 ｜ 延迟消息催办 ｜ 按 materialId 顺序消息</text>
+
+  <g font-size="10.5">
+    <!-- Topic 1 -->
+    <rect x="56" y="872" width="236" height="120" rx="6" fill="#ffffff" stroke="#fdba74"/>
+    <text x="68" y="894" font-size="11.5" font-weight="700" fill="#c2410c">Topic: SC_PO_EVENT</text>
+    <text x="68" y="914" fill="#334155">Tag: created / cancelled 等</text>
+    <text x="68" y="934" fill="#334155">产:procure 消:demand</text>
+    <text x="68" y="954" font-weight="700" fill="#1e3a8a">组: CG_DEMAND_QUOTA</text>
+    <text x="68" y="974" fill="#9a3412">→ 额度核销 / 回退</text>
+
+    <!-- Topic 2 -->
+    <rect x="306" y="872" width="236" height="120" rx="6" fill="#ffffff" stroke="#fdba74"/>
+    <text x="318" y="894" font-size="11.5" font-weight="700" fill="#c2410c">Topic: SC_STOCK_EVENT</text>
+    <text x="318" y="914" fill="#334155">Tag: inbound / changed</text>
+    <text x="318" y="934" fill="#334155">产:procure/inv 消:inv</text>
+    <text x="318" y="954" font-weight="700" fill="#1e3a8a">组: CG_INV_STOCK / CG_ALERT</text>
+    <text x="318" y="974" fill="#9a3412">→ 异步入库 &amp; 缺料重算</text>
+
+    <!-- Topic 3 -->
+    <rect x="556" y="872" width="236" height="120" rx="6" fill="#ffffff" stroke="#fdba74"/>
+    <text x="568" y="894" font-size="11.5" font-weight="700" fill="#c2410c">Topic: SC_DEMAND_EVENT</text>
+    <text x="568" y="914" fill="#334155">Tag: submitted/approved 等</text>
+    <text x="568" y="934" fill="#334155">产:demand 消:procure</text>
+    <text x="568" y="954" font-weight="700" fill="#1e3a8a">组: CG_PROCURE_POOL</text>
+    <text x="568" y="974" fill="#9a3412">→ 刷新采购申请池</text>
+
+    <!-- Topic 4 -->
+    <rect x="806" y="872" width="236" height="120" rx="6" fill="#ffffff" stroke="#fdba74"/>
+    <text x="818" y="894" font-size="11.5" font-weight="700" fill="#c2410c">Topic: SC_ASN_EVENT</text>
+    <text x="818" y="914" fill="#334155">Tag: shipped</text>
+    <text x="818" y="934" fill="#334155">产:procure 消:inventory</text>
+    <text x="818" y="954" font-weight="700" fill="#1e3a8a">组: CG_INV_ASN</text>
+    <text x="818" y="974" fill="#9a3412">→ 更新在途供给投影</text>
+
+    <!-- Topic 5 -->
+    <rect x="1056" y="872" width="236" height="120" rx="6" fill="#ffffff" stroke="#fdba74"/>
+    <text x="1068" y="894" font-size="11.5" font-weight="700" fill="#c2410c">Topic: SC_AUDIT_LOG</text>
+    <text x="1068" y="914" fill="#334155">Tag: op_log</text>
+    <text x="1068" y="934" fill="#334155">产:全部微服务</text>
+    <text x="1068" y="954" font-weight="700" fill="#1e3a8a">组: CG_SYSTEM_AUDIT</text>
+    <text x="1068" y="974" fill="#9a3412">→ system 写操作日志</text>
+
+    <!-- Topic 6 -->
+    <rect x="1306" y="872" width="236" height="120" rx="6" fill="#ffffff" stroke="#fdba74"/>
+    <text x="1318" y="894" font-size="11.5" font-weight="700" fill="#c2410c">Topic: SC_DELAY_REMIND</text>
+    <text x="1318" y="914" fill="#334155">Tag: confirm_timeout</text>
+    <text x="1318" y="934" fill="#334155">RocketMQ delayLevel 延迟</text>
+    <text x="1318" y="954" font-weight="700" fill="#1e3a8a">组: CG_PO_REMIND</text>
+    <text x="1318" y="974" fill="#9a3412">→ S02 超时自动催办</text>
+
+  </g>
+
+  <!-- L5 MySQL -->
+  <text x="800" y="1034" font-size="12.5" font-weight="700" fill="#334155" text-anchor="middle">各微服务通过 JDBC 仅连接自己的 database（同色系上下对应，严禁跨库直连或跨库 JOIN）</text>
+  <rect x="40" y="1052" width="1520" height="152" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.8"/>
+  <text x="56" y="1076" font-size="13.5" font-weight="700" fill="#1e293b">【关系数据库】MySQL 8（Docker 单容器 :3306，开启 binlog 支持 S06 时间点恢复）＋ 本机磁盘导出目录 D:/supply-chain-data/exports/</text>
+
+  <g>
+    <rect x="52" y="1088" width="356" height="100" rx="6" fill="#eff6ff" stroke="#2563eb"/>
+    <text x="230" y="1114" font-size="13" font-weight="700" fill="#1d4ed8" text-anchor="middle">db_system（7 张表）</text>
+    <text x="230" y="1138" font-size="11.5" fill="#334155" text-anchor="middle">sys_user, material, supplier</text>
+    <text x="230" y="1158" font-size="11.5" fill="#334155" text-anchor="middle">export_audit_log, operation_log</text>
+    <text x="230" y="1178" font-size="11" fill="#475569" text-anchor="middle">mq_outbox, mq_consume_log</text>
+
+    <rect x="432" y="1088" width="356" height="100" rx="6" fill="#f0fdfa" stroke="#0d9488"/>
+    <text x="610" y="1114" font-size="13" font-weight="700" fill="#0f766e" text-anchor="middle">db_demand（6 张表）</text>
+    <text x="610" y="1138" font-size="11.5" fill="#334155" text-anchor="middle">demand_apply, demand_item</text>
+    <text x="610" y="1158" font-size="11.5" fill="#334155" text-anchor="middle">review_record, forecast_record</text>
+    <text x="610" y="1178" font-size="11" fill="#475569" text-anchor="middle">mq_outbox, mq_consume_log</text>
+
+    <rect x="812" y="1088" width="356" height="100" rx="6" fill="#f5f3ff" stroke="#7c3aed"/>
+    <text x="990" y="1114" font-size="13" font-weight="700" fill="#6d28d9" text-anchor="middle">db_procurement（8 张表）</text>
+    <text x="990" y="1138" font-size="11.5" fill="#334155" text-anchor="middle">purchase_order, po_item, po_negotiation</text>
+    <text x="990" y="1158" font-size="11.5" fill="#334155" text-anchor="middle">delivery_note, delivery_item, receipt_record</text>
+    <text x="990" y="1178" font-size="11" fill="#475569" text-anchor="middle">mq_outbox, mq_consume_log</text>
+
+    <rect x="1192" y="1088" width="356" height="100" rx="6" fill="#f0fdf4" stroke="#16a34a"/>
+    <text x="1370" y="1114" font-size="13" font-weight="700" fill="#15803d" text-anchor="middle">db_inventory（5 张表）</text>
+    <text x="1370" y="1138" font-size="11.5" fill="#334155" text-anchor="middle">stock_balance, stock_txn</text>
+    <text x="1370" y="1158" font-size="11.5" fill="#334155" text-anchor="middle">alert_event</text>
+    <text x="1370" y="1178" font-size="11" fill="#475569" text-anchor="middle">mq_outbox, mq_consume_log</text>
+  </g>
+
+  <text x="40" y="1232" font-size="12" fill="#475569">图例：深灰实线 = HTTP/JWT 请求与路由 ｜ 青色箭头 = OpenFeign 同步调用 ｜ 橙色虚线 = RocketMQ 异步消息 ｜ 4 个同色纵向带 = 各微服务独占数据库（不建跨库物理外键，逻辑引用共 18 处）</text>
+</svg>

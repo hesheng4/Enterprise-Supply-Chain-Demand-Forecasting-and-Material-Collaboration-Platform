@@ -1,0 +1,41 @@
+# Nacos Data ID: system-service.yaml  (Group: DEFAULT_GROUP, 格式: YAML)
+server:
+  port: 8081
+
+spring:
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: false
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3307/db_system?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+  servlet:
+    multipart:
+      max-file-size: 20MB
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: deleted
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: PG_SYSTEM_SERVICE
+    send-message-timeout: 3000
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:sc-supply-chain-jwt-secret-key-2026-at-least-32chars}
+    expire-hours: 12
+
+audit:
+  export:
+    dir: D:/supply-chain-data/exports   # 本机固定导出目录（Q6 单机/内网部署无需 MinIO）
+    approve-all-price: false            # 对应待确认项 Q4：若老师要求含价导出全部审批，改为 true 即可

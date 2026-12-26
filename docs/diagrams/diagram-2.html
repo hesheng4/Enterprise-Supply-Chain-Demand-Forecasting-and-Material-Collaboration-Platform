@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>端到端业务流程交互步骤器</title>
+<style>
+
+:root {
+  --background: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --foreground: #0f172a;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --border: #cbd5e1;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --viz-series-1: #3b82f6;
+  --viz-series-2: #14b8a6;
+  --viz-series-3: #f97316;
+  --viz-series-4: #8b5cf6;
+  --viz-series-5: #ec4899;
+  --viz-series-6: #f59e0b;
+  --viz-series-7: #22c55e;
+  --viz-series-8: #ef4444;
+  --viz-series-9: #64748b;
+  --status-info: #2563eb;
+  --status-info-surface: #eff6ff;
+  --status-success: #16a34a;
+  --status-success-surface: #f0fdf4;
+  --status-warning: #d97706;
+  --status-warning-surface: #fffbeb;
+  --status-danger: #dc2626;
+  --status-danger-surface: #fef2f2;
+}
+.c-blue { --node-bg: #eff6ff; --node-border: #93c5fd; --node-text: #1e3a8a; --node-text-sub: #1d4ed8; }
+.c-teal { --node-bg: #f0fdfa; --node-border: #5eead4; --node-text: #134e4a; --node-text-sub: #0f766e; }
+.c-coral { --node-bg: #fff7ed; --node-border: #fdba74; --node-text: #7c2d12; --node-text-sub: #c2410c; }
+.c-purple { --node-bg: #f5f3ff; --node-border: #c4b5fd; --node-text: #4c1d95; --node-text-sub: #6d28d9; }
+.c-pink { --node-bg: #fdf2f8; --node-border: #f9a8d4; --node-text: #831843; --node-text-sub: #be185d; }
+.c-amber { --node-bg: #fffbeb; --node-border: #fcd34d; --node-text: #78350f; --node-text-sub: #b45309; }
+.c-green { --node-bg: #f0fdf4; --node-border: #86efac; --node-text: #14532d; --node-text-sub: #15803d; }
+.c-red { --node-bg: #fef2f2; --node-border: #fca5a5; --node-text: #7f1d1d; --node-text-sub: #b91c1c; }
+.c-gray { --node-bg: #f8fafc; --node-border: #cbd5e1; --node-text: #1e293b; --node-text-sub: #475569; }
+body { font-family: var(--font-sans); margin: 24px; background: #f8fafc; color: var(--foreground); line-height: 1.6; }
+.wrap { max-width: 960px; margin: 0 auto; background: var(--card); color: var(--card-foreground); padding: 24px 28px; border-radius: 12px; border: 1px solid #e2e8f0; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 18px; color: var(--foreground); }
+svg { font-family: var(--font-sans); fill: var(--foreground); display: block; }
+.th { font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+.ts { font-family: var(--font-sans); font-size: 12px; font-weight: 400; }
+.box { fill: var(--card); stroke: var(--border); stroke-width: 0.5px; }
+.arr { stroke: var(--muted-foreground); stroke-width: 1.5px; fill: none; marker-end: url(#arrowhead); }
+.leader { stroke: var(--muted-foreground); stroke-width: 0.5px; stroke-dasharray: 3 3; fill: none; }
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>端到端业务流程交互步骤器</h1>
+<h2 class="sr-only">物料协同平台端到端业务流程步骤器，包含预测申请、需求评审、协同下单、交付跟踪、入库同步与缺料预警六个阶段。</h2>
+<style>
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.sc-wrap{font-family:var(--font-sans);color:var(--foreground);font-size:13px;line-height:1.6}
+.sc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.sc-tab{display:flex;align-items:center;gap:6px;padding:7px 10px;border:1px solid var(--border);border-radius:var(--border-radius-md);background:var(--card);color:var(--foreground);font-size:12px;cursor:pointer}
+.sc-tab[aria-pressed="true"]{border-color:var(--viz-series-1);background:var(--secondary);font-weight:500}
+.sc-tab:focus-visible,.sc-nav:focus-visible{outline:2px solid var(--viz-series-1);outline-offset:2px}
+.sc-panel{border:1px solid var(--border);border-radius:var(--border-radius-lg);background:var(--card);padding:14px 16px}
+.sc-row{display:grid;grid-template-columns:80px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid var(--border)}
+.sc-row:last-child{border-bottom:none}
+.sc-k{color:var(--muted-foreground);font-size:12px}
+.sc-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.sc-nav{padding:6px 14px;border:1px solid var(--border);border-radius:var(--border-radius-md);background:var(--secondary);color:var(--foreground);font-size:12px;cursor:pointer}
+.sc-branch{margin-top:12px;padding:10px 12px;border-radius:var(--border-radius-md);background:var(--muted);color:var(--muted-foreground);font-size:12px}
+</style>
+<div class="sc-wrap">
+  <div class="sc-tabs" id="sc-tabs" role="group" aria-label="业务流程六个阶段"></div>
+  <div class="sc-panel" id="sc-panel" role="region" aria-live="polite"></div>
+  <div class="sc-branch"><span style="color:var(--foreground);font-weight:500">贯穿支线：</span>评审驳回退回草稿（保留历史版本） · 交期异议协商与超交拦截 · 敏感价格分级脱敏与导出审计 · 每日自动对账补偿</div>
+  <div class="sc-foot">
+    <button type="button" class="sc-nav" id="sc-prev">上一步</button>
+    <span id="sc-idx" style="font-size:12px;color:var(--muted-foreground)">1 / 6</span>
+    <button type="button" class="sc-nav" id="sc-next">下一步</button>
+  </div>
+</div>
+<script>
+(function(){
+  var steps=[
+    {t:"1. 预测与申请",role:"计划员发起，系统预测辅助",act:"预测引擎按历史领料/订单生成毛需求建议，结合 BOM 展开、可用库存与在途量计算净需求，计划员确认后提交物料需求申请。",mq:"写 material_demand（待评审）→ 发布 demand.submitted",ex:"无历史数据的新物料退化为安全库存法+人工录入；必填项与提前期校验拦截非法申请。",ev:"预测模型 MAE / RMSE / MAPE 对比图、净需求计算日志、申请单状态记录。"},
+    {t:"2. 需求评审",role:"评审员/计划主管（职责分离）",act:"核查库存水位、预算占用、重复申请与交期合理性；通过则锁定数量并生成采购建议，驳回须填原因退回草稿。",mq:"状态推进 已通过/已驳回（version 乐观锁）→ 发布 demand.approved",ex:"驳回修改后重提生成新版本号，历史意见永久留痕；提交人不得审批本人申请。",ev:"审批状态机图、职责分离越权测试用例、审批轨迹留痕截图。"},
+    {t:"3. 协同下单",role:"采购员核价下单，供应商确认",act:"采购员按配额与最小起订量拆单核价；供应商在专属门户确认数量与交期，或提出交期异议。",mq:"写 purchase_order → 发布 po.created / po.confirmed；接口按角色实时脱敏",ex:"供应商超时未确认，由 RocketMQ 延迟消息触发自动催单；交期异议进入协商改期流程。",ev:"三角色同一订单脱敏对比截图、延迟消息催单记录、供应商隔离测试报告。"},
+    {t:"4. 交付跟踪",role:"供应商发货，采购员/仓管签收",act:"供应商创建送货通知单（ASN）并回填物流单号；到货签收支持分批交货、部分到货与短交跟踪。",mq:"写 delivery_note → 发布 delivery.shipped / delivery.received",ex:"超交超过阈值（如 5%）自动拦截或转特批；逾期未发货自动升级交付风险等级。",ev:"订单-送货-签收数量勾稽表、超交拦截与逾期预警测试记录。"},
+    {t:"5. 入库与同步",role:"库存与预警服务自动处理",act:"消费到货事件原子增加可用库存、扣减在途量，联动更新订单与申请单状态（部分到货/已完成）。",mq:"本地事务更新库存+流水+幂等表 → 广播 stock.changed / material.status.changed",ex:"重复投递由 event_id 唯一索引拦截；旧版本消息因 biz_version 过旧被忽略；积压恢复后自动追平。",ev:"停 MQ 再恢复补投实验记录、重复消费下库存零误差 SQL 校验截图。"},
+    {t:"6. 缺料预警闭环",role:"计划员处置，采购员执行催料",act:"滚动计算提前期窗口内预计可用量，低于安全库存即生成预警分级推送，支持催料、替代料建议或转紧急采购。",mq:"写 alert_event → 发布 shortage.alerted → 入库或紧急单确认后自动核销关闭",ex:"人工关闭预警必须填写原因并计入误报率统计；预警展示采用图标+文字+颜色三通道。",ev:"预警规则配置表、预警闭环看板、误报/漏报统计、无障碍多通道提示截图。"}
+  ];
+  var cur=0,tabs=document.getElementById("sc-tabs"),panel=document.getElementById("sc-panel"),idxEl=document.getElementById("sc-idx");
+  function render(){
+    tabs.innerHTML="";
+    steps.forEach(function(s,i){
+      var b=document.createElement("button");
+      b.type="button";b.className="sc-tab";b.textContent=s.t;
+      b.setAttribute("aria-pressed",i===cur?"true":"false");
+      b.addEventListener("click",function(){cur=i;render();});
+      b.addEventListener("keydown",function(e){
+        if(e.key==="ArrowRight"){e.preventDefault();cur=(cur+1)%steps.length;render();tabs.children[cur].focus();}
+        if(e.key==="ArrowLeft"){e.preventDefault();cur=(cur-1+steps.length)%steps.length;render();tabs.children[cur].focus();}
+      });
+      tabs.appendChild(b);
+    });
+    var d=steps[cur];
+    panel.innerHTML="";
+    [["责任角色",d.role],["核心动作",d.act],["数据与 MQ",d.mq],["异常分支",d.ex],["毕设举证",d.ev]].forEach(function(pair){
+      var r=document.createElement("div");r.className="sc-row";
+      var k=document.createElement("div");k.className="sc-k";k.textContent=pair[0];
+      var v=document.createElement("div");v.textContent=pair[1];
+      r.appendChild(k);r.appendChild(v);panel.appendChild(r);
+    });
+    idxEl.textContent=(cur+1)+" / "+steps.length;
+  }
+  document.getElementById("sc-prev").addEventListener("click",function(){cur=(cur-1+steps.length)%steps.length;render();});
+  document.getElementById("sc-next").addEventListener("click",function(){cur=(cur+1)%steps.length;render();});
+  render();
+})();
+</script>
+</div>
+</body>
+</html>

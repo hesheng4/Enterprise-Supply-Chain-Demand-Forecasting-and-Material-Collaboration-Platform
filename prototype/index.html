@@ -1,0 +1,2232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>企业供应链需求预测与物料协同平台 · 交互原型</title>
+<style>
+:root{
+  --primary:#2563eb;--primary-dark:#1d4ed8;--primary-soft:#eff6ff;
+  --bg:#f4f6fa;--card:#ffffff;--text:#1e293b;--muted:#475569;--border:#e2e8f0;
+  --radius:10px;--font-size:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;font-size:var(--font-size);line-height:1.6}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.5}
+:focus-visible{outline:2.5px solid var(--primary);outline-offset:2px;border-radius:4px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--primary);color:#fff;padding:8px 16px;z-index:999}
+.skip-link:focus{left:8px;top:8px}
+.topbar{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border);min-height:60px;display:flex;align-items:center;justify-content:space-between;padding:8px 20px;gap:16px;flex-wrap:wrap}
+.role-switch label{white-space:nowrap}
+.brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:16px;white-space:nowrap}
+.brand-logo{width:32px;height:32px;border-radius:8px;background:var(--primary);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.brand-tag{font-size:11px;font-weight:400;background:var(--primary-soft);color:var(--primary-dark);padding:2px 7px;border-radius:10px;margin-left:4px}
+.top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.role-switch{display:flex;align-items:center;gap:6px;background:#f8fafc;border:1px solid var(--border);padding:4px 8px;border-radius:8px}
+.role-switch select{border:none;background:transparent;font-weight:500;padding:3px 4px;font-size:13px}
+.demo-banner{background:#eff6ff;border-bottom:1px solid #bfdbfe;color:#1e3a8a;padding:8px 20px;font-size:12.5px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.demo-banner b{color:#1e3a8a}
+.layout{display:flex;min-height:calc(100vh - 100px)}
+.sidebar{width:218px;background:var(--card);border-right:1px solid var(--border);padding:14px 10px;flex-shrink:0}
+.menu-group-title{font-size:12px;color:var(--muted);padding:8px 10px 6px;font-weight:500}
+.menu-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:9px 12px;margin:2px 0;border:none;background:transparent;border-radius:8px;color:var(--text);font-size:13.5px;text-decoration:none;transition:background .12s}
+.menu-item:hover{background:#f1f5f9}
+.menu-item.active{background:var(--primary-soft);color:var(--primary-dark);font-weight:600}
+.menu-badge{margin-left:auto;background:#dc2626;color:#fff;font-size:11px;border-radius:9px;padding:0 6px;line-height:18px}
+.sidebar-foot{margin-top:16px;border-top:1px dashed var(--border);padding-top:8px}
+.main{flex:1;min-width:0;padding:20px 24px 40px}
+.breadcrumb{font-size:12.5px;color:var(--muted);margin-bottom:10px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.breadcrumb a{color:var(--primary);text-decoration:none;cursor:pointer}
+.page-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:18px;flex-wrap:wrap}
+.page-title{font-size:21px;font-weight:600;margin:0 0 4px}
+.page-desc{color:var(--muted);font-size:13px;margin:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:18px 20px;margin-bottom:16px}
+.card-title{font-size:15px;font-weight:600;margin:0 0 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:var(--radius);padding:16px 18px}
+.stat-label{color:var(--muted);font-size:13px;display:flex;align-items:center;gap:6px}
+.stat-value{font-size:27px;font-weight:700;margin:4px 0 2px;line-height:1.25}
+.stat-sub{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar-left,.toolbar-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:7px 14px;border:1px solid #cbd5e1;background:#fff;color:var(--text);border-radius:8px;font-size:13px;line-height:1.45;white-space:nowrap;text-decoration:none}
+.btn:hover{background:#f8fafc;border-color:#94a3b8}
+.btn-primary{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-primary:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
+.btn-danger{color:#b91c1c;border-color:#fca5a5;background:#fff}
+.btn-danger:hover{background:#fef2f2}
+.btn-ghost{border-color:transparent;background:transparent;color:var(--primary)}
+.btn-ghost:hover{background:var(--primary-soft)}
+.btn-sm{padding:4px 10px;font-size:12.5px;border-radius:6px}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+th,td{padding:11px 12px;border-bottom:1px solid var(--border);text-align:left;vertical-align:middle;white-space:nowrap}
+th{background:#f8fafc;color:#334155;font-weight:600;font-size:12.5px}
+tr:last-child td{border-bottom:none}
+tbody tr:hover{background:#f8fafc}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.muted{color:var(--muted)}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:12.5px}
+.badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:12px;font-size:12px;font-weight:500;line-height:1.6;white-space:nowrap}
+.badge svg{width:13px;height:13px;flex-shrink:0}
+.b-gray{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+.b-blue{background:#dbeafe;color:#1e40af;border:1px solid #93c5fd}
+.b-green{background:#dcfce7;color:#166534;border:1px solid #86efac}
+.b-red{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;font-weight:600}
+.b-amber{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
+.b-purple{background:#ede9fe;color:#5b21b6;border:1px solid #c4b5fd}
+.mask-pill{font-family:ui-monospace,monospace;letter-spacing:1px;color:#64748b;background:#f8fafc;padding:1px 6px;border-radius:4px;border:1px dashed #cbd5e1}
+.alert-row-high{background:#fff5f5!important}
+.alert-row-high:hover{background:#fee2e2!important}
+.kv-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px}
+.kv{display:flex;gap:10px;font-size:13.5px;padding:5px 0;border-bottom:1px dashed #f1f5f9}
+.kv-k{color:var(--muted);min-width:96px;flex-shrink:0}
+.kv-v{font-weight:500;word-break:break-all}
+.form-row{margin-bottom:14px}
+.form-label{display:block;font-weight:500;margin-bottom:6px;font-size:13px}
+.form-label .req{color:#dc2626;margin-left:2px}
+input[type=text],input[type=number],input[type=date],select,textarea{width:100%;padding:8px 10px;border:1px solid #cbd5e1;border-radius:7px;background:#fff;font-size:13.5px}
+textarea{resize:vertical;min-height:74px}
+.form-hint{font-size:12px;color:var(--muted);margin-top:4px}
+.form-err{font-size:12px;color:#b91c1c;margin-top:4px;font-weight:500}
+.form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.alert-box{border-radius:8px;padding:12px 14px;font-size:13px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start;line-height:1.6}
+.alert-box > svg{width:20px;height:20px;flex-shrink:0;margin-top:2px}
+.alert-box > div{flex:1;min-width:0}
+.stat-label svg{width:15px;height:15px}
+.toast svg{width:16px;height:16px;flex-shrink:0}
+.alert-info{background:#eff6ff;border:1px solid #bfdbfe;color:#1e3a8a}
+.alert-warn{background:#fffbeb;border:1px solid #fcd34d;color:#78350f}
+.alert-danger{background:#fef2f2;border:1px solid #fca5a5;color:#7f1d1d}
+.alert-ok{background:#f0fdf4;border:1px solid #86efac;color:#14532d}
+.modal-mask{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.modal{background:#fff;border-radius:12px;max-width:640px;width:100%;max-height:88vh;display:flex;flex-direction:column;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.modal-lg{max-width:880px}
+.modal-head{padding:16px 20px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.modal-title{font-size:16px;font-weight:600;margin:0}
+.modal-close{border:none;background:none;font-size:22px;line-height:1;color:var(--muted);padding:2px 8px;border-radius:6px}
+.modal-body{padding:18px 20px;overflow-y:auto}
+.modal-foot{padding:12px 20px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;align-items:center}
+.toast-wrap{position:fixed;top:72px;right:22px;z-index:300;display:flex;flex-direction:column;gap:8px;max-width:400px}
+.toast{background:#1e293b;color:#fff;padding:11px 16px;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.16);font-size:13px;line-height:1.5;display:flex;gap:8px;align-items:flex-start}
+.toast.ok{background:#166534}
+.toast.err{background:#991b1b}
+.toast.warn{background:#92400e}
+pre.json{background:#0f172a;color:#e2e8f0;padding:14px;border-radius:8px;font-size:12px;line-height:1.55;overflow:auto;max-height:52vh;font-family:Consolas,monospace}
+.timeline{list-style:none;padding:0;margin:0}
+.timeline li{position:relative;padding:0 0 14px 22px;border-left:2px solid var(--border);margin-left:6px;font-size:13px}
+.timeline li:last-child{border-left-color:transparent;padding-bottom:0}
+.timeline li::before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--primary);border:2px solid #fff}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px;flex-wrap:wrap}
+.tab{padding:8px 14px;border:none;background:none;color:var(--muted);font-size:13.5px;border-bottom:2px solid transparent}
+.tab.active{color:var(--primary);font-weight:600;border-bottom-color:var(--primary)}
+.flow-steps{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:10px 0 4px}
+.flow-step{padding:4px 10px;border-radius:6px;background:#f1f5f9;color:#475569;font-size:12px}
+.flow-step.cur{background:var(--primary);color:#fff;font-weight:600}
+.flow-step.done{background:#dcfce7;color:#166534}
+.pagination{display:flex;justify-content:space-between;align-items:center;padding-top:12px;color:var(--muted);font-size:12.5px}
+.empty{padding:36px;text-align:center;color:var(--muted)}
+.forbidden-wrap{max-width:720px;margin:30px auto;text-align:center;padding:36px}
+.forbidden-code{font-size:64px;font-weight:800;color:#dc2626;line-height:1;margin-bottom:10px}
+.check-line{display:flex;align-items:flex-start;gap:8px;font-size:13px;padding:6px 0}
+code{background:#f1f5f9;padding:1px 5px;border-radius:4px;font-size:12.5px;color:#0f172a}
+.login-wrap{min-height:calc(100vh - 100px);display:flex;align-items:center;justify-content:center;padding:30px}
+.login-card{background:#fff;border:1px solid var(--border);border-radius:14px;width:420px;max-width:100%;padding:30px}
+body.large-mode{--font-size:16.5px}
+body.large-mode .btn{min-height:42px;padding:9px 18px;font-size:15px}
+body.large-mode .btn-sm{min-height:38px;padding:6px 12px;font-size:14px}
+body.large-mode input,body.large-mode select,body.large-mode textarea{min-height:42px;font-size:15.5px}
+body.large-mode th,body.large-mode td{padding:13px 12px;font-size:15px}
+body.large-mode .menu-item{padding:12px;font-size:15px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+@media (max-width:1000px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-3,.grid-2{grid-template-columns:1fr}.sidebar{width:178px}}
+@media (max-width:760px){.layout{flex-direction:column}.sidebar{width:100%;display:flex;overflow-x:auto;padding:6px;border-right:none;border-bottom:1px solid var(--border)}.menu-group-title,.sidebar-foot{display:none}.menu-item{white-space:nowrap;width:auto}.grid-4{grid-template-columns:1fr}.kv-grid,.form-grid-2{grid-template-columns:1fr}.main{padding:14px}.topbar{height:auto;padding:10px;flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#mainContent">跳到主要内容</a>
+<div id="app"></div>
+<div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<script>
+/* =====================================================================
+ * 纯前端假数据原型（无任何外部依赖，断网双击即可运行）
+ * 数据模型、状态机、脱敏规则、预警公式均严格对应《02-需求文档.md》
+ * ===================================================================== */
+
+const ICONS = {
+  home:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  box:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8l-9-5-9 5v8l9 5 9-5V8z"/><path d="M3 8l9 5 9-5M12 13v8"/></svg>',
+  file:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M9 13h6M9 17h6"/></svg>',
+  chart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18M7 15l4-4 3 3 5-6"/></svg>',
+  layers:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l9 5-9 5-9-5 9-5zM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>',
+  bell:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg>',
+  download:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>',
+  cart:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h3l3 12h11l2-8H6"/></svg>',
+  truck:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 4h14v12H1zM15 9h4l4 4v3h-8z"/><circle cx="5.5" cy="18" r="2"/><circle cx="18.5" cy="18" r="2"/></svg>',
+  users:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="7" r="4"/><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M17 3a4 4 0 0 1 0 8"/></svg>',
+  shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>',
+  msg:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+  warn:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-7h-2v5h2V9z"/></svg>',
+  info:'<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2v6zm0-8h-2V7h2v2z"/></svg>',
+  check:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>',
+  clock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>',
+  eye:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>'
+};
+
+function icon(name){ return ICONS[name] || ICONS.file; }
+function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+
+const ROLES = {
+  PLANNER: {label:'计划员', short:'计划员'},
+  BUYER: {label:'采购员', short:'采购员'},
+  SUPPLIER: {label:'供应商', short:'供应商'},
+  ADMIN: {label:'系统管理员', short:'管理员'}
+};
+
+const PERSONAS = [
+  {key:'planner_zw', userId:1, label:'计划员 · 张伟（申请人）'},
+  {key:'planner_lf', userId:2, label:'计划员 · 刘芳（评审视角）'},
+  {key:'buyer', userId:3, label:'采购员 · 李娜'},
+  {key:'sup_a', userId:4, label:'供应商A · 华东精密五金（王经理）'},
+  {key:'sup_b', userId:5, label:'供应商B · 华南电子科技（陈经理）'},
+  {key:'admin', userId:6, label:'系统管理员 · 赵敏'}
+];
+
+function initialState(){
+  return {
+    personaKey:'planner_zw',
+    largeMode:false,
+    mqPaused:false,
+    mlServiceDown:false,
+    apiTab:'latest',
+    lastApi:{method:'GET', url:'/api/auth/me', status:200, body:{code:0,message:'ok',data:{userId:1,realName:'张伟',role:'PLANNER',supplierId:null}}},
+    usedRequestIds:[],
+    users:[
+      {id:1, username:'zhangwei', realName:'张伟', role:'PLANNER', supplierId:null, status:1, createdAt:'2026-09-01'},
+      {id:2, username:'liufang', realName:'刘芳', role:'PLANNER', supplierId:null, status:1, createdAt:'2026-09-01'},
+      {id:3, username:'lina', realName:'李娜', role:'BUYER', supplierId:null, status:1, createdAt:'2026-09-01'},
+      {id:4, username:'sup_wang', realName:'王经理', role:'SUPPLIER', supplierId:1, status:1, createdAt:'2026-09-05'},
+      {id:5, username:'sup_chen', realName:'陈经理', role:'SUPPLIER', supplierId:2, status:1, createdAt:'2026-09-05'},
+      {id:6, username:'admin', realName:'赵敏', role:'ADMIN', supplierId:null, status:1, createdAt:'2026-09-01'}
+    ],
+    suppliers:[
+      {id:1, code:'S-001', name:'华东精密五金有限公司', contact:'王经理', phone:'13800001111', leadTimeDays:7, status:1},
+      {id:2, code:'S-002', name:'华南电子科技有限公司', contact:'陈经理', phone:'13800002222', leadTimeDays:10, status:1},
+      {id:3, code:'S-003', name:'宁波精工注塑厂', contact:'周厂长', phone:'13800003333', leadTimeDays:5, status:1}
+    ],
+    materials:[
+      {id:1, code:'M-1001', name:'铝合金外壳', spec:'6061-T6 阳极氧化', unit:'件', safetyStock:100, moq:50, leadTimeDays:7, refPrice:120, category:'结构件', substituteId:null, enabled:1},
+      {id:2, code:'M-1002', name:'精密轴承 6204', spec:'内径20mm 高速静音', unit:'套', safetyStock:200, moq:100, leadTimeDays:10, refPrice:38.5, category:'传动件', substituteId:4, enabled:1},
+      {id:3, code:'M-1003', name:'伺服电机驱动器', spec:'750W 脉冲型', unit:'台', safetyStock:20, moq:5, leadTimeDays:14, refPrice:1850, category:'电气件', substituteId:null, enabled:1},
+      {id:4, code:'M-1004', name:'不锈钢内六角螺丝 M6', spec:'M6×20 304材质/盒', unit:'盒', safetyStock:150, moq:50, leadTimeDays:3, refPrice:45, category:'标准件', substituteId:null, enabled:1},
+      {id:5, code:'M-1005', name:'绝缘PCB基板', spec:'FR-4 1.6mm 双面板', unit:'块', safetyStock:80, moq:20, leadTimeDays:7, refPrice:62, category:'电子料', substituteId:null, enabled:1}
+    ],
+    stocks:[
+      {materialId:1, onHand:320, version:5, updatedAt:'2026-12-25 16:20'},
+      {materialId:2, onHand:85, version:9, updatedAt:'2026-12-26 09:15'},
+      {materialId:3, onHand:8, version:6, updatedAt:'2026-12-26 08:40'},
+      {materialId:4, onHand:600, version:3, updatedAt:'2026-12-24 14:00'},
+      {materialId:5, onHand:150, version:4, updatedAt:'2026-12-24 11:10'}
+    ],
+    monthlyUsage:{
+      1:[280,310,300,340,360,390],
+      2:[820,860,900,880,930,910],
+      3:[45,52,48,55,60,58],
+      4:[600,650,620,700,680,720],
+      5:[180,200,190,220,210,230]
+    },
+    demandSeq:6,
+    demands:[
+      {id:1, applyNo:'DA20261220001', applicantId:1, applicantName:'张伟', reason:'12月下旬产线结构件备料', expectedDate:'2027-01-05', status:'APPROVED', version:1, createdAt:'2026-12-20 09:30',
+       items:[{id:101, materialId:1, quantity:400, orderedQty:0}],
+       reviews:[{reviewerId:2, reviewerName:'刘芳', decision:'APPROVED', opinion:'同意，注意按最小起订量整数倍采购', createdAt:'2026-12-21 10:20'}]},
+      {id:2, applyNo:'DA20261222002', applicantId:1, applicantName:'张伟', reason:'精密轴承安全库存补货', expectedDate:'2026-12-30', status:'PENDING', version:0, createdAt:'2026-12-22 14:10',
+       items:[{id:102, materialId:2, quantity:500, orderedQty:0}], reviews:[]},
+      {id:3, applyNo:'DA20261218003', applicantId:2, applicantName:'刘芳', reason:'驱动器装配线紧急补料', expectedDate:'2026-12-29', status:'PENDING', version:0, createdAt:'2026-12-18 11:00',
+       items:[{id:103, materialId:3, quantity:30, orderedQty:0}], reviews:[]},
+      {id:4, applyNo:'DA20261215004', applicantId:1, applicantName:'张伟', reason:'标准件月度集中补货', expectedDate:'2026-12-25', status:'ORDERED', version:2, createdAt:'2026-12-15 10:05',
+       items:[{id:104, materialId:4, quantity:300, orderedQty:300}],
+       reviews:[{reviewerId:2, reviewerName:'刘芳', decision:'APPROVED', opinion:'常规月度补库，批准', createdAt:'2026-12-15 15:40'}]},
+      {id:5, applyNo:'DA20261210005', applicantId:1, applicantName:'张伟', reason:'PCB基板临时补单', expectedDate:'2026-12-24', status:'REJECTED', version:1, createdAt:'2026-12-10 16:20',
+       items:[{id:105, materialId:5, quantity:600, orderedQty:0}],
+       reviews:[{reviewerId:2, reviewerName:'刘芳', decision:'REJECTED', opinion:'单次申请量过大，请拆分为两周分批申请并补充产线消耗依据', createdAt:'2026-12-11 09:12'}]}
+    ],
+    itemSeq:106,
+    poSeq:6,
+    pos:[
+      {id:1, poNo:'PO20261219001', supplierId:1, buyerId:3, buyerName:'李娜', expectedDate:'2026-12-28', status:'CONFIRMED', totalAmount:35400, version:1, createdAt:'2026-12-19 10:00', cancelReason:'',
+       items:[{id:1001, demandItemId:101, materialId:1, quantity:300, unitPrice:118, amount:35400, receivedQty:0}], negotiations:[]},
+      {id:2, poNo:'PO20261215002', supplierId:2, buyerId:3, buyerName:'李娜', expectedDate:'2026-12-25', status:'PART_RECEIVED', totalAmount:5950, version:3, createdAt:'2026-12-15 16:00', cancelReason:'',
+       items:[{id:1002, demandItemId:null, materialId:5, quantity:100, unitPrice:59.5, amount:5950, receivedQty:60}],
+       negotiations:[{id:1, oldDate:'2026-12-23', proposedDate:'2026-12-25', reason:'覆铜板原料排产延后，申请顺延2天', status:'ACCEPTED', reply:'同意顺延2天，请确保12-25前全部到齐', createdAt:'2026-12-18 10:30', handledAt:'2026-12-18 15:00'}]},
+      {id:3, poNo:'PO20261223003', supplierId:1, buyerId:3, buyerName:'李娜', expectedDate:'2027-01-03', status:'PENDING_CONFIRM', totalAmount:11040, version:0, createdAt:'2026-12-23 09:20', cancelReason:'',
+       items:[{id:1003, demandItemId:null, materialId:2, quantity:300, unitPrice:36.8, amount:11040, receivedQty:0}], negotiations:[], confirmDeadline:'2026-12-27 18:00'},
+      {id:4, poNo:'PO20261221004', supplierId:3, buyerId:3, buyerName:'李娜', expectedDate:'2026-12-27', status:'COMPLETED', totalAmount:12600, version:4, createdAt:'2026-12-21 14:00', cancelReason:'',
+       items:[{id:1004, demandItemId:104, materialId:4, quantity:300, unitPrice:42, amount:12600, receivedQty:300}], negotiations:[]}
+    ],
+    negSeq:2,
+    deliverySeq:3,
+    deliveries:[
+      {id:1, asnNo:'ASN20261222001', poId:2, supplierId:2, logisticsNo:'SF168890123', shipDate:'2026-12-22', status:'PART_RECEIVED', createdAt:'2026-12-22 09:00',
+       items:[{id:2001, poItemId:1002, materialId:5, shipQty:100, receivedQty:60}]},
+      {id:2, asnNo:'ASN20261224002', poId:2, supplierId:2, logisticsNo:'SF168890456', shipDate:'2026-12-24', status:'SHIPPED', createdAt:'2026-12-24 10:00',
+       items:[{id:2002, poItemId:1002, materialId:5, shipQty:40, receivedQty:0}]}
+    ],
+    deliveryItemSeq:2003,
+    receiptSeq:10,
+    stockTxnSeq:12,
+    stockTxns:[
+      {id:12, txnNo:'TXN20261226012', materialId:2, changeType:'OUT', quantity:320, afterQty:85, bizType:'ISSUE_OUT', bizNo:'LL20261226008', operatorName:'张伟', createdAt:'2026-12-26 09:15'},
+      {id:11, txnNo:'TXN20261226011', materialId:3, changeType:'OUT', quantity:18, afterQty:8, bizType:'ISSUE_OUT', bizNo:'LL20261226006', operatorName:'张伟', createdAt:'2026-12-26 08:40'},
+      {id:10, txnNo:'TXN20261224010', materialId:5, changeType:'IN', quantity:60, afterQty:150, bizType:'PO_RECEIPT', bizNo:'ASN20261222001', operatorName:'李娜', createdAt:'2026-12-24 11:10'},
+      {id:9, txnNo:'TXN20261224009', materialId:4, changeType:'IN', quantity:300, afterQty:600, bizType:'PO_RECEIPT', bizNo:'PO20261221004', operatorName:'李娜', createdAt:'2026-12-24 10:00'}
+    ],
+    forecastRecords:[],
+    alertSeq:1,
+    alerts:[],
+    exportSeq:3,
+    exports:[
+      {id:1, exportNo:'EXP20261224001', exportType:'PO', userId:3, userName:'李娜', role:'BUYER', maskRule:'PRICE_VISIBLE（明文价格）', rowCount:18, sha256:'a94f2c8e71b0d3e...6f10', status:'READY', fileName:'PO_采购订单_20261224.xlsx', downloadedCount:1, ip:'192.168.1.45', createdAt:'2026-12-24 15:20', needApprove:0},
+      {id:2, exportNo:'EXP20261225002', exportType:'INVENTORY', userId:1, userName:'张伟', role:'PLANNER', maskRule:'NO_PRICE_COLUMN（不含价格列）', rowCount:500, sha256:'3b81d0e4f9c2a7b...22c9', status:'READY', fileName:'INV_库存台账_20261225.xlsx', downloadedCount:2, ip:'192.168.1.30', createdAt:'2026-12-25 09:40', needApprove:0}
+    ],
+    opLogs:[
+      {id:3, userName:'系统/MQ消费者', role:'SYSTEM', action:'缺料预警触发', detail:'M-1003 伺服电机驱动器 触发【严重缺料】：可支撑天数不足提前期', createdAt:'2026-12-26 09:15:12', ip:'127.0.0.1'},
+      {id:2, userName:'张伟', role:'PLANNER', action:'领料出库', detail:'M-1002 精密轴承 出库 320 套，用途：组装线批次生产', createdAt:'2026-12-26 09:15:10', ip:'192.168.1.30'},
+      {id:1, userName:'刘芳', role:'PLANNER', action:'需求评审通过', detail:'申请单 DA20261220001 评审通过（数量400件 M-1001）', createdAt:'2026-12-21 10:20:03', ip:'192.168.1.31'}
+    ],
+    opSeq:4,
+    mqSeq:0,
+    mqOutboxSeq: 1001,
+    mqOutbox:[
+      {outboxId:1, eventId:'evt-20261226-0001', routingKey:'SC_STOCK_EVENT:changed', topic:'SC_STOCK_EVENT', tag:'changed', bizType:'STOCK', bizId:2, matId:2, bizVersion:9, status:'SENT', retryCount:0, createdAt:'2026-12-26 09:15:10', sentAt:'2026-12-26 09:15:11', summary:'物料 M-1002 库存变动（出库 320）'}
+    ],
+    mqConsumeLogs:[
+      {eventId:'evt-20261226-0001', consumerGroup:'CG_ALERT（缺料预警组）', bizVersion:9, result:'处理成功：触发严重预警', createdAt:'2026-12-26 09:15:11'}
+    ]
+  };
+}
+
+let state = initialState();
+
+/* 状态字典与图标（图标 + 文字 + 颜色 三通道） */
+const STATUS_META = {
+  DRAFT:{t:'草稿', c:'b-gray', i:'file'},
+  PENDING:{t:'待评审', c:'b-blue', i:'clock'},
+  APPROVED:{t:'已通过', c:'b-green', i:'check'},
+  REJECTED:{t:'已驳回', c:'b-red', i:'warn'},
+  ORDERED:{t:'已转采购', c:'b-purple', i:'cart'},
+  CLOSED:{t:'已关闭', c:'b-gray', i:'check'},
+  PENDING_CONFIRM:{t:'待供应商确认', c:'b-amber', i:'clock'},
+  CONFIRMED:{t:'已确认', c:'b-green', i:'check'},
+  DISPUTED:{t:'交期异议中', c:'b-amber', i:'warn'},
+  PART_RECEIVED:{t:'部分到货', c:'b-blue', i:'truck'},
+  COMPLETED:{t:'已完成', c:'b-green', i:'check'},
+  CANCELLED:{t:'已取消', c:'b-gray', i:'file'},
+  SHIPPED:{t:'在途运输中', c:'b-blue', i:'truck'},
+  RECEIVED:{t:'全部签收', c:'b-green', i:'check'},
+  HIGH:{t:'严重缺料', c:'b-red', i:'warn'},
+  NORMAL:{t:'一般提醒', c:'b-amber', i:'info'},
+  OPEN:{t:'待处理', c:'b-red', i:'bell'},
+  PROCESSING:{t:'处置中', c:'b-blue', i:'clock'}
+};
+
+function badge(st, textOverride){
+  const m = STATUS_META[st] || {t:st, c:'b-gray', i:'info'};
+  return '<span class="badge '+m.c+'">'+icon(m.i)+'<span>'+esc(textOverride || m.t)+'</span></span>';
+}
+
+/* 当前登录用户与权限 */
+function currentUser(){ return state.users.find(u=>u.id === (PERSONAS.find(p=>p.key===state.personaKey)||PERSONAS[0]).userId); }
+function roleLabel(r){ return (ROLES[r]||{}).label || r; }
+function isPriceMasked(user){
+  const u = user || currentUser();
+  return u.role === 'PLANNER';
+}
+function priceText(v, user){
+  if(isPriceMasked(user)) return '<span class="mask-pill" title="敏感价格已按角色脱敏（接口返回字符串 ***）">¥ ***.**</span>';
+  return '¥ ' + Number(v).toFixed(2);
+}
+function rawPrice(v, user){
+  return isPriceMasked(user) ? '***' : Number(v).toFixed(2);
+}
+function materialName(id){ const m = state.materials.find(x=>x.id===Number(id)); return m ? m.code+' '+m.name : ('物料#'+id); }
+function materialObj(id){ return state.materials.find(x=>x.id===Number(id)); }
+function supplierObj(id){ return state.suppliers.find(x=>x.id===Number(id)); }
+function supplierName(id){ const s = supplierObj(id); return s ? s.name : ('供应商#'+id); }
+function stockObj(mid){ let s = state.stocks.find(x=>x.materialId===Number(mid)); if(!s){ s={materialId:Number(mid),onHand:0,version:0,updatedAt:nowStr()}; state.stocks.push(s);} return s; }
+
+function nowStr(){
+  const d = new Date();
+  const p = n=>String(n).padStart(2,'0');
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds());
+}
+function pad(n,len){ return String(n).padStart(len||4,'0'); }
+function nextNo(prefix, seq){ return prefix + new Date().toISOString().slice(0,10).replace(/-/g,'') + pad(seq,4); }
+
+/* 在途量 = 已确认 / 部分到货 且未取消的采购订单剩余未收量之和（BR-STK-01） */
+function inTransitQty(mid){
+  mid = Number(mid);
+  let sum = 0;
+  state.pos.forEach(po=>{
+    if(po.status==='CONFIRMED' || po.status==='PART_RECEIVED'){
+      po.items.forEach(it=>{
+        if(it.materialId===mid) sum += Math.max(0, it.quantity - it.receivedQty);
+      });
+    }
+  });
+  return sum;
+}
+
+/* 预测日均消耗：优先用最近预测值/30，否则用近3个月历史均值/30 */
+function dailyUsage(mid){
+  const fr = state.forecastRecords.filter(f=>f.materialId===Number(mid));
+  if(fr.length) return fr[fr.length-1].predictQty / 30;
+  const arr = state.monthlyUsage[mid] || [];
+  if(!arr.length) return 0;
+  const last3 = arr.slice(-3);
+  return (last3.reduce((a,b)=>a+b,0)/last3.length) / 30;
+}
+
+/* 预警公式：与需求文档 4.3 节 100% 一致 */
+function computeShortage(mid){
+  const m = materialObj(mid);
+  const st = stockObj(mid);
+  const onHand = st.onHand;
+  const inTransit = inTransitQty(mid);
+  const supply = onHand + inTransit;
+  const d = dailyUsage(mid);
+  const leadDemand = d * m.leadTimeDays + m.safetyStock;
+  const gap = leadDemand - supply;
+  const coverDays = d > 0 ? +(supply / d).toFixed(1) : 999.9;
+  let triggered = false, level = null;
+  if(onHand < m.safetyStock * 0.5 || supply < d * m.leadTimeDays){ triggered = true; level = 'HIGH'; }
+  else if(gap > 0){ triggered = true; level = 'NORMAL'; }
+  let suggested = Math.max(gap, m.moq);
+  suggested = Math.ceil(suggested / m.moq) * m.moq;
+  if(!triggered) suggested = 0;
+  return {triggered, level, gap:+gap.toFixed(1), supply, demandLead:+leadDemand.toFixed(1), coverDays, suggestedQty:suggested, onHand, inTransit, dailyQty:+d.toFixed(2)};
+}
+
+/* 预警防刷屏合并 + 自动关闭（BR-ALR-03） */
+function recalcAlertsForMaterials(matIds, sourceLabel){
+  const notes = [];
+  matIds.forEach(mid=>{
+    const r = computeShortage(mid);
+    const existing = state.alerts.filter(a=>a.materialId===Number(mid) && (a.status==='OPEN' || a.status==='PROCESSING'));
+    if(r.triggered){
+      if(existing.length){
+        existing.forEach(a=>{
+          a.level = r.level; a.onHandQty = r.onHand; a.inTransitQty = r.inTransit; a.forecastDailyQty = r.dailyQty; a.coverDays = r.coverDays; a.suggestedQty = r.suggestedQty; a.updatedAt = nowStr();
+        });
+      } else {
+        state.alerts.unshift({id:state.alertSeq++, materialId:Number(mid), level:r.level, onHandQty:r.onHand, inTransitQty:r.inTransit, forecastDailyQty:r.dailyQty, coverDays:r.coverDays, suggestedQty:r.suggestedQty, status:'OPEN', closeType:'', closeReason:'', createdAt:nowStr(), updatedAt:nowStr()});
+        notes.push(materialObj(mid).code + ' 触发' + (r.level==='HIGH'?'【严重缺料】':'【一般提醒】'));
+        addOpLog('系统/MQ消费者', 'SYSTEM', '缺料预警触发', materialName(mid) + ' 触发' + (r.level==='HIGH'?'严重缺料':'一般提醒') + (sourceLabel?('（'+sourceLabel+'）'):''));
+      }
+    } else if(existing.length){
+      existing.forEach(a=>{ a.status='CLOSED'; a.closeType='AUTO'; a.closeReason='库存与在途补足，系统自动关闭'; a.updatedAt=nowStr(); });
+      notes.push(materialObj(mid).code + ' 库存补足，预警已自动关闭');
+    }
+  });
+  return notes;
+}
+
+function addOpLog(userName, role, action, detail, ip){
+  state.opLogs.unshift({id:state.opSeq++, userName, role, action, detail, createdAt:nowStr(), ip: ip || '192.168.1.88'});
+}
+
+function logApi(method, url, status, body){
+  state.lastApi = {method, url, status, body};
+}
+
+/* MQ Outbox + 消费幂等 + 版本防乱序 模拟 */
+function recordConsume(eventId, group, bizVersion, result){
+  state.mqConsumeLogs.unshift({eventId, consumerGroup:group, bizVersion, result, createdAt:nowStr()});
+}
+function hasConsumed(eventId, groupPrefix){
+  return state.mqConsumeLogs.some(l=>l.eventId===eventId && l.consumerGroup.indexOf(groupPrefix)===0 && l.result.indexOf('处理成功')===0);
+}
+function deliverOutboxMessage(msg){
+  if(msg.status === 'SENT') return;
+  msg.status = 'SENT';
+  msg.sentAt = nowStr();
+  runConsumersForMessage(msg);
+}
+/* RocketMQ 消费模拟：消费者组 CG_INV_STOCK 负责跨服务异步入库/同步，消费组 CG_ALERT 负责缺料预警重算 */
+function applyInboundStockInTx(msg){
+  // 模拟 inventory-service 消费入库事件：在本库事务内写库存与 stock_txn（idempotency_key 唯一索引兜底防重）
+  const touched = [];
+  let addedSum = 0, skippedDup = 0;
+  (msg.inboundItems || []).forEach(it=>{
+    const already = state.stockTxns.some(t=>t.idempotencyKey === it.idempotencyKey);
+    if(already){ skippedDup++; return; }
+    const st = stockObj(it.materialId);
+    st.onHand += it.qty;
+    st.version += 1;
+    st.updatedAt = nowStr();
+    state.stockTxns.unshift({id:state.stockTxnSeq++, txnNo:'TXN'+Date.now().toString().slice(-8)+state.stockTxnSeq,
+      materialId:it.materialId, changeType:'IN', quantity:it.qty, afterQty:st.onHand, bizType:'PO_RECEIPT',
+      bizNo:msg.asnNo || ('单据#'+msg.bizId), operatorName:'MQ消费者(inventory-service)', createdAt:nowStr(), idempotencyKey:it.idempotencyKey});
+    touched.push(it.materialId);
+    addedSum += it.qty;
+  });
+  let note = '';
+  if(addedSum > 0){
+    note = '处理成功：异步入库 +' + addedSum + ' 件并写入 stock_txn 流水';
+    const notes = recalcAlertsForMaterials(Array.from(new Set(touched)), 'RocketMQ异步入库触发');
+    if(notes.length) note += '；' + notes.join('；');
+  } else {
+    note = '处理成功：库存流水幂等键已存在（stock_txn.idempotency_key 唯一约束拦截），未重复加库存';
+  }
+  if(skippedDup > 0) note += '（跳过重复明细 '+skippedDup+' 行）';
+  return note;
+}
+
+function runConsumersForMessage(msg){
+  // 严格按 RocketMQ Topic + Tag（selectorExpression）投递给订阅了该标签的消费者组，绝不广播给无关组
+  const topic = msg.topic || String(msg.routingKey||'').split(':')[0];
+  const tag = msg.tag || String(msg.routingKey||'').split(':')[1] || '';
+
+  // 1) demand-service 组 CG_DEMAND_QUOTA：订阅 SC_PO_EVENT，Tag = created || cancelled（核销/回退申请下单额度）
+  if(topic === 'SC_PO_EVENT' && (tag === 'created' || tag === 'cancelled')){
+    runQuotaGroup(msg);
+  }
+  // 2) inventory-service 组 CG_INV_STOCK：订阅 SC_STOCK_EVENT，Tag = inbound（跨服务异步入库 + 入库后重算预警）
+  if(topic === 'SC_STOCK_EVENT' && tag === 'inbound'){
+    runStockInboundGroup(msg);
+  }
+  // 3) inventory-service 组 CG_ALERT：订阅 SC_STOCK_EVENT，Tag = changed（库存变动触发预警重算，对应 S07 MQ 模式）
+  if(topic === 'SC_STOCK_EVENT' && tag === 'changed'){
+    runAlertGroup(msg);
+  }
+  // 4) inventory-service 组 CG_ALERT_PO：订阅 SC_PO_EVENT，Tag = confirmed || negotiated（确认/改期改变在途供给预期）
+  if(topic === 'SC_PO_EVENT' && (tag === 'confirmed' || tag === 'negotiated')){
+    let note = '处理成功：检查在途供给预期，暂无预警变化';
+    if(msg.matId){
+      const ns = recalcAlertsForMaterials([msg.matId], '订单确认/改期事件');
+      if(ns.length) note = '处理成功：' + ns.join('；');
+    }
+    recordConsume(msg.eventId, 'CG_ALERT_PO（订单交期预警组）', msg.bizVersion, note);
+  }
+  // 5) procurement-service 组 CG_PROCURE_COMP：订阅 SC_PO_EVENT，Tag = quota_fail（并发超额反向补偿取消未确认订单）
+  if(topic === 'SC_PO_EVENT' && tag === 'quota_fail'){
+    runCompGroup(msg);
+  }
+  // 6) procurement-service 组 CG_PROCURE_POOL：订阅 SC_DEMAND_EVENT，Tag = submitted || approved || rejected
+  if(topic === 'SC_DEMAND_EVENT' && (tag === 'submitted' || tag === 'approved' || tag === 'rejected')){
+    recordConsume(msg.eventId, 'CG_PROCURE_POOL（采购申请池投影组）', msg.bizVersion, '处理成功：刷新采购员待下单申请池待办投影');
+  }
+  // 7) inventory-service 组 CG_INV_ASN：订阅 SC_ASN_EVENT，Tag = shipped（送货单发出后更新在途供给并检查缺料）
+  if(topic === 'SC_ASN_EVENT' && tag === 'shipped'){
+    let note = '处理成功：更新送货单在途供给投影';
+    if(msg.matId){
+      const ns = recalcAlertsForMaterials([msg.matId], 'ASN在途事件');
+      if(ns.length) note += '；' + ns.join('；');
+    }
+    recordConsume(msg.eventId, 'CG_INV_ASN（送货单在途投影组）', msg.bizVersion, note);
+  }
+}
+
+function runAlertGroup(msg){
+  const gAlertKey = 'CG_ALERT';
+  const gAlertLabel = 'CG_ALERT（缺料预警组）';
+  if(hasConsumed(msg.eventId, gAlertKey)){
+    recordConsume(msg.eventId, gAlertLabel, msg.bizVersion, '幂等拦截跳过：event_id 已被 CG_ALERT 消费，未重复计算');
+  } else {
+    let note = '处理成功：已检查物料水位，无需调整预警';
+    if(msg.matId){
+      const notes = recalcAlertsForMaterials([msg.matId], 'RocketMQ事件触发');
+      if(notes.length) note = '处理成功：' + notes.join('；');
+    }
+    recordConsume(msg.eventId, gAlertLabel, msg.bizVersion, note);
+  }
+}
+
+function runStockInboundGroup(msg){
+  const gStockKey = 'CG_INV_STOCK';
+  const gStockLabel = 'CG_INV_STOCK（库存异步入库组）';
+  if(hasConsumed(msg.eventId, gStockKey)){
+    recordConsume(msg.eventId, gStockLabel, msg.bizVersion, '幂等拦截跳过：event_id 已消费，库存未重复增加');
+  } else {
+    const note = applyInboundStockInTx(msg);
+    recordConsume(msg.eventId, gStockLabel, msg.bizVersion, note);
+  }
+}
+
+function runCompGroup(msg){
+  // 模拟 procurement-service 消费 SC_PO_EVENT:quota_fail：本地事务取消仍为 PENDING_CONFIRM 的超额订单
+  const gKey = 'CG_PROCURE_COMP';
+  const gLabel = 'CG_PROCURE_COMP（订单补偿消费组）';
+  if(hasConsumed(msg.eventId, gKey)){
+    recordConsume(msg.eventId, gLabel, msg.bizVersion, '幂等拦截跳过：补偿消息已处理，不重复取消订单');
+    return;
+  }
+  const po = state.pos.find(p=>p.id===msg.bizId);
+  if(po && po.status === 'PENDING_CONFIRM'){
+    po.status = 'CANCELLED';
+    po.cancelReason = msg.reason || '并发抢量补偿（quota_fail）：申请明细额度不足，系统自动取消';
+    po.version += 1;
+    addOpLog('系统补偿(quota_fail)', 'SYSTEM', '消费补偿消息取消超额订单', '消费 SC_PO_EVENT:quota_fail，订单 ' + po.poNo + ' 自动取消：' + po.cancelReason);
+    recordConsume(msg.eventId, gLabel, msg.bizVersion, '处理成功：已取消未确认订单 ' + po.poNo + '（本地事务提交）');
+  } else {
+    recordConsume(msg.eventId, gLabel, msg.bizVersion, '处理成功：订单已非待确认状态（可能已确认或已取消），不强取消，记录告警转人工核查');
+  }
+}
+
+/* 申请额度核销与回退（模拟 demand-service 消费组 CG_DEMAND_QUOTA，本地事务 + 条件 UPDATE 防超量） */
+function runQuotaGroup(msg){
+  const label = 'CG_DEMAND_QUOTA（申请额度核销组）';
+  if(hasConsumed(msg.eventId, 'CG_DEMAND_QUOTA')){
+    recordConsume(msg.eventId, label, msg.bizVersion, '幂等拦截跳过：event_id 已消费，不重复核销/回退额度');
+    return;
+  }
+  const changes = msg.quotaChanges || [];
+  const direction = msg.direction || 'OCCUPY';
+  if(direction === 'OCCUPY'){
+    // 事务预检：任意一行额度不足则整体回滚并触发补偿（不重试）
+    const lack = changes.find(c => {
+      const parent = state.demands.find(d=>d.id===c.applyId);
+      const di = parent ? parent.items.find(it=>it.id===c.demandItemId) : null;
+      return !di || (di.orderedQty + c.deltaQty > di.quantity);
+    });
+    if(lack){
+      // 真实微服务中：demand-service 本地事务正常提交幂等消费记录（绝不抛异常无限重试），再通过 Outbox 发 SC_PO_EVENT:quota_fail
+      recordConsume(msg.eventId, label, msg.bizVersion, '处理成功（触发补偿）：申请剩余额度不足，本服务不扣减也不重试，已发 SC_PO_EVENT:quota_fail 补偿消息');
+      const targetPo = state.pos.find(p=>p.id===msg.bizId);
+      sendMq('SC_PO_EVENT:quota_fail', 'PO', msg.bizId, targetPo ? targetPo.version : 0, msg.matId,
+        '并发额度不足补偿事件 → 通知 procurement 自动取消订单 #' + msg.bizId, null, null,
+        {reason:'并发抢量补偿（quota_fail）：申请明细额度已被其他订单占用，系统自动取消未确认订单'});
+      return;
+    }
+    let sum = 0;
+    changes.forEach(c=>{
+      const parent = state.demands.find(d=>d.id===c.applyId);
+      const di = parent ? parent.items.find(it=>it.id===c.demandItemId) : null;
+      if(!di) return;
+      di.orderedQty += c.deltaQty; sum += c.deltaQty;
+      parent.version += 1;
+      if(parent.items.every(it=>it.orderedQty >= it.quantity) && parent.status==='APPROVED') parent.status = 'ORDERED';
+    });
+    recordConsume(msg.eventId, label, msg.bizVersion, '处理成功：demand-service 在本地事务内核销申请明细已下单量共 '+sum+' 件并更新申请状态');
+  } else {
+    let sum = 0;
+    changes.forEach(c=>{
+      const parent = state.demands.find(d=>d.id===c.applyId);
+      const di = parent ? parent.items.find(it=>it.id===c.demandItemId) : null;
+      if(di){
+        di.orderedQty = Math.max(0, di.orderedQty - c.deltaQty); sum += c.deltaQty;
+        parent.version += 1;
+        if(parent.status==='ORDERED') parent.status = 'APPROVED';
+      }
+    });
+    recordConsume(msg.eventId, label, msg.bizVersion, '处理成功：已回退取消订单占用的申请可下单额度共 '+sum+' 件');
+  }
+}
+
+/* 参数 routingKey 存 "TOPIC:TAG"（与数据库 mq_outbox.routing_key 约定一致）；inboundItems 用于跨服务异步入库 */
+function sendMq(routingKey, bizType, bizId, bizVersion, matId, summary, inboundItems, asnNo, extra){
+  const msg = {eventId:'evt-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*999),
+    routingKey, topic:String(routingKey).split(':')[0], tag:String(routingKey).split(':')[1]||'',
+    bizType, bizId, bizVersion, matId, status:'NEW', retryCount:0, createdAt:nowStr(), sentAt:null, summary,
+    inboundItems: inboundItems || null, asnNo: asnNo || null};
+  if(extra) Object.keys(extra).forEach(k=>{ msg[k] = extra[k]; });
+  state.mqOutboxSeq = (state.mqOutboxSeq || 1000) + 1;
+  msg.outboxId = state.mqOutboxSeq;
+  state.mqOutbox.unshift(msg);
+  if(!state.mqPaused){
+    deliverOutboxMessage(msg);
+  }
+  return msg;
+}
+
+/* Toast & Modal */
+function toast(msg, type){
+  const wrap = document.getElementById('toastWrap');
+  const el = document.createElement('div');
+  el.className = 'toast ' + (type || '');
+  el.setAttribute('role','status');
+  el.innerHTML = '<span style="margin-top:2px">'+icon(type==='err'?'warn':(type==='ok'?'check':'info'))+'</span><div>'+esc(msg)+'</div>';
+  while(wrap.children.length >= 3){ wrap.removeChild(wrap.firstChild); }
+  wrap.appendChild(el);
+  setTimeout(()=>{ if(el.parentNode) el.parentNode.removeChild(el); }, 3400);
+}
+
+let lastFocus = null;
+function openModal(title, bodyHtml, footHtml, wide){
+  lastFocus = document.activeElement;
+  const root = document.getElementById('modalRoot');
+  root.innerHTML = '<div class="modal-mask" onclick="if(event.target===this) App.closeModal()">'+
+    '<div class="modal '+(wide?'modal-lg':'')+'" role="dialog" aria-modal="true" aria-labelledby="modalTitle">'+
+      '<div class="modal-head"><h2 class="modal-title" id="modalTitle">'+title+'</h2><button class="modal-close" aria-label="关闭弹窗" onclick="App.closeModal()">×</button></div>'+
+      '<div class="modal-body">'+bodyHtml+'</div>'+
+      (footHtml ? '<div class="modal-foot">'+footHtml+'</div>' : '')+
+    '</div></div>';
+  setTimeout(()=>{
+    const first = root.querySelector('input:not([type=hidden]), select, textarea, button.btn-primary');
+    if(first) first.focus();
+  }, 20);
+}
+function closeModal(){
+  document.getElementById('modalRoot').innerHTML = '';
+  if(lastFocus && lastFocus.focus) try{ lastFocus.focus(); }catch(e){}
+}
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeModal();
+});
+
+/* ===================== 路由与菜单 ===================== */
+function parseHash(){
+  const h = location.hash.replace(/^#/,'');
+  const q = {};
+  h.split('&').forEach(kv=>{ if(!kv) return; const p = kv.split('='); q[decodeURIComponent(p[0])] = decodeURIComponent(p.slice(1).join('=')||''); });
+  return q;
+}
+function buildHash(params){
+  return '#'+Object.keys(params).filter(k=>params[k]!==undefined && params[k]!==null && params[k]!=='').map(k=>encodeURIComponent(k)+'='+encodeURIComponent(params[k])).join('&');
+}
+function go(page, extra){
+  const cur = parseHash();
+  const params = Object.assign({}, cur, extra||{}, {page});
+  // 清理不适用参数
+  if(!params.id) delete params.id;
+  if(page==='demand-detail' || page==='order-detail' || page==='portal-order-detail' || page==='delivery-detail' || page==='delivery-receive'){} else { if(!['demand-detail','order-detail','portal-order-detail','delivery-detail'].includes(page)) delete params.id; }
+  location.hash = buildHash(params);
+}
+
+const MENU_BY_ROLE = {
+  PLANNER:[
+    {p:'dashboard', t:'计划工作台', i:'home'},
+    {p:'materials', t:'物料主数据', i:'box'},
+    {p:'demands', t:'需求申请与评审', i:'file'},
+    {p:'forecast', t:'需求预测', i:'chart'},
+    {p:'inventory', t:'库存台账', i:'layers'},
+    {p:'alerts', t:'缺料预警', i:'bell', badge:true},
+    {p:'exports', t:'数据导出', i:'download'}
+  ],
+  BUYER:[
+    {p:'buyer-dashboard', t:'采购工作台', i:'home'},
+    {p:'demand-pool', t:'待下单申请池', i:'cart'},
+    {p:'orders', t:'采购订单管理', i:'file'},
+    {p:'deliveries', t:'交付跟踪与签收', i:'truck'},
+    {p:'inventory', t:'库存台账', i:'layers'},
+    {p:'exports', t:'数据导出', i:'download'}
+  ],
+  SUPPLIER:[
+    {p:'portal-dashboard', t:'供应商工作台', i:'home'},
+    {p:'portal-orders', t:'我的采购订单', i:'cart'},
+    {p:'portal-deliveries', t:'发货通知管理', i:'truck'},
+    {p:'exports', t:'导出本企业数据', i:'download'}
+  ],
+  ADMIN:[
+    {p:'admin-dashboard', t:'管理工作台', i:'home'},
+    {p:'users', t:'用户与角色权限', i:'users'},
+    {p:'audit', t:'审计与导出审批', i:'shield'},
+    {p:'inventory', t:'库存台账', i:'layers'},
+    {p:'exports', t:'数据导出', i:'download'}
+  ]
+};
+
+const DEFAULT_PAGE = {PLANNER:'dashboard', BUYER:'buyer-dashboard', SUPPLIER:'portal-dashboard', ADMIN:'admin-dashboard'};
+
+/* 供应商角色越权访问内部页面的统一检查 */
+function checkPageAccess(page, role){
+  const internalOnly = ['dashboard','materials','demands','demand-detail','forecast','alerts','buyer-dashboard','demand-pool','orders','order-detail','deliveries','delivery-detail','users','audit','admin-dashboard'];
+  if(role === 'SUPPLIER' && internalOnly.includes(page)) return {ok:false, reason:'供应商角色禁止访问企业内部管理接口与页面（接口路径 /api/orders、/api/demands 等仅对内部角色开放）'};
+  const rolePages = MENU_BY_ROLE[role].map(m=>m.p);
+  const detailMap = {
+    'demand-detail':'demands','order-detail':'orders','portal-order-detail':'portal-orders','delivery-detail':'deliveries'
+  };
+  const extraAllowed = {
+    PLANNER:['order-detail','delivery-detail'],
+    BUYER:['demand-detail'],
+    ADMIN:['demand-detail']
+  };
+  const extraOk = (extraAllowed[role] || []).includes(page);
+  if(!extraOk && !rolePages.includes(page) && !rolePages.includes(detailMap[page]) && !['mq-monitor','forbidden','login','inventory'].includes(page)){
+    // 跨角色点菜单时自动跳到该角色可访问的对应页面或默认工作台
+    return {ok:false, redirect:DEFAULT_PAGE[role], silent:true};
+  }
+  return {ok:true};
+}
+
+function currentDetailReturnPage(page, role){
+  if(page==='demand-detail') return role==='BUYER'?'demand-pool':'demands';
+  if(page==='order-detail') return 'orders';
+  if(page==='portal-order-detail') return 'portal-orders';
+  if(page==='delivery-detail') return 'deliveries';
+  return null;
+}
+
+function render(){
+  const q = parseHash();
+  if(q.role){
+    const map = {planner:'planner_zw', buyer:'buyer', supplier:'sup_a', supplier2:'sup_b', admin:'admin', planner2:'planner_lf'};
+    if(map[q.role] && state.personaKey !== map[q.role]){
+      state.personaKey = map[q.role];
+    }
+  }
+  const u = currentUser();
+  if(document.body.classList.contains('large-mode') !== state.largeMode) document.body.classList.toggle('large-mode', state.largeMode);
+
+  let page = q.page || DEFAULT_PAGE[u.role];
+  const access = checkPageAccess(page, u.role);
+  if(!access.ok){
+    if(access.redirect){
+      location.hash = buildHash({page:access.redirect});
+      return;
+    }
+    page = 'forbidden';
+  }
+
+  // 记录页面访问的模拟接口请求：仅在页面/角色/单据参数变化时刷新，避免覆盖刚刚触发的业务动作响应
+  const pageKey = page + "|" + u.role + "|" + (q.id||"") + "|" + (q.mid||"");
+  if(page !== "forbidden" && state.lastRenderedPageKey !== pageKey){
+    state.lastRenderedPageKey = pageKey;
+    logPageApi(page, u, q);
+  }
+
+  let contentHtml = '';
+  switch(page){
+    case 'login': contentHtml = renderLogin(); break;
+    case 'dashboard': contentHtml = renderPlannerDashboard(); break;
+    case 'materials': contentHtml = renderMaterials(); break;
+    case 'demands': contentHtml = renderDemands(); break;
+    case 'demand-detail': contentHtml = renderDemandDetail(q.id); break;
+    case 'forecast': contentHtml = renderForecast(q.mid); break;
+    case 'inventory': contentHtml = renderInventory(); break;
+    case 'alerts': contentHtml = renderAlerts(); break;
+    case 'exports': contentHtml = renderExports(); break;
+    case 'buyer-dashboard': contentHtml = renderBuyerDashboard(); break;
+    case 'demand-pool': contentHtml = renderDemandPool(); break;
+    case 'orders': contentHtml = renderOrders(); break;
+    case 'order-detail': contentHtml = renderOrderDetail(q.id, false); break;
+    case 'deliveries': contentHtml = renderDeliveries(); break;
+    case 'delivery-detail': contentHtml = renderDeliveryDetail(q.id, false); break;
+    case 'portal-dashboard': contentHtml = renderPortalDashboard(); break;
+    case 'portal-orders': contentHtml = renderPortalOrders(); break;
+    case 'portal-order-detail': contentHtml = renderOrderDetail(q.id, true); break;
+    case 'portal-deliveries': contentHtml = renderPortalDeliveries(); break;
+    case 'admin-dashboard': contentHtml = renderAdminDashboard(); break;
+    case 'users': contentHtml = renderUsers(); break;
+    case 'audit': contentHtml = renderAudit(); break;
+    case 'mq-monitor': contentHtml = renderMqMonitor(); break;
+    case 'forbidden': contentHtml = renderForbidden(q); break;
+    default: contentHtml = renderPlannerDashboard();
+  }
+
+  if(page === 'login'){
+    document.getElementById('app').innerHTML = topbarHtml() + bannerHtml() + '<div class="login-wrap">'+contentHtml+'</div>';
+    return;
+  }
+
+  const openAlerts = state.alerts.filter(a=>a.status!=='CLOSED').length;
+  const menuItems = MENU_BY_ROLE[u.role].map(m=>{
+    const active = (page === m.p) || (detailPageOf(page) === m.p);
+    const bdg = m.badge && openAlerts>0 ? '<span class="menu-badge">'+openAlerts+'</span>' : '';
+    return '<button class="menu-item '+(active?'active':'')+'" onclick="App.goMenu(\''+m.p+'\')" aria-current="'+(active?'page':'false')+'">'+
+      '<span style="width:18px;height:18px;display:inline-flex;flex-shrink:0">'+icon(m.i)+'</span><span>'+m.t+'</span>'+bdg+'</button>';
+  }).join('');
+
+  document.getElementById('app').innerHTML =
+    topbarHtml() + bannerHtml() +
+    '<div class="layout">'+
+      '<aside class="sidebar" aria-label="主导航">'+
+        '<div class="menu-group-title">当前角色：'+roleLabel(u.role)+'</div>'+
+        menuItems+
+        '<div class="sidebar-foot">'+
+          '<div class="menu-group-title">演示辅助工具（全员可见）</div>'+
+          '<button class="menu-item '+(page==='mq-monitor'?'active':'')+'" onclick="App.goMenu(\'mq-monitor\')"><span style="width:18px;height:18px;display:inline-flex">'+icon('msg')+'</span><span>RocketMQ 同步演示</span></button>'+
+          '<button class="menu-item" onclick="App.testIdor()"><span style="width:18px;height:18px;display:inline-flex">'+icon('shield')+'</span><span>模拟越权拦截测试</span></button>'+
+          '<button class="menu-item" onclick="App.logout()"><span style="width:18px;height:18px;display:inline-flex">'+icon('eye')+'</span><span>查看登录页原型</span></button>'+
+        '</div>'+
+      '</aside>'+
+      '<main class="main" id="mainContent" tabindex="-1">'+contentHtml+'</main>'+
+    '</div>';
+}
+
+function detailPageOf(page){
+  const m = {'demand-detail':'demands','order-detail':'orders','portal-order-detail':'portal-orders','delivery-detail':'deliveries'};
+  return m[page] || null;
+}
+
+function topbarHtml(){
+  const u = currentUser();
+  const opts = PERSONAS.map(p=>'<option value="'+p.key+'" '+(state.personaKey===p.key?'selected':'')+'>'+esc(p.label)+'</option>').join('');
+  return '<header class="topbar">'+
+    '<div class="brand"><div class="brand-logo">链</div><div>企业供应链需求预测与物料协同平台<span class="brand-tag">HTML 交互原型 V2.0</span></div></div>'+
+    '<div class="top-actions">'+
+      '<button class="btn btn-sm" onclick="App.toggleLargeMode()" aria-pressed="'+state.largeMode+'">'+icon('eye')+(state.largeMode?'退出大字模式':'大字简洁模式')+'</button>'+
+      '<button class="btn btn-sm" onclick="App.showApiJson()" title="查看当前页面对应的后端模拟接口原始返回，验证脱敏是否在接口层生效">'+icon('chart')+'看接口原始返回</button>'+
+      '<div class="role-switch"><label for="personaSel" class="muted" style="font-size:12px">演示身份：</label><select id="personaSel" onchange="App.switchPersona(this.value)" aria-label="切换演示身份">'+opts+'</select></div>'+
+      '<span class="badge b-blue">'+icon('users')+esc(u.realName)+' · '+roleLabel(u.role)+'</span>'+
+    '</div></header>';
+}
+
+function bannerHtml(){
+  const pendingNew = state.mqOutbox.filter(m=>m.status==='NEW').length;
+  const mqText = state.mqPaused ? ('<b style="color:#b91c1c">RocketMQ 暂停投递中（Outbox 积压 '+pendingNew+' 条，异步入库未同步）</b>') : ('RocketMQ 运行正常（已投递 '+state.mqOutbox.filter(m=>m.status==='SENT').length+' 条）');
+  return '<div class="demo-banner">'+
+    '<div><b>原型提示：</b>本页面为纯前端假界面（数据改动刷新即恢复）。右上角可一键切换 6 个身份体验<b>供应商隔离、不可自审、价格脱敏</b>；'+mqText+'</div>'+
+    '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+      '<button class="btn btn-sm" onclick="App.showScript()">演示剧本（10步闭环）</button>'+
+      '<button class="btn btn-sm" onclick="App.resetDemo()">重置假数据</button>'+
+    '</div></div>';
+}
+
+function pageHeader(title, desc, actionsHtml, crumbParent){
+  let crumb = '<span>当前位置：</span>';
+  if(crumbParent) crumb += '<a onclick="App.goMenu(\''+crumbParent.p+'\')">'+esc(crumbParent.t)+'</a> <span>/</span> ';
+  crumb += '<span>'+esc(title)+'</span>';
+  return '<div class="breadcrumb">'+crumb+'</div>'+
+    '<div class="page-head"><div><h1 class="page-title">'+esc(title)+'</h1><p class="page-desc">'+desc+'</p></div><div style="display:flex;gap:8px;flex-wrap:wrap">'+(actionsHtml||'')+'</div></div>';
+}
+
+/* 同步记录“当前页面模拟请求哪个接口” */
+function logPageApi(page, u, q){
+  const map = {
+    dashboard:'/api/alerts?status=OPEN', materials:'/api/materials?page=1&pageSize=10', demands:'/api/demands?page=1&pageSize=10',
+    'demand-detail':'/api/demands/'+(q.id||1), forecast:'/api/forecasts/'+(q.mid||1)+'/analysis', inventory:'/api/inventory?page=1&pageSize=10',
+    alerts:'/api/alerts?page=1&pageSize=10', exports:'/api/exports?page=1&pageSize=10',
+    'buyer-dashboard':'/api/orders?page=1&pageSize=10', 'demand-pool':'/api/demands?status=APPROVED', orders:'/api/orders?page=1&pageSize=10',
+    'order-detail':'/api/orders/'+(q.id||1), deliveries:'/api/deliveries?page=1&pageSize=10', 'delivery-detail':'/api/deliveries/'+(q.id||1),
+    'portal-dashboard':'/api/portal/dashboard', 'portal-orders':'/api/portal/orders?page=1&pageSize=10', 'portal-order-detail':'/api/portal/orders/'+(q.id||1),
+    'portal-deliveries':'/api/portal/deliveries?page=1&pageSize=10', users:'/api/users', audit:'/api/audit/operations', 'mq-monitor':'/api/demo/mq-status', 'admin-dashboard':'/api/audit/summary'
+  };
+  const method = 'GET';
+  const url = map[page] || '/api/auth/me';
+  let data = {page:1, pageSize:10, total:0, records:[], masked:isPriceMasked(u)};
+  if(page==='materials'){
+    const list = state.materials.map(m=>({
+      id:m.id, materialCode:m.code, materialName:m.name, unit:m.unit, safetyStock:m.safetyStock, moq:m.moq, leadTimeDays:m.leadTimeDays,
+      refPrice: u.role==='SUPPLIER' ? undefined : rawPrice(m.refPrice, u),
+      substituteId:m.substituteId
+    })).map(o=>{ if(u.role==='SUPPLIER') delete o.refPrice; return o; });
+    data = {total:list.length, page:1, pageSize:10, masked:isPriceMasked(u), records:list};
+  } else if(page==='inventory'){
+    data = {total:state.materials.length, masked:isPriceMasked(u), records:state.materials.map(m=>({materialCode:m.code, materialName:m.name, onHandQty:stockObj(m.id).onHand, inTransitQty:inTransitQty(m.id), safetyStock:m.safetyStock, refPrice:rawPrice(m.refPrice, u)}))};
+  } else if(page==='demands'){
+    data = {total:state.demands.length, records:state.demands.map(d=>({id:d.id, applyNo:d.applyNo, applicantName:d.applicantName, status:d.status, version:d.version, items:d.items}))};
+  } else if(page==='demand-detail'){
+    const d = state.demands.find(x=>x.id===Number(q.id));
+    data = d ? {id:d.id, applyNo:d.applyNo, status:d.status, applicantId:d.applicantId, items:d.items, reviews:d.reviews, note:'内部评审意见对供应商角色永不返回'} : null;
+    logApi('GET', url, d?200:404, d?{code:0,message:'ok',data}:{code:40401,message:'申请单不存在',data:null});
+    return;
+  } else if(page==='dashboard' || page==='admin-dashboard'){
+    data = {openAlertCount:state.alerts.filter(a=>a.status!=='CLOSED').length, pendingReviewCount:state.demands.filter(d=>d.status==='PENDING').length, mqBacklog:state.mqOutbox.filter(m=>m.status==='NEW').length};
+  } else if(page==='portal-orders' || page==='portal-order-detail'){
+    const list = state.pos.filter(p=>p.supplierId===u.supplierId).map(po=>portalPoVO(po));
+    data = {total:list.length, page:1, pageSize:10, masked:false, note:'服务端强制注入 supplier_id = '+u.supplierId, records:list};
+    if(page==='portal-order-detail'){ data = {data:null}; const po = state.pos.find(x=>x.id===Number(q.id)); if(po && po.supplierId===u.supplierId){ logApi('GET', url, 200, {code:0,message:'ok',data:portalPoVO(po)}); return;} logApi('GET', url, 403, {code:40301,message:'无权访问该数据（单据不存在或不属于当前供应商）',data:null}); return; }
+  } else if(page==='orders'){
+    data = {total:state.pos.length, page:1, pageSize:10, masked:isPriceMasked(u), records:state.pos.map(po=>internalPoVO(po, u))};
+  } else if(page==='order-detail'){
+    const po = state.pos.find(x=>x.id===Number(q.id));
+    logApi('GET', url, po?200:404, po?{code:0,message:'ok',data:internalPoVO(po,u)}:{code:40401,message:'采购订单不存在',data:null});
+    return;
+  } else if(page==='alerts'){
+    data = {total:state.alerts.length, page:1, pageSize:10, records:state.alerts};
+  } else if(page==='forecast'){
+    data = buildForecastData(q.mid || 1).vo;
+  } else if(page==='mq-monitor'){
+    data = {brokerStatus: state.mqPaused ? 'DOWN' : 'UP', nameServer: '127.0.0.1:9876', broker: '127.0.0.1:10911', topics: ['SC_PO_EVENT','SC_STOCK_EVENT','SC_DEMAND_EVENT','SC_ASN_EVENT','SC_AUDIT_LOG','SC_DELAY_REMIND'], outboxStats: {NEW: state.mqOutbox.filter(m=>m.status==='NEW').length, SENT: state.mqOutbox.filter(m=>m.status==='SENT').length}, recentOutbox: state.mqOutbox.slice(0,5), recentConsumeLogs: state.mqConsumeLogs.slice(0,6)};
+  }
+  logApi(method, url, 200, {code:0, message:'ok', data});
+}
+
+function internalPoVO(po, u){
+  return {
+    id:po.id, poNo:po.poNo, supplierId:po.supplierId, supplierName:supplierName(po.supplierId),
+    expectedDate:po.expectedDate, status:po.status, totalAmount:rawPrice(po.totalAmount, u), masked:isPriceMasked(u), version:po.version,
+    items:po.items.map(it=>({id:it.id, materialCode:materialObj(it.materialId).code, materialName:materialObj(it.materialId).name, quantity:it.quantity, unitPrice:rawPrice(it.unitPrice,u), amount:rawPrice(it.amount,u), receivedQty:it.receivedQty}))
+  };
+}
+function portalPoVO(po){
+  return {
+    id:po.id, poNo:po.poNo, supplierId:po.supplierId, expectedDate:po.expectedDate, status:po.status,
+    unitPriceNote:'仅返回本企业订单价格', version:po.version,
+    items:po.items.map(it=>({materialName:materialObj(it.materialId).name, quantity:it.quantity, unitPrice:it.unitPrice.toFixed(2), receivedQty:it.receivedQty}))
+    // 注意：这里没有 refPrice、没有内部评审意见 opinion、没有 buyerId 之外的内部成本字段
+  };
+}
+
+/* ===================== 业务动作（模拟后端规则） ===================== */
+function bizError(msg, httpStatus, bizCode, url){
+  logApi('POST', url||'（模拟业务接口）', httpStatus||409, {code:bizCode||40900, message:msg, data:null});
+  toast(msg, 'err');
+}
+
+const App = {
+  goMenu(page){
+    location.hash = buildHash({page});
+  },
+  go(page, extra){
+    const params = {page};
+    if(extra) Object.keys(extra).forEach(k=>params[k]=extra[k]);
+    location.hash = buildHash(params);
+  },
+  switchPersona(key){
+    state.personaKey = key;
+    const u = currentUser();
+    closeModal();
+    toast('已切换为：'+u.realName+'（'+roleLabel(u.role)+'）'+(u.role==='SUPPLIER'?('，数据已锁定为 '+supplierName(u.supplierId)):''), 'ok');
+    location.hash = buildHash({page:DEFAULT_PAGE[u.role]});
+    render();
+  },
+  toggleLargeMode(){
+    state.largeMode = !state.largeMode;
+    toast(state.largeMode ? '已开启大字简洁模式（字号放大、按钮加高，方便年长及低数字化用户）' : '已恢复标准显示模式', 'ok');
+    render();
+  },
+  resetDemo(){
+    state = initialState();
+    recalcAlertsForMaterials(state.materials.map(m=>m.id), '系统初始化');
+    closeModal();
+    toast('演示数据已重置为初始状态', 'ok');
+    render();
+  },
+  logout(){
+    location.hash = buildHash({page:'login'});
+  },
+  doLogin(roleKey){
+    App.switchPersona(roleKey);
+  },
+  showApiJson(){
+    const api = state.lastApi;
+    openModal('本页面对应的模拟接口原始返回（开发者抓包视角）',
+      '<div class="alert-box alert-info">'+icon('info')+'<div>毕设最容易丢分的坑是“网页上打码，但接口 JSON 里仍是明文”。下方是后端实际返回给浏览器的 JSON（非页面渲染结果），点击右上角切换“计划员 / 采购员 / 供应商”身份后再看这里，对比最直观。</div></div>'+
+      '<p style="margin:8px 0;font-weight:600">请求：<span class="mono">'+esc(api.method)+' '+esc(api.url)+'</span></p>'+
+      '<p style="margin:0 0 10px">HTTP 状态：<b style="color:'+(api.status<300?'#166534':'#b91c1c')+'">'+api.status+'</b>　脱敏状态：'+(isPriceMasked()&&api.body.data&&api.body.data.masked?'<span class="badge b-amber">价格已脱敏为 ***</span>':'<span class="badge b-gray">按当前角色规则返回</span>')+'</p>'+
+      '<pre class="json">'+esc(JSON.stringify(api.body, null, 2))+'</pre>',
+      '<button class="btn btn-primary" onclick="App.closeModal()">关闭</button>', true);
+  },
+  showScript(){
+    const steps = [
+      ['1. 计划员触发预测，采纳生成草稿', 'App.switchPersona(\'planner_zw\'); App.go(\'forecast\')'],
+      ['2. 张伟提交自己的申请，并尝试自审（被拒）', 'App.go(\'demands\')'],
+      ['3. 切换刘芳（评审视角）审批通过申请', 'App.switchPersona(\'planner_lf\'); App.go(\'demands\')'],
+      ['4. 切换采购员李娜，将已审申请转采购单', 'App.switchPersona(\'buyer\'); App.go(\'demand-pool\')'],
+      ['5. 切换供应商A确认订单或提交交期异议', 'App.switchPersona(\'sup_a\'); App.go(\'portal-orders\')'],
+      ['6. 供应商A创建发货单（ASN）并发货', 'App.go(\'portal-deliveries\')'],
+      ['7. 切采购员签收，触发 RocketMQ 跨服务异步入库', 'App.switchPersona(\'buyer\'); App.go(\'deliveries\')'],
+      ['8. 演示供应商A改参数访问供应商B订单（403）', 'App.testIdor()'],
+      ['9. MQ 演示台测 Broker 宕机积压在途异步入库', 'App.goMenu(\'mq-monitor\')'],
+      ['10. 导出脱敏 Excel 并查看审计日志与哈希', 'App.go(\'exports\')']
+    ];
+    openModal('毕业答辩演示剧本（一键跳转到每一步）',
+      '<p class="muted" style="margin-top:0">建议按顺序演示。以下每个按钮都会自动切到对应身份和页面，把选题要求的所有评分点一条线串完。</p>'+
+      steps.map(s=>'<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f1f5f9"><span>'+esc(s[0])+'</span><button class="btn btn-sm btn-primary" onclick="'+s[1]+';App.closeModal()">执行此步</button></div>').join(''),
+      '<button class="btn" onclick="App.closeModal()">关闭</button>', true);
+  },
+  testIdor(){
+    const u = currentUser();
+    const otherPo = state.pos.find(p=>u.role==='SUPPLIER' ? p.supplierId !== u.supplierId : true);
+    const target = u.role==='SUPPLIER' ? (state.pos.find(p=>p.supplierId!==u.supplierId) || state.pos[1]) : state.pos[0];
+    const targetSupId = target.supplierId;
+    let attacker = u;
+    if(u.role !== 'SUPPLIER'){
+      // 内部角色演示时，模拟一个供应商账号去访问别家订单
+      attacker = {realName:'王经理（供应商A）', role:'SUPPLIER', supplierId:1};
+    }
+    const attackerSup = attacker.supplierId || 1;
+    const victimPo = state.pos.find(p=>p.supplierId !== attackerSup) || state.pos[0];
+    addOpLog(attacker.realName, 'SUPPLIER', '越权访问拦截（40301）', '尝试访问非本企业采购订单 PO_ID='+victimPo.id+'（'+victimPo.poNo+'，归属供应商ID='+victimPo.supplierId+'），已被拦截并告警', '10.0.0.99');
+    logApi('GET', '/api/portal/orders/'+victimPo.id+'?supplierId='+victimPo.supplierId, 403, {code:40301, message:'无权访问该数据（单据不存在或不属于当前供应商）', data:null});
+    location.hash = buildHash({page:'forbidden', targetPo:victimPo.id});
+    render();
+  },
+
+  /* ---------- 需求申请与评审 ---------- */
+  openDemandForm(id, presetMatId, presetQty, presetSource){
+    const u = currentUser();
+    if(u.role !== 'PLANNER'){ bizError('只有计划员可以创建需求申请', 403, 40300); return; }
+    const d = id ? state.demands.find(x=>x.id===Number(id)) : null;
+    if(d && d.applicantId !== u.id){ bizError('只能修改本人提交的草稿或被驳回申请', 403, 40300); return; }
+    const opts = state.materials.filter(m=>m.enabled===1).map(m=>'<option value="'+m.id+'">'+esc(m.code+' '+m.name+'（'+m.unit+'，MOQ '+m.moq+'，提前期 '+m.leadTimeDays+'天）')+'</option>').join('');
+    const rowHtml = (it)=> '<tr class="dem-item-row">'+
+      '<td><select class="it-mat">'+state.materials.filter(m=>m.enabled===1).map(m=>'<option value="'+m.id+'" '+((it&&it.materialId===m.id)||(!it&&presetMatId===m.id)?'selected':'')+'>'+esc(m.code+' '+m.name)+'</option>').join('')+'</select></td>'+
+      '<td style="width:130px"><input type="number" class="it-qty" min="1" value="'+(it?it.quantity:(presetQty||50))+'" aria-label="申请数量"></td>'+
+      '<td style="width:80px"><button class="btn btn-sm btn-danger" onclick="App.removeRow(this)">删除</button></td></tr>';
+    const todayPlus7 = new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+    const expected = d ? d.expectedDate : todayPlus7;
+    openModal(d ? ('编辑申请单 '+esc(d.applyNo)) : '新建物料需求申请',
+      (presetSource?'<div class="alert-box alert-ok">'+icon('info')+'<div>'+esc(presetSource)+'（已为您预填建议数量，确认保存后仍为草稿，需提交并经他人评审后才生效）</div></div>':'')+
+      '<div class="form-grid-2">'+
+        '<div class="form-row"><label class="form-label" for="demExpDate">期望到货日期<span class="req">*</span></label><input type="date" id="demExpDate" value="'+expected+'"></div>'+
+        '<div class="form-row"><label class="form-label" for="demReason">申请事由<span class="req">*</span></label><input type="text" id="demReason" value="'+esc(d?d.reason:(presetSource?'预测补货申请':'生产备料申请'))+'" placeholder="如：12月产线备料"></div>'+
+      '</div>'+
+      '<div class="form-row"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><label class="form-label" style="margin:0">申请物料明细（整单统一审批）<span class="req">*</span></label><button class="btn btn-sm" onclick="App.addDemRow()">+ 添加一行物料</button></div>'+
+        '<div class="table-wrap"><table><thead><tr><th>物料</th><th>申请数量</th><th>操作</th></tr></thead><tbody id="demRows">'+((d?d.items:[null]).map(it=>rowHtml(it)).join(''))+'</tbody></table></div>'+
+        '<div class="form-err" id="demFormErr" role="alert"></div></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.saveDemand('+(d?d.id:'null')+')">保存草稿</button>', true);
+  },
+  addDemRow(){
+    const tbody = document.getElementById('demRows');
+    const tr = tbody.rows[0].cloneNode(true);
+    tr.querySelector('.it-qty').value = 50;
+    tbody.appendChild(tr);
+  },
+  removeRow(btn){
+    const tbody = btn.closest('tbody');
+    if(tbody.rows.length <= 1){ toast('至少保留一行物料明细', 'warn'); return; }
+    btn.closest('tr').remove();
+  },
+  saveDemand(id){
+    const u = currentUser();
+    const reason = document.getElementById('demReason').value.trim();
+    const expDate = document.getElementById('demExpDate').value;
+    const errEl = document.getElementById('demFormErr');
+    const rows = Array.from(document.querySelectorAll('#demRows tr'));
+    const items = [];
+    const seen = new Set();
+    let err = '';
+    rows.forEach(r=>{
+      const mid = Number(r.querySelector('.it-mat').value);
+      const q = Number(r.querySelector('.it-qty').value);
+      if(seen.has(mid)) err = '物料【'+materialObj(mid).name+'】在明细中重复，请合并数量后再提交';
+      seen.add(mid);
+      if(!q || q <= 0) err = '申请数量必须大于 0';
+      items.push({mid, q});
+    });
+    if(!reason || reason.length<2) err = '请填写至少 2 个字的申请事由';
+    const today = new Date().toISOString().slice(0,10);
+    if(!expDate || expDate < today) err = '期望到货日期不能早于今天（'+today+'）';
+    if(err){ errEl.textContent = err; toast(err, 'err'); return; }
+
+    const mapped = items.map(x=>({id: state.itemSeq++, materialId:x.mid, quantity:x.q, orderedQty:0}));
+    let targetId = id;
+    if(id){
+      const d = state.demands.find(x=>x.id===id);
+      d.reason = reason; d.expectedDate = expDate; d.items = mapped; d.status = 'DRAFT'; d.version += 1;
+      addOpLog(u.realName, u.role, '修改需求草稿', d.applyNo + ' 更新明细与事由');
+    } else {
+      targetId = state.demands.length + 100;
+      const applyNo = 'DA' + new Date().toISOString().slice(0,10).replace(/-/g,'') + pad(state.demandSeq++,4);
+      state.demands.unshift({id:targetId, applyNo, applicantId:u.id, applicantName:u.realName, reason, expectedDate:expDate, status:'DRAFT', version:0, createdAt:nowStr(), items:mapped, reviews:[]});
+      addOpLog(u.realName, u.role, '新建需求草稿', applyNo + ' 创建申请草稿');
+    }
+    closeModal();
+    toast('草稿已保存，单号已生成（当前状态：草稿）', 'ok');
+    location.hash = buildHash({page:'demand-detail', id:targetId});
+    render();
+  },
+  submitDemand(id){
+    const u = currentUser();
+    const d = state.demands.find(x=>x.id===Number(id));
+    if(!d) return;
+    if(d.applicantId !== u.id){ bizError('只能提交本人创建的申请单', 403, 40300, '/api/demands/'+id+'/submit'); return; }
+    if(!['DRAFT','REJECTED'].includes(d.status)){ bizError('当前状态不允许重复提交评审', 409, 40900, '/api/demands/'+id+'/submit'); return; }
+    d.status = 'PENDING'; d.version += 1;
+    addOpLog(u.realName, u.role, '提交需求评审', '申请单 ' + d.applyNo + ' 提交评审，等待其他计划员审批');
+    sendMq('SC_DEMAND_EVENT:submitted', 'DEMAND', d.id, d.version, d.items[0]?d.items[0].materialId:null, '需求申请 ' + d.applyNo + ' 已提交评审');
+    logApi('POST', '/api/demands/'+id+'/submit', 200, {code:0, message:'已提交评审', data:{id:d.id, status:'PENDING', version:d.version}});
+    toast('提交成功！已写入本库 Outbox，RocketMQ 事件 SC_DEMAND_EVENT:submitted 已发布', 'ok');
+    render();
+  },
+  openReview(id){
+    const u = currentUser();
+    const d = state.demands.find(x=>x.id===Number(id));
+    if(d.applicantId === u.id){ bizError('职责分离限制：不能审批本人提交的需求申请（BR-DEM-03）', 409, 40901, '/api/demands/'+id+'/review'); return; }
+    openModal('需求评审 · ' + esc(d.applyNo),
+      '<div class="kv-grid" style="margin-bottom:14px"><div class="kv"><span class="kv-k">申请人</span><span class="kv-v">'+esc(d.applicantName)+'</span></div><div class="kv"><span class="kv-k">期望到货</span><span class="kv-v">'+esc(d.expectedDate)+'</span></div><div class="kv"><span class="kv-k">当前版本</span><span class="kv-v mono">version = '+d.version+'</span></div><div class="kv"><span class="kv-k">事由</span><span class="kv-v">'+esc(d.reason)+'</span></div></div>'+
+      '<div class="form-row"><label class="form-label" for="rvDecision">评审结论<span class="req">*</span></label><select id="rvDecision"><option value="APPROVED">通过（同意采购）</option><option value="REJECTED">驳回（退回申请人修改）</option></select></div>'+
+      '<div class="form-row"><label class="form-label" for="rvOpinion">评审意见（选择驳回时必填）<span class="req">*</span></label><textarea id="rvOpinion" placeholder="请填写评审依据或驳回原因">同意按生产计划采购，注意按 MOQ 整数倍下单。</textarea><div class="form-err" id="rvErr"></div></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doReview('+d.id+')">确认提交评审</button>');
+  },
+  doReview(id){
+    const u = currentUser();
+    const d = state.demands.find(x=>x.id===Number(id));
+    const decision = document.getElementById('rvDecision').value;
+    const opinion = document.getElementById('rvOpinion').value.trim();
+    const errEl = document.getElementById('rvErr');
+    if(d.applicantId === u.id){ errEl.textContent = '不能审批本人申请'; bizError('不能审批本人提交的需求申请', 409, 40901, '/api/demands/'+id+'/review'); return; }
+    if(d.status !== 'PENDING'){ errEl.textContent = '该申请已被处理，状态已变更'; bizError('乐观锁冲突：该申请已被他人处理，请刷新', 409, 40902, '/api/demands/'+id+'/review'); return; }
+    if(decision==='REJECTED' && opinion.length < 2){ errEl.textContent = '驳回时必须填写具体原因（至少 2 个字）'; return; }
+    d.status = decision;
+    d.version += 1;
+    d.reviews.push({reviewerId:u.id, reviewerName:u.realName, decision, opinion, createdAt:nowStr()});
+    addOpLog(u.realName, u.role, decision==='APPROVED'?'需求评审通过':'需求评审驳回', '申请单 '+d.applyNo+' 评审结论：'+(decision==='APPROVED'?'通过':'驳回')+'；意见：'+opinion);
+    sendMq(decision==='APPROVED'?'SC_DEMAND_EVENT:approved':'SC_DEMAND_EVENT:rejected', 'DEMAND', d.id, d.version, d.items[0]?d.items[0].materialId:null, '申请 ' + d.applyNo + (decision==='APPROVED'?' 审批通过':' 被驳回'));
+    closeModal();
+    toast(decision==='APPROVED' ? '评审通过！已发送 MQ 通知采购员待下单' : '已驳回该申请并通知申请人', 'ok');
+    render();
+  },
+  closeDemand(id){
+    const u = currentUser();
+    const d = state.demands.find(x=>x.id===Number(id));
+    if(d.applicantId!==u.id && u.role!=='ADMIN'){ bizError('仅申请人本人或管理员可关闭申请', 403, 40300); return; }
+    openModal('关闭申请单确认', '<p>确定关闭申请 <b>'+esc(d.applyNo)+'</b> 吗？关闭后不能再转采购。</p><div class="form-row"><label class="form-label" for="closeReason">关闭原因<span class="req">*</span></label><input type="text" id="closeReason" value="生产计划调整，暂缓采购"></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-danger" onclick="App.doCloseDemand('+d.id+')">确认关闭</button>');
+  },
+  doCloseDemand(id){
+    const d = state.demands.find(x=>x.id===id);
+    const r = document.getElementById('closeReason').value.trim();
+    if(!r){ toast('请填写关闭原因', 'err'); return; }
+    d.status = 'CLOSED'; d.version += 1;
+    addOpLog(currentUser().realName, currentUser().role, '关闭需求申请', d.applyNo + ' 关闭原因：' + r);
+    closeModal(); toast('申请单已关闭', 'ok'); render();
+  },
+
+  /* ---------- 采购下单与协商 ---------- */
+  openPoCreate(demandItemId){
+    const u = currentUser();
+    if(u.role!=='BUYER'){ bizError('仅采购员可执行核价下单', 403, 40300); return; }
+    // 支持单个申请明细直接转采购
+    const di = state.demands.flatMap(d=>d.items.map(it=>Object.assign({applyNo:d.applyNo, applyStatus:d.status, expectedDate:d.expectedDate}, it))).find(x=>x.id===Number(demandItemId));
+    if(!di){ toast('未找到申请明细', 'err'); return; }
+    if(di.applyStatus !== 'APPROVED'){ bizError('该申请明细尚未通过评审，不能下单', 409, 40900); return; }
+    const remain = di.quantity - di.orderedQty;
+    if(remain <= 0){ bizError('该明细已全部转采购，无可下单剩余数量', 409, 40900); return; }
+    const supOpts = state.suppliers.filter(s=>s.status===1).map(s=>'<option value="'+s.id+'">'+esc(s.name+'（编码 '+s.code+'）')+'</option>').join('');
+    const m = materialObj(di.materialId);
+    const expDate = di.expectedDate > new Date().toISOString().slice(0,10) ? di.expectedDate : new Date(Date.now()+7*86400000).toISOString().slice(0,10);
+    openModal('核价并生成采购订单（协同下单）',
+      '<div class="alert-box alert-info">'+icon('info')+'<div>来源申请：<b>'+esc(di.applyNo)+'</b> ｜ 物料：<b>'+esc(m.code+' '+m.name)+'</b> ｜ 已批准 '+di.quantity+'，已下单 '+di.orderedQty+'，<b>剩余可下单 '+remain+'</b>（最小起订量 MOQ：'+m.moq+' '+m.unit+'，内部参考价：'+priceText(m.refPrice, {role:'BUYER'})+'）</div></div>'+
+      '<input type="hidden" id="poDiId" value="'+di.id+'">'+
+      '<div class="form-grid-2">'+
+        '<div class="form-row"><label class="form-label" for="poSupId">选择供应商<span class="req">*</span></label><select id="poSupId">'+supOpts+'</select><div class="form-hint">合并下单规则：本原型演示单明细快速转单，多明细合并需同一供应商</div></div>'+
+        '<div class="form-row"><label class="form-label" for="poExpDate">约定交货日期<span class="req">*</span></label><input type="date" id="poExpDate" value="'+expDate+'"></div>'+
+        '<div class="form-row"><label class="form-label" for="poQty">本次订购数量<span class="req">*</span></label><input type="number" id="poQty" value="'+Math.max(remain, m.moq)+'" min="1" oninput="App.calcPoAmt()"></div>'+
+        '<div class="form-row"><label class="form-label" for="poPrice">含税单价（元，敏感信息）<span class="req">*</span></label><input type="number" id="poPrice" step="0.01" value="'+m.refPrice+'" min="0.01" oninput="App.calcPoAmt()"></div>'+
+      '</div>'+
+      '<div class="card" style="background:#f8fafc;padding:10px 14px;margin-bottom:8px">订单总金额（后端重算，不信前端）：<b id="poTotalView" style="color:#1d4ed8;font-size:18px">¥ '+((Math.max(remain,m.moq)*m.refPrice).toFixed(2))+'</b></div>'+
+      '<div class="form-err" id="poFormErr"></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.savePo()">确认下单并发给供应商</button>');
+  },
+  calcPoAmt(){
+    const q = Number(document.getElementById('poQty').value)||0;
+    const p = Number(document.getElementById('poPrice').value)||0;
+    document.getElementById('poTotalView').textContent = '¥ ' + (q*p).toFixed(2);
+  },
+  savePo(){
+    const u = currentUser();
+    const diId = Number(document.getElementById('poDiId').value);
+    const supplierId = Number(document.getElementById('poSupId').value);
+    const expectedDate = document.getElementById('poExpDate').value;
+    const qty = Number(document.getElementById('poQty').value);
+    const price = Number(document.getElementById('poPrice').value);
+    const errEl = document.getElementById('poFormErr');
+    let di = null, parent = null;
+    state.demands.forEach(d=>d.items.forEach(it=>{ if(it.id===diId){ di = it; parent = d; } }));
+    const remain = di.quantity - di.orderedQty;
+    if(!qty || qty<=0 || qty>remain){ errEl.textContent = '订购数量须在 1 ~ '+remain+' 之间，禁止超量下单（BR-PO-02）'; return; }
+    if(!price || price<=0){ errEl.textContent = '含税单价必须大于 0'; return; }
+    if(!expectedDate){ errEl.textContent = '请选择约定交货日期'; return; }
+    const amount = +(qty*price).toFixed(2);
+    const poId = state.poSeq++;
+    const poNo = 'PO' + new Date().toISOString().slice(0,10).replace(/-/g,'') + pad(poId+100,4);
+    state.pos.unshift({id:poId, poNo, supplierId, buyerId:u.id, buyerName:u.realName, expectedDate, status:'PENDING_CONFIRM', totalAmount:amount, version:0, createdAt:nowStr(), cancelReason:'', items:[{id:Date.now(), demandItemId:di.id, materialId:di.materialId, quantity:qty, unitPrice:price, amount, receivedQty:0}], negotiations:[], confirmDeadline:'24小时后'});
+    // procurement-service 本地事务只写订单表与 Outbox，申请明细 ordered_qty 由 demand-service 消费 SC_PO_EVENT:created 后异步核销
+    addOpLog(u.realName, u.role, '创建采购订单(本地事务)', '基于申请 '+parent.applyNo+' 生成订单 '+poNo+'，供应商：'+supplierName(supplierId)+'，数量 '+qty+'，单价 '+price.toFixed(2)+'，已写 Outbox 额度核销事件');
+    sendMq('SC_PO_EVENT:created', 'PO', poId, 0, di.materialId, '新采购单 ' + poNo + ' → RocketMQ 通知 demand 核销额度并通知供应商确认', null, null,
+      {quotaChanges:[{applyId:parent.id, demandItemId:di.id, materialId:di.materialId, deltaQty:qty}], direction:'OCCUPY'});
+    closeModal();
+    logApi('POST', '/api/orders', 200, {code:0, message:'下单成功，已发送给供应商确认', data:{id:poId, poNo, status:'PENDING_CONFIRM', totalAmount:amount.toFixed(2), quotaSyncMode:'ASYNC_MQ', applyStatusNote:'申请明细 ordered_qty 与状态由 demand-service 消费 RocketMQ 事件后在秒级内更新'}});
+    toast(state.mqPaused ? ('采购单 '+poNo+' 建单成功（本地事务）！RocketMQ 暂停中，额度核销消息积压中') : ('采购单 '+poNo+' 创建成功！RocketMQ 异步核销申请额度并通知供应商'), state.mqPaused?'warn':'ok');
+    location.hash = buildHash({page:'order-detail', id:poId});
+    render();
+  },
+  supplierConfirm(id){
+    const u = currentUser();
+    const po = state.pos.find(x=>x.id===Number(id));
+    if(!po || po.supplierId !== u.supplierId){ App.testIdor(); return; }
+    openModal('确认采购订单交期',
+      '<p>订单 <b class="mono">'+esc(po.poNo)+'</b> 约定交期为 <b>'+esc(po.expectedDate)+'</b>。</p><p class="muted">确认后系统将锁定交期并允许创建发货单；若无法按期交货，请关闭此窗口并选择“提交交期异议”。</p>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doConfirmPo('+po.id+')">确认按期交货</button>');
+  },
+  doConfirmPo(id){
+    const u = currentUser();
+    const po = state.pos.find(x=>x.id===id);
+    if(!['PENDING_CONFIRM','DISPUTED'].includes(po.status)){ bizError('当前状态不可确认', 409, 40900); return; }
+    po.status = 'CONFIRMED'; po.version += 1;
+    po.negotiations.forEach(n=>{ if(n.status==='PENDING'){ n.status='ACCEPTED'; n.reply='供应商确认交期，异议关闭'; n.handledAt=nowStr(); } });
+    addOpLog(u.realName, 'SUPPLIER', '供应商确认订单', supplierName(po.supplierId) + ' 确认订单 ' + po.poNo + '，交期 ' + po.expectedDate);
+    sendMq('SC_PO_EVENT:confirmed', 'PO', po.id, po.version, po.items[0]?po.items[0].materialId:null, '订单 ' + po.poNo + ' 已确认交期，计入在途量');
+    closeModal(); toast('订单已确认！在途采购量已通过 MQ 同步更新', 'ok'); render();
+  },
+  openDispute(id){
+    const u = currentUser();
+    const po = state.pos.find(x=>x.id===Number(id));
+    if(!po || po.supplierId!==u.supplierId){ App.testIdor(); return; }
+    const nextW = new Date(Date.now()+10*86400000).toISOString().slice(0,10);
+    openModal('提交交期异议（协商改期）',
+      '<div class="alert-box alert-warn">'+icon('warn')+'<div>原约定交期为 <b>'+esc(po.expectedDate)+'</b>。提交异议后订单进入“交期异议中”，需采购员处理；交期未达成一致前暂不能创建发货单。</div></div>'+
+      '<div class="form-row"><label class="form-label" for="dispDate">希望调整到的交期<span class="req">*</span></label><input type="date" id="dispDate" value="'+nextW+'"><div class="form-err" id="dispErr"></div></div>'+
+      '<div class="form-row"><label class="form-label" for="dispReason">异议原因说明<span class="req">*</span></label><textarea id="dispReason" placeholder="请说明原材料、产线排产或物流原因">原材料阳极氧化外协排产紧张，预计晚 2 天完成。</textarea></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doDispute('+po.id+')">提交异议给采购员</button>');
+  },
+  doDispute(id){
+    const u = currentUser();
+    const po = state.pos.find(x=>x.id===id);
+    const dt = document.getElementById('dispDate').value;
+    const reason = document.getElementById('dispReason').value.trim();
+    if(!dt || dt <= po.expectedDate){ document.getElementById('dispErr').textContent = '希望交期需晚于原交期 '+po.expectedDate+'，否则请直接确认原交期'; return; }
+    if(reason.length<4){ toast('请填写具体的异议原因（至少 4 个字）', 'err'); return; }
+    if(po.status!=='PENDING_CONFIRM'){ bizError('仅“待供应商确认”状态可提交交期异议', 409, 40900); return; }
+    po.status = 'DISPUTED'; po.version += 1;
+    po.negotiations.unshift({id:state.negSeq++, oldDate:po.expectedDate, proposedDate:dt, reason, status:'PENDING', reply:'', createdAt:nowStr(), handledAt:null});
+    addOpLog(u.realName, 'SUPPLIER', '提交交期异议', '订单 '+po.poNo+' 申请交期由 '+po.expectedDate+' 改为 '+dt);
+    sendMq('SC_PO_EVENT:disputed', 'PO', po.id, po.version, null, '订单 ' + po.poNo + ' 存在交期异议，请采购员处理');
+    closeModal(); toast('交期异议已提交，采购员李娜将收到处理提醒', 'ok'); render();
+  },
+  openHandleNeg(poId, negId){
+    openModal('处理供应商交期异议',
+      '<input type="hidden" id="hPoId" value="'+poId+'"><input type="hidden" id="hNegId" value="'+negId+'">'+
+      '<div class="form-row"><label class="form-label">处理方式</label><select id="hAccept"><option value="1">接受供应商新交期（更新订单有效交期）</option><option value="0">不同意改期（驳回本次异议并说明原因）</option></select></div>'+
+      '<div class="form-row"><label class="form-label" for="hReply">采购员回复<span class="req">*</span></label><textarea id="hReply">同意按调整后日期交付，请严格按新交期发货。</textarea><div class="form-err" id="hErr"></div></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doHandleNeg()">提交处理结果</button>');
+  },
+  doHandleNeg(){
+    const po = state.pos.find(x=>x.id===Number(document.getElementById('hPoId').value));
+    const n = po.negotiations.find(x=>x.id===Number(document.getElementById('hNegId').value));
+    const accept = document.getElementById('hAccept').value==='1';
+    const reply = document.getElementById('hReply').value.trim();
+    if(reply.length<2){ document.getElementById('hErr').textContent = '请填写回复说明'; return; }
+    n.status = accept?'ACCEPTED':'REJECTED'; n.reply = reply; n.handledAt = nowStr();
+    if(accept) po.expectedDate = n.proposedDate;
+    po.status = accept ? 'CONFIRMED' : 'DISPUTED';
+    po.version += 1;
+    addOpLog(currentUser().realName, 'BUYER', '处理交期异议', '订单 '+po.poNo+' '+(accept?'接受改期为 '+po.expectedDate:'拒绝改期')+'；回复：'+reply);
+    sendMq('SC_PO_EVENT:negotiated', 'PO', po.id, po.version, null, '订单 '+po.poNo+' 异议已处理（'+(accept?'接受':'拒绝')+'）');
+    closeModal(); toast('异议处理完成，结果已通过 MQ 同步给供应商门户', 'ok'); render();
+  },
+  cancelPo(id){
+    openModal('取消采购订单', '<p>仅“待供应商确认”状态的订单可取消。取消后已占用的申请下单额度将自动释放。</p><div class="form-row"><label class="form-label" for="cancelReason">取消原因<span class="req">*</span></label><input type="text" id="cancelReason" value="供应商反馈无法按期供货，转其他供应商"></div>',
+      '<button class="btn" onclick="App.closeModal()">返回</button><button class="btn btn-danger" onclick="App.doCancelPo('+id+')">确认取消订单</button>');
+  },
+  doCancelPo(id){
+    const po = state.pos.find(x=>x.id===id);
+    const r = document.getElementById('cancelReason').value.trim();
+    if(!r){ toast('请填写取消原因', 'err'); return; }
+    if(po.status!=='PENDING_CONFIRM'){ bizError('只有待确认订单可取消', 409, 40900); return; }
+    po.status = 'CANCELLED'; po.cancelReason = r; po.version += 1;
+    // 申请额度回退通过 SC_PO_EVENT:cancelled 异步通知 demand-service 处理
+    const changes = [];
+    po.items.forEach(it=>{
+      if(it.demandItemId){
+        state.demands.forEach(d=>{
+          const di = d.items.find(x=>x.id===it.demandItemId);
+          if(di) changes.push({applyId:d.id, demandItemId:di.id, materialId:di.materialId, deltaQty:it.quantity});
+        });
+      }
+    });
+    addOpLog(currentUser().realName, 'BUYER', '取消采购订单', po.poNo + ' 取消原因：' + r + '（已写 Outbox 额度回退消息）');
+    sendMq('SC_PO_EVENT:cancelled', 'PO', po.id, po.version, po.items[0].materialId, '订单 '+po.poNo+' 已取消 → RocketMQ 通知 demand 回退额度', null, null,
+      {quotaChanges:changes, direction:'RELEASE'});
+    closeModal();
+    logApi('POST', '/api/orders/'+po.id+'/cancel', 200, {code:0, message:'订单已取消，申请下单额度通过 RocketMQ 异步回退', data:{id:po.id, status:'CANCELLED', quotaSyncMode:'ASYNC_MQ'}});
+    toast('订单已取消！申请可下单额度正通过 RocketMQ 异步回退（消费后立即恢复）', 'ok'); render();
+  },
+
+  /* ---------- 发货与签收 ---------- */
+  openAsnForm(prePoId){
+    const u = currentUser();
+    const canShipPos = state.pos.filter(p=>p.supplierId===u.supplierId && (p.status==='CONFIRMED' || p.status==='PART_RECEIVED'));
+    if(!canShipPos.length){ toast('当前本企业没有“已确认且仍可发货”的订单。请先确认订单，并确保未超发。', 'warn'); return; }
+    const renderPoOpts = (selId)=> canShipPos.map(p=>'<option value="'+p.id+'" '+(p.id===Number(selId)?'selected':'')+'>'+esc(p.poNo+'（交期 '+p.expectedDate+'）')+'</option>').join('');
+    const firstId = prePoId && canShipPos.some(p=>p.id===Number(prePoId)) ? Number(prePoId) : canShipPos[0].id;
+    const po = canShipPos.find(p=>p.id===firstId);
+    const rowHtml = (poObj)=>{
+      return poObj.items.map(it=>{
+        const shipped = state.deliveries.filter(d=>d.poId===poObj.id && d.status!=='CANCELLED').reduce((s,d)=>s+d.items.filter(x=>x.poItemId===it.id).reduce((a,b)=>a+b.shipQty,0),0);
+        const rem = Math.max(0, it.quantity - shipped);
+        return '<tr class="asn-item-row" data-poitem="'+it.id+'"><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.quantity+'</td><td class="num">'+shipped+'</td><td class="num"><b>'+rem+'</b></td>'+
+          '<td style="width:130px"><input type="number" class="asn-qty" min="0" max="'+rem+'" value="'+rem+'" data-max="'+rem+'" aria-label="本次发货数量"></td></tr>';
+      }).join('');
+    };
+    window.__asnRowRenderer = rowHtml;
+    openModal('创建发货通知单（ASN · 送货单）',
+      '<div class="form-grid-2">'+
+        '<div class="form-row"><label class="form-label" for="asnPoId">选择要发货的采购订单<span class="req">*</span></label><select id="asnPoId" onchange="App.refreshAsnRows()">'+renderPoOpts(firstId)+'</select></div>'+
+        '<div class="form-row"><label class="form-label" for="asnShipDate">发货日期<span class="req">*</span></label><input type="date" id="asnShipDate" value="'+new Date().toISOString().slice(0,10)+'"></div>'+
+        '<div class="form-row"><label class="form-label" for="asnLogistics">物流单号<span class="req">*</span></label><input type="text" id="asnLogistics" value="SF'+Math.floor(100000000+Math.random()*899999999)+'"></div>'+
+      '</div>'+
+      '<div class="form-row"><label class="form-label">本次发货明细（允许部分发货，超发自动拦截）</label>'+
+        '<div class="table-wrap"><table><thead><tr><th>物料</th><th class="num">订购量</th><th class="num">累计已发</th><th class="num">剩余可发</th><th>本次发货数</th></tr></thead><tbody id="asnRows">'+rowHtml(po)+'</tbody></table></div>'+
+        '<div class="form-err" id="asnErr"></div></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.saveAsn()">提交发货单并发货</button>', true);
+  },
+  refreshAsnRows(){
+    const poId = Number(document.getElementById('asnPoId').value);
+    const po = state.pos.find(p=>p.id===poId);
+    document.getElementById('asnRows').innerHTML = window.__asnRowRenderer(po);
+  },
+  saveAsn(){
+    const u = currentUser();
+    const poId = Number(document.getElementById('asnPoId').value);
+    const po = state.pos.find(x=>x.id===poId);
+    if(po.supplierId !== u.supplierId){ App.testIdor(); return; }
+    if(!['CONFIRMED','PART_RECEIVED'].includes(po.status)){ bizError('订单交期未确认或状态不允许发货', 409, 40900); return; }
+    const logisticsNo = document.getElementById('asnLogistics').value.trim();
+    const shipDate = document.getElementById('asnShipDate').value;
+    if(!logisticsNo){ document.getElementById('asnErr').textContent = '请填写物流单号'; return; }
+    const rows = Array.from(document.querySelectorAll('#asnRows tr'));
+    const items = [];
+    let any = false;
+    for(const r of rows){
+      const poItemId = Number(r.dataset.poitem);
+      const q = Number(r.querySelector('.asn-qty').value)||0;
+      const max = Number(r.querySelector('.asn-qty').dataset.max);
+      const poItem = po.items.find(x=>x.id===poItemId);
+      if(q < 0 || q > max){
+        document.getElementById('asnErr').textContent = '超发拦截：物料【'+materialObj(poItem.materialId).name+'】剩余可发 '+max+'，您填写了 '+q+'（BR-ASN-02）';
+        toast('超发拦截：发货数量超过订单剩余可发数量', 'err');
+        logApi('POST', '/api/portal/deliveries', 409, {code:40920, message:'超过订单未发数量，禁止超发', data:null});
+        return;
+      }
+      if(q > 0){ items.push({id:state.deliveryItemSeq++, poItemId, materialId:poItem.materialId, shipQty:q, receivedQty:0}); any = true; }
+    }
+    if(!any){ document.getElementById('asnErr').textContent = '本次发货数量合计必须大于 0'; return; }
+    const id = state.deliverySeq++;
+    const asnNo = 'ASN' + new Date().toISOString().slice(0,10).replace(/-/g,'') + pad(100+id,4);
+    state.deliveries.unshift({id, asnNo, poId:po.id, supplierId:po.supplierId, logisticsNo, shipDate, status:'SHIPPED', createdAt:nowStr(), items});
+    addOpLog(u.realName, 'SUPPLIER', '创建发货单(ASN)', '订单 '+po.poNo+' 发货，送货单 '+asnNo+'，物流单号 '+logisticsNo);
+    sendMq('SC_ASN_EVENT:shipped', 'ASN', id, 1, items[0].materialId, '送货单 '+asnNo+' 已发出（'+items.reduce((a,b)=>a+b.shipQty,0)+' 件）');
+    closeModal();
+    toast('发货单 '+asnNo+' 创建成功！请切换到采购员身份进行到货签收', 'ok');
+    render();
+  },
+  openReceive(deliveryId){
+    const d = state.deliveries.find(x=>x.id===Number(deliveryId));
+    const requestId = 'req-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2,6);
+    const rows = d.items.map(it=>{
+      const rem = it.shipQty - it.receivedQty;
+      return '<tr class="rcv-row" data-diid="'+it.id+'" data-rem="'+rem+'"><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.shipQty+'</td><td class="num">'+it.receivedQty+'</td><td class="num"><b>'+rem+'</b></td>'+
+        '<td style="width:130px"><input type="number" class="rcv-qty" min="0" max="'+rem+'" value="'+rem+'" aria-label="本次实收数量"></td></tr>';
+    }).join('');
+    openModal('到货签收 · ' + esc(d.asnNo),
+      '<input type="hidden" id="rcvReqId" value="'+requestId+'">'+
+      '<div class="alert-box alert-info">'+icon('info')+'<div>对应采购单：<b>'+esc((state.pos.find(p=>p.id===d.poId)||{}).poNo||'')+'</b> ｜ 供应商：'+esc(supplierName(d.supplierId))+' ｜ 物流单号：'+esc(d.logisticsNo)+'<br><b>幂等请求号（requestId）：</b><span class="mono">'+requestId+'</span>（防重复点击/重复提交，本次弹窗内不变）</div></div>'+
+      '<div class="table-wrap"><table><thead><tr><th>物料</th><th class="num">发货数</th><th class="num">已签收</th><th class="num">未签收余量</th><th>本次实收数量</th></tr></thead><tbody>'+rows+'</tbody></table></div>'+
+      '<div class="form-err" id="rcvErr"></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doReceive('+d.id+')">确认签收入库</button>', true);
+  },
+  doReceive(deliveryId){
+    const u = currentUser();
+    const d = state.deliveries.find(x=>x.id===deliveryId);
+    const reqId = document.getElementById('rcvReqId').value;
+    const errEl = document.getElementById('rcvErr');
+    // 幂等校验（BR-RCV-02）
+    if(state.usedRequestIds.includes(reqId)){
+      bizError('幂等拦截：requestId='+reqId+' 已处理过，重复提交已拒绝，库存未重复增加！', 409, 40903, '/api/deliveries/'+d.id+'/receive');
+      errEl.textContent = '重复提交已被幂等拦截（requestId 已使用），库存未重复增加';
+      return;
+    }
+    const rows = Array.from(document.querySelectorAll('.rcv-row'));
+    const updates = [];
+    for(const r of rows){
+      const diId = Number(r.dataset.diid);
+      const rem = Number(r.dataset.rem);
+      const q = Number(r.querySelector('.rcv-qty').value)||0;
+      if(q < 0 || q > rem){
+        errEl.textContent = '超收拦截：本次实收 '+q+' 超过送货单剩余可收数量 '+rem;
+        logApi('POST', '/api/deliveries/'+d.id+'/receive', 409, {code:40921, message:'实收数量超过送货单行剩余数量，禁止超收', data:null});
+        return;
+      }
+      if(q > 0) updates.push({diId, q});
+    }
+    if(!updates.length){ errEl.textContent = '请至少录入一行大于 0 的实收数量'; return; }
+
+    // —— 模拟 procurement-service 本地事务：只改送货单、签收记录与订单进度，不直接改库存表！ ——
+    state.usedRequestIds.push(reqId);
+    const po = state.pos.find(p=>p.id===d.poId);
+    const affectedMats = [];
+    const inboundItems = [];
+    updates.forEach(up=>{
+      const di = d.items.find(x=>x.id===up.diId);
+      di.receivedQty += up.q;
+      const poItem = po.items.find(x=>x.id===di.poItemId);
+      if(poItem) poItem.receivedQty += up.q;
+      inboundItems.push({materialId:di.materialId, qty:up.q, idempotencyKey:'RCV_'+reqId+'_'+di.id});
+      if(!affectedMats.includes(di.materialId)) affectedMats.push(di.materialId);
+      state.receiptSeq++;
+    });
+    d.status = d.items.every(x=>x.receivedQty>=x.shipQty) ? 'RECEIVED' : 'PART_RECEIVED';
+    const poAllDone = po.items.every(it=>it.receivedQty >= it.quantity);
+    const poAnyRecv = po.items.some(it=>it.receivedQty > 0);
+    po.status = poAllDone ? 'COMPLETED' : (poAnyRecv ? 'PART_RECEIVED' : po.status);
+    po.version += 1;
+    addOpLog(u.realName, u.role, '到货签收(本地事务)', '送货单 '+d.asnNo+' 本地签收完成并更新订单状态，已写 Outbox 异步入库消息');
+    // 写 Outbox 入库事件（SC_STOCK_EVENT:inbound）→ inventory-service 消费后才增加库存
+    sendMq('SC_STOCK_EVENT:inbound', 'STOCK', d.id, po.version, affectedMats[0],
+      '【跨服务】签收单 '+d.asnNo+' → RocketMQ 通知 inventory-service 异步入库', inboundItems, d.asnNo);
+
+    closeModal();
+    const apiData = {deliveryId:d.id, status:d.status, poStatus:po.status, stockSyncMode:'ASYNC_MQ',
+      inboundEventStatus: state.mqPaused?'NEW（Outbox 积压，库存暂未入账）':'SENT（已投递库存服务消费入账）',
+      affectedMaterials: affectedMats.length};
+    logApi('POST', '/api/deliveries/'+d.id+'/receive', 200, {
+      code:0,
+      message: state.mqPaused ? '签收成功（本地事务已提交），入库事件已写入 Outbox 等待 RocketMQ 恢复' : '签收成功，入库事件已通过 RocketMQ 异步同步至库存服务',
+      data: apiData
+    });
+    toast(state.mqPaused
+      ? '签收业务照常成功！但 RocketMQ 已暂停：库存暂未入账，消息已积压在 mq_outbox（快去 MQ 演示台恢复看自动补入！）'
+      : '签收成功！本地事务已提交，RocketMQ 入库消息已投递至 inventory-service 完成异步入库', state.mqPaused?'warn':'ok');
+    render();
+  },
+
+  /* ---------- 库存与出库 ---------- */
+  openIssue(mid){
+    const u = currentUser();
+    if(!['PLANNER','ADMIN'].includes(u.role)){ bizError('仅计划员或管理员可登记生产领料出库', 403, 40300); return; }
+    const st = stockObj(mid);
+    const m = materialObj(mid);
+    openModal('生产领料出库登记',
+      '<div class="alert-box alert-warn">'+icon('info')+'<div>领料出库会扣减当前可用库存，并触发 MQ 缺料预警重算。<b>当前库存：</b>'+st.onHand+' '+m.unit+'（安全库存 '+m.safetyStock+'）</div></div>'+
+      '<div class="form-row"><label class="form-label" for="issMat">出库物料</label><select id="issMat" onchange="App.updateIssueHint()">'+state.materials.filter(x=>x.enabled===1).map(x=>'<option value="'+x.id+'" '+(x.id===Number(mid)?'selected':'')+'>'+esc(x.code+' '+x.name+'（现有 '+stockObj(x.id).onHand+' '+x.unit+'）')+'</option>').join('')+'</select></div>'+
+      '<div class="form-row"><label class="form-label" for="issQty">领料出库数量<span class="req">*</span></label><input type="number" id="issQty" value="50" min="1"><div class="form-hint" id="issHint">可填大于当前库存的数字测试“防负库存”拦截</div></div>'+
+      '<div class="form-row"><label class="form-label" for="issReason">用途说明<span class="req">*</span></label><input type="text" id="issReason" value="生产车间批次领料"></div>'+
+      '<input type="hidden" id="issReqId" value="issue-'+Date.now().toString(36)+'">',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doIssue()">确认出库扣减库存</button>');
+  },
+  updateIssueHint(){
+    const mid = Number(document.getElementById('issMat').value);
+    document.getElementById('issQty').value = Math.min(50, stockObj(mid).onHand);
+  },
+  doIssue(){
+    const u = currentUser();
+    const mid = Number(document.getElementById('issMat').value);
+    const qty = Number(document.getElementById('issQty').value);
+    const reason = document.getElementById('issReason').value.trim();
+    const reqId = document.getElementById('issReqId').value;
+    const st = stockObj(mid);
+    if(!qty || qty<=0){ toast('出库数量必须大于 0', 'err'); return; }
+    if(!reason){ toast('请填写领料用途', 'err'); return; }
+    if(state.usedRequestIds.includes(reqId)){ bizError('幂等拦截：该出库请求已提交过，未重复扣减库存', 409, 40903); return; }
+    if(qty > st.onHand){
+      bizError('库存不足拦截：当前可用库存仅 '+st.onHand+'，无法出库 '+qty+'，库存不会被扣成负数（BR-STK-02）', 409, 40910, '/api/inventory/issue');
+      return;
+    }
+    state.usedRequestIds.push(reqId);
+    st.onHand -= qty;
+    st.version += 1;
+    st.updatedAt = nowStr();
+    state.stockTxns.unshift({id:state.stockTxnSeq++, txnNo:'TXN'+Date.now().toString().slice(-8)+state.stockTxnSeq, materialId:mid, changeType:'OUT', quantity:qty, afterQty:st.onHand, bizType:'ISSUE_OUT', bizNo:'LL'+Date.now().toString().slice(-6), operatorName:u.realName, createdAt:nowStr(), idempotencyKey:'ISS_'+reqId});
+    addOpLog(u.realName, u.role, '领料出库', materialName(mid)+' 出库 '+qty+'，用途：'+reason);
+    sendMq('SC_STOCK_EVENT:changed', 'STOCK', st.version, st.version, mid, materialObj(mid).code + ' 出库 '+qty+'，剩余库存 '+st.onHand);
+    closeModal();
+    const r = computeShortage(mid);
+    toast('出库成功，当前库存 '+st.onHand+(r.triggered?('；已触发'+(r.level==='HIGH'?'【严重缺料】':'【一般提醒】')+'预警'):'，库存水位正常'), r.triggered?'warn':'ok');
+    render();
+  },
+
+  /* ---------- 缺料预警处置 ---------- */
+  openAlertHandle(id){
+    const a = state.alerts.find(x=>x.id===Number(id));
+    const m = materialObj(a.materialId);
+    const sub = m.substituteId ? materialObj(m.substituteId) : null;
+    openModal('处置缺料预警 · ' + esc(m.code+' '+m.name),
+      '<div class="kv-grid" style="margin-bottom:14px">'+
+        '<div class="kv"><span class="kv-k">当前库存</span><span class="kv-v">'+a.onHandQty+' '+m.unit+'（安全库存 '+m.safetyStock+'）</span></div>'+
+        '<div class="kv"><span class="kv-k">在途采购量</span><span class="kv-v">'+a.inTransitQty+' '+m.unit+'</span></div>'+
+        '<div class="kv"><span class="kv-k">预测日均消耗</span><span class="kv-v">'+a.forecastDailyQty+' '+m.unit+'/天</span></div>'+
+        '<div class="kv"><span class="kv-k">可支撑天数</span><span class="kv-v">'+a.coverDays+' 天（采购提前期 '+m.leadTimeDays+' 天）</span></div>'+
+        '<div class="kv"><span class="kv-k">建议补货量</span><span class="kv-v" style="color:#b91c1c">'+a.suggestedQty+' '+m.unit+'</span></div>'+
+        '<div class="kv"><span class="kv-k">替代料参考</span><span class="kv-v">'+(sub?esc(sub.code+' '+sub.name+'（现库存 '+stockObj(sub.id).onHand+'）'):'未配置替代物料')+'</span></div>'+
+      '</div>'+
+      '<div class="form-row"><label class="form-label" for="alAct">选择处置方式<span class="req">*</span></label><select id="alAct" onchange="App.toggleAlertReason()">'+
+        '<option value="TO_DEMAND">生成补货申请草稿（按建议量预填，不自动提交评审）</option>'+
+        '<option value="URGE">催料（催促在途供应商加快发货，标记处置中）</option>'+
+        '<option value="IGNORE">忽略预警（需填写原因，状态关闭）</option>'+
+      '</select></div>'+
+      '<div class="form-row" id="alReasonRow"><label class="form-label" for="alReason">处置说明 / 忽略原因</label><textarea id="alReason" placeholder="选择忽略时必填（至少5个字），说明为什么不缺料，如：已有替代料顶替或下月产线停产"></textarea><div class="form-err" id="alErr"></div></div>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doAlertHandle('+a.id+')">确认处置</button>');
+  },
+  toggleAlertReason(){
+    const v = document.getElementById('alAct').value;
+    document.getElementById('alReasonRow').style.display = v==='URGE' ? 'none' : 'block';
+  },
+  doAlertHandle(id){
+    const u = currentUser();
+    if(u.role!=='PLANNER' && u.role!=='ADMIN'){ bizError('仅计划员或管理员可处置缺料预警', 403, 40300); return; }
+    const a = state.alerts.find(x=>x.id===id);
+    const act = document.getElementById('alAct').value;
+    const reason = document.getElementById('alReason').value.trim();
+    if(act === 'IGNORE'){
+      if(reason.length < 5){ document.getElementById('alErr').textContent = '忽略预警必须填写至少 5 个字的具体原因（用于误报率分析）'; return; }
+      a.status = 'CLOSED'; a.closeType = 'IGNORE'; a.closeReason = reason; a.handlerId = u.id; a.updatedAt = nowStr();
+      addOpLog(u.realName, u.role, '忽略缺料预警', materialName(a.materialId)+' 人工忽略原因：'+reason);
+      closeModal(); toast('预警已忽略关闭，原因已计入误报率统计日志', 'ok'); render(); return;
+    }
+    if(act === 'URGE'){
+      a.status = 'PROCESSING'; a.closeReason = '已催料跟进（'+nowStr()+'）'; a.handlerId = u.id; a.updatedAt = nowStr();
+      addOpLog(u.realName, u.role, '缺料催料处置', materialName(a.materialId)+' 已发起催料通知给在途订单供应商');
+      closeModal(); toast('催料动作已记录，相关在途供应商将收到催料提醒', 'ok'); render(); return;
+    }
+    // TO_DEMAND：预填生成草稿
+    a.status = 'PROCESSING'; a.handlerId = u.id; a.updatedAt = nowStr();
+    a.closeReason = '已转补货申请草稿';
+    closeModal();
+    App.openDemandForm(null, a.materialId, a.suggestedQty, '缺料预警补货建议：建议补货 '+a.suggestedQty+' '+materialObj(a.materialId).unit);
+  },
+  manualRecalc(){
+    const notes = recalcAlertsForMaterials(state.materials.map(m=>m.id), '手动全量重算');
+    addOpLog(currentUser().realName, currentUser().role, '手动触发全量预警重算', notes.length?notes.join('；'):'全部物料水位正常，无需新增预警');
+    toast(notes.length ? ('重算完成：'+notes.join('；')) : '重算完成：所有物料库存水位正常', notes.length?'warn':'ok');
+    render();
+  },
+
+  /* ---------- 预测 ---------- */
+  runForecast(mid){
+    mid = Number(mid || 1);
+    const f = buildForecastData(mid);
+    const vo = f.vo;
+    const bestKey = ({LIGHTGBM:'lightgbm', HOLT_WINTERS:'holtWinters', WMA:'wma', SMA:'sma'})[vo.recommendedModel];
+    const bestObj = vo[bestKey];
+    const modelMap = {lightgbm:'LIGHTGBM', holtWinters:'HOLT_WINTERS', wma:'WMA', sma:'SMA'};
+    const rec = {id:100 + state.forecastRecords.length + 1, materialId:mid, modelName:modelMap[bestKey], windowMonths:vo.windowMonths, forecastMonth:vo.forecastMonth, predictQty:+bestObj.predictQty.toFixed(2), mae:bestObj.mae, rmse:bestObj.rmse, wape:bestObj.wape, modelVersion:vo.degraded?'fallback':bestObj.modelVersion, createdBy:currentUser().id, createdAt:nowStr(), degraded:vo.degraded, wmaPred:+vo.wma.predictQty.toFixed(1), smaPred:+vo.sma.predictQty.toFixed(1)};
+    state.forecastRecords.push(rec);
+    logApi('POST', '/api/forecasts/' + mid + '/run', 200, {code:0,
+      message: vo.degraded ? '预测已留档（ML 降级模式，model_version 标记 fallback）' : '预测已执行并写入 forecast_record 留档',
+      data: { records: [rec], degraded: vo.degraded, mlAvailable: vo.mlAvailable }});
+    addOpLog(currentUser().realName, currentUser().role, '执行多模型需求预测留档', materialObj(mid).code+' 预测：LGB='+ (vo.lightgbm.available?vo.lightgbm.predictQty:'降级跳过') +'，WMA='+vo.wma.predictQty+'，推荐 '+rec.modelName+(vo.degraded?'（ML 降级模式）':''));
+    toast(vo.degraded
+      ? 'ML 服务降级中：已用本地 WMA 基线 '+rec.predictQty+' 生成建议并留档（modelVersion 标记降级）'
+      : '多模型预测完成：LightGBM 建议 '+vo.lightgbm.predictQty+'，推荐模型 '+rec.modelName+'（已写入 forecast_record 留档）', vo.degraded?'warn':'ok');
+    App.go('forecast', {mid:mid});
+    render();
+  },
+
+  /* ---------- 导出与审计 ---------- */
+  openExportForm(){
+    const u = currentUser();
+    openModal('新建数据导出任务（全程脱敏与审计）',
+      '<div class="form-row"><label class="form-label" for="expType">导出数据类型</label><select id="expType">'+(u.role==='SUPPLIER'?'<option value="PO">本企业采购订单（含本企业单价金额）</option><option value="DELIVERY">本企业送货与签收记录</option>':'<option value="PO">采购订单（含单价金额）</option><option value="INVENTORY">库存台账（数量与预警水位，不含价格）</option><option value="DEMAND">需求申请汇总（数量与进度）</option><option value="DELIVERY">送货与签收记录</option>')+'</select></div>'+
+      '<div class="form-row"><label class="form-label">当前身份对应的脱敏策略</label><div class="card" style="margin:0;background:#f8fafc;padding:10px 12px;font-size:13px">'+
+        (u.role==='PLANNER' ? '角色【计划员】：单价/金额列强制写入 <b>"***"</b>（与页面和接口一致），导出无需审批，但全程记审计日志。' :
+         u.role==='SUPPLIER' ? '角色【供应商】：SQL 强制限定 <b>supplier_id = '+u.supplierId+'</b>，只能导出本企业记录，且不包含内部参考价与内部评审意见。' :
+         u.role==='BUYER' ? '角色【采购员】：可见真实价格；若导出行数超过 5000 行（S01 触发条件）需管理员审批后下载。' :
+         '角色【管理员】：可导出全量数据，所有操作记入导出审计日志。')+
+      '</div></div>'+
+      '<label class="check-line" style="margin:8px 0"><input type="checkbox" id="expSimLarge"> <span>模拟导出 6000 行大批量数据（演示 S01 审批流：生成后状态为“待审批”，需切管理员批准）</span></label>',
+      '<button class="btn" onclick="App.closeModal()">取消</button><button class="btn btn-primary" onclick="App.doExport()">生成 Excel 并记录审计</button>');
+  },
+  doExport(){
+    const u = currentUser();
+    const type = document.getElementById('expType').value;
+    const simLarge = document.getElementById('expSimLarge').checked;
+    const maskRule = u.role==='PLANNER' ? 'PRICE_FULL_MASK（单价金额全部替换为***）' : (u.role==='SUPPLIER' ? 'OWNER_ONLY_NO_REF（仅本企业，剔除参考价）' : 'PRICE_VISIBLE（明文价格）');
+    const needApprove = simLarge && u.role!=='ADMIN';
+    const rowCount = simLarge ? 6000 : (type==='PO' ? (u.role==='SUPPLIER'?state.pos.filter(p=>p.supplierId===u.supplierId).length:state.pos.length)*8 : (type==='INVENTORY'?state.materials.length*20:24));
+    const id = state.exportSeq++;
+    const exportNo = 'EXP' + new Date().toISOString().slice(0,10).replace(/-/g,'') + pad(id,4);
+    const hash = Array.from({length:16},()=>Math.floor(Math.random()*16).toString(16)).join('') + '...' + Math.floor(Math.random()*9999);
+    state.exports.unshift({id, exportNo, exportType:type, userId:u.id, userName:u.realName, role:u.role, maskRule, rowCount, sha256:hash, status:needApprove?'PENDING':'READY', fileName:type+'_导出_'+exportNo+'.xlsx', downloadedCount:0, ip:'192.168.1.'+(u.id+20), createdAt:nowStr(), needApprove:needApprove?1:0});
+    addOpLog(u.realName, u.role, '数据导出申请', exportNo+' 类型 '+type+'，行数 '+rowCount+'，脱敏规则：'+maskRule+(needApprove?'（待审批）':''));
+    closeModal();
+    toast(needApprove ? '大批量导出已生成待审批任务，请切换到“系统管理员”在【审计与导出审批】中批准' : '导出 Excel 已生成，脱敏规则与页面完全一致，审计记录已落库', 'ok');
+    render();
+  },
+  approveExport(id, pass){
+    const e = state.exports.find(x=>x.id===Number(id));
+    e.status = pass ? 'READY' : 'REJECTED';
+    addOpLog(currentUser().realName, 'ADMIN', pass?'导出审批通过':'导出审批驳回', '导出单 '+e.exportNo+' 审批结果：'+(pass?'允许下载':'拒绝下载'));
+    toast('已处理导出审批：'+e.exportNo, 'ok');
+    render();
+  },
+  downloadExport(id){
+    const u = currentUser();
+    const e = state.exports.find(x=>x.id===Number(id));
+    if(e.userId !== u.id && u.role !== 'ADMIN'){
+      bizError('导出文件归属校验失败：只能下载本人创建的导出文件（或管理员），已记录日志', 403, 40302, '/api/exports/'+e.id+'/download');
+      addOpLog(u.realName, u.role, '越权下载导出文件拦截', '尝试下载他人导出任务 '+e.exportNo);
+      return;
+    }
+    if(e.status !== 'READY'){ bizError('该导出文件当前状态不可下载（状态：'+e.status+'）', 403, 40303, '/api/exports/'+e.id+'/download'); return; }
+    e.downloadedCount += 1;
+    addOpLog(u.realName, u.role, '下载导出文件', '下载 '+e.exportNo+'（SHA-256: '+e.sha256+'），累计下载 '+e.downloadedCount+' 次');
+    toast('文件「'+e.fileName+'」权限校验通过，开始下载（第 '+e.downloadedCount+' 次），下载动作已记入审计日志', 'ok');
+    render();
+  },
+
+  /* ---------- MQ 演示控制 ---------- */
+  toggleMq(){
+    state.mqPaused = !state.mqPaused;
+    if(state.mqPaused){
+      addOpLog(currentUser().realName, currentUser().role, '故障注入：暂停 RocketMQ 投递', '模拟 RocketMQ Broker 宕机/网络中断，业务本地事务照常提交，消息积压在 Outbox 表');
+      toast('已模拟 RocketMQ Broker 宕机！现在去【交付跟踪】做一笔“签收”，订单照常成功但库存因异步入库未消费而暂未增加', 'warn');
+      render();
+    } else {
+      const pending = state.mqOutbox.filter(m=>m.status==='NEW').sort((a,b)=>(a.outboxId||0)-(b.outboxId||0));
+      pending.forEach(m=>deliverOutboxMessage(m));
+      addOpLog(currentUser().realName, currentUser().role, '恢复 RocketMQ 投递', 'RocketMQ Broker 恢复，Outbox Relay 自动补发 '+pending.length+' 条积压消息，跨服务异步入库追平');
+      toast('MQ 已恢复！自动补发 '+pending.length+' 条积压消息，消费端已处理完成', 'ok');
+      render();
+    }
+  },
+  retryMqAll(){
+    const pending = state.mqOutbox.filter(m=>m.status==='NEW').sort((a,b)=>(a.outboxId||0)-(b.outboxId||0));
+    pending.forEach(m=>deliverOutboxMessage(m));
+    toast('补偿扫描完成，本次投递 '+pending.length+' 条消息', 'ok');
+    render();
+  },
+  simulateDuplicateMq(){
+    const sent = state.mqOutbox.find(m=>m.status==='SENT');
+    if(!sent){ toast('当前还没有已发送的消息可模拟重复投递，请先完成一笔业务操作', 'warn'); return; }
+    runConsumersForMessage(sent);
+    addOpLog('故障注入脚本', 'SYSTEM', '模拟重复消息投递', '向队列重复投递 eventId='+sent.eventId+'，验证消费幂等');
+    toast('已把历史消息 eventId='+sent.eventId+' 重复投递一遍：查看下方消费日志，全部显示“幂等拦截跳过”，库存没有二次变动！', 'warn');
+    render();
+  },
+  simulateStaleMq(){
+    const base = state.mqOutbox.find(m=>(m.routingKey||'').indexOf('SC_PO_EVENT')===0) || {bizId:1, bizVersion:2, matId:2};
+    const staleVersion = Math.max(0, (base.bizVersion||2) - 2);
+    recordConsume('evt-stale-'+Date.now().toString(36), 'CG_PROCURE_POOL（采购申请池投影组）', staleVersion, '版本过旧忽略：投影类消费校验 bizVersion='+staleVersion+' ≤ 本地已处理版本，防乱序丢弃（金额/库存类用条件UPDATE与唯一键兜底）');
+    toast('已注入 bizVersion='+staleVersion+' 的旧版本消息：版本号不比本地新，被直接忽略（防乱序覆盖）', 'warn');
+    render();
+  }
+};
+
+/* ===================== 页面渲染函数 ===================== */
+function renderLogin(){
+  return '<div class="login-card">'+
+    '<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px"><div class="brand-logo">链</div><h1 style="font-size:20px;margin:0">供应链物料协同平台</h1></div>'+
+    '<p class="muted" style="font-size:13px;margin:0 0 22px">企业供应链需求预测与物料协同平台 · 统一身份认证</p>'+
+    '<div class="form-row"><label class="form-label" for="lgUser">登录账号</label><input type="text" id="lgUser" value="zhangwei" readonly></div>'+
+    '<div class="form-row"><label class="form-label" for="lgPwd">登录密码</label><input type="text" id="lgPwd" value="••••••••" readonly><div class="form-hint">原型无需真实密码；正式系统使用 BCrypt 加密存储、JWT 令牌鉴权</div></div>'+
+    '<div class="form-row"><label class="form-label" for="lgQuick">选择演示账号登录（正式系统由后端按密码识别角色）</label>'+
+      '<select id="lgQuick">'+PERSONAS.map(p=>'<option value="'+p.key+'">'+esc(p.label)+'</option>').join('')+'</select></div>'+
+    '<button class="btn btn-primary" style="width:100%;padding:10px" onclick="App.doLogin(document.getElementById(\'lgQuick\').value)">登 录</button>'+
+    '<div class="alert-box alert-info" style="margin-top:18px;margin-bottom:0;font-size:12px">'+icon('shield')+'<div>安全提示：连续输错密码 5 次将临时锁定；登录后所有接口请求均携带 JWT 令牌验证身份。</div></div>'+
+  '</div>';
+}
+
+function renderPlannerDashboard(){
+  const openAlerts = state.alerts.filter(a=>a.status!=='CLOSED');
+  const highAlerts = openAlerts.filter(a=>a.level==='HIGH');
+  const myDrafts = state.demands.filter(d=>d.status==='DRAFT' || d.status==='REJECTED');
+  const pendingReview = state.demands.filter(d=>d.status==='PENDING');
+  return pageHeader('计划工作台', '欢迎回来，'+esc(currentUser().realName)+'。这里汇总了需要您关注的物料预测、申请进度与库存缺口。', '<button class="btn btn-primary" onclick="App.openDemandForm()">+ 新建物料需求申请</button>')+
+    '<div class="grid-4">'+
+      '<div class="stat-card"><div class="stat-label">'+icon('bell')+'未关闭缺料预警</div><div class="stat-value" style="color:'+(highAlerts.length?'#b91c1c':'#1e293b')+'">'+openAlerts.length+'</div><div class="stat-sub">其中严重缺料 '+highAlerts.length+' 项（图标+文字+颜色提示）</div></div>'+
+      '<div class="stat-card"><div class="stat-label">'+icon('file')+'我的草稿 / 被驳回</div><div class="stat-value">'+myDrafts.length+'</div><div class="stat-sub">修改后可重新提交评审</div></div>'+
+      '<div class="stat-card"><div class="stat-label">'+icon('clock')+'全厂待评审申请</div><div class="stat-value">'+pendingReview.length+'</div><div class="stat-sub">需由非本人计划员审批</div></div>'+
+      '<div class="stat-card"><div class="stat-label">'+icon('chart')+'预测建议待采纳</div><div class="stat-value">5</div><div class="stat-sub">基于近 3 个月出库移动平均</div></div>'+
+    '</div>'+
+    '<div class="grid-2">'+
+      '<div class="card"><div class="card-title">紧急缺料速览（三通道预警展示）<button class="btn btn-sm" onclick="App.goMenu(\'alerts\')">进入预警中心</button></div>'+
+        (openAlerts.length ? '<div class="table-wrap"><table><thead><tr><th>物料</th><th>等级</th><th class="num">现库存/安全线</th><th class="num">建议补货</th><th>操作</th></tr></thead><tbody>'+
+          openAlerts.slice(0,3).map(a=>'<tr class="'+(a.level==='HIGH'?'alert-row-high':'')+'"><td>'+esc(materialName(a.materialId))+'</td><td>'+badge(a.level)+'</td><td class="num">'+a.onHandQty+' / '+materialObj(a.materialId).safetyStock+'</td><td class="num">'+a.suggestedQty+'</td><td><button class="btn btn-sm btn-primary" onclick="App.openAlertHandle('+a.id+')">处置</button></td></tr>').join('')+
+        '</tbody></table></div>' : '<div class="empty">当前无未关闭预警，库存水位健康</div>')+
+      '</div>'+
+      '<div class="card"><div class="card-title">我的最新申请单<button class="btn btn-sm" onclick="App.goMenu(\'demands\')">全部申请</button></div>'+
+        '<div class="table-wrap"><table><thead><tr><th>单号</th><th>状态</th><th>期望到货</th><th>操作</th></tr></thead><tbody>'+
+          state.demands.slice(0,4).map(d=>'<tr><td class="mono">'+esc(d.applyNo)+'</td><td>'+badge(d.status)+'</td><td>'+d.expectedDate+'</td><td><button class="btn btn-sm" onclick="App.go(\'demand-detail\',{id:'+d.id+'})">查看</button></td></tr>').join('')+
+        '</tbody></table></div>'+
+      '</div>'+
+    '</div>';
+}
+
+function renderMaterials(){
+  const u = currentUser();
+  const masked = isPriceMasked(u);
+  return pageHeader('物料主数据', '维护物料编码、安全库存、最小起订量（MOQ）、采购提前期与参考单价。价格按角色分级脱敏。', '<button class="btn btn-primary" onclick="App.toast(\'原型提示：正式版弹出新增物料表单（编码唯一校验），字段与编辑一致\',\'ok\')">+ 新增物料</button>')+
+    (masked ? '<div class="alert-box alert-info">'+icon('shield')+'<div>您当前是<b>计划员</b>：参考单价列已按 BR-MASK-01 规则脱敏为 <code>***</code>。您可以点击右上角【看接口原始返回】验证 JSON 中也没有明文价格。</div></div>' : '')+
+    '<div class="card"><div class="toolbar"><div class="toolbar-left"><input type="text" placeholder="搜索物料编码 / 名称（原型静态演示）" style="width:240px" aria-label="搜索物料"><select style="width:140px" aria-label="物料分类"><option>全部分类</option><option>结构件</option><option>传动件</option><option>电气件</option></select><button class="btn btn-sm">查询</button></div><span class="muted" style="font-size:12px">共 '+state.materials.length+' 种物料</span></div>'+
+    '<div class="table-wrap"><table><thead><tr><th>物料编码</th><th>名称 / 规格</th><th>分类</th><th>单位</th><th class="num">安全库存</th><th class="num">MOQ</th><th class="num">提前期(天)</th><th class="num">参考单价</th><th>替代料</th><th>状态</th></tr></thead><tbody>'+
+    state.materials.map(m=>'<tr><td class="mono">'+esc(m.code)+'</td><td><b>'+esc(m.name)+'</b><div class="muted" style="font-size:12px">'+esc(m.spec)+'</div></td><td>'+esc(m.category)+'</td><td>'+m.unit+'</td><td class="num">'+m.safetyStock+'</td><td class="num">'+m.moq+'</td><td class="num">'+m.leadTimeDays+'</td><td class="num">'+priceText(m.refPrice, u)+'</td><td>'+(m.substituteId?esc(materialObj(m.substituteId).name):'<span class="muted">—</span>')+'</td><td>'+(m.enabled?badge('CONFIRMED','启用中'):badge('CANCELLED','已停用'))+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderDemands(){
+  const u = currentUser();
+  const statusText = {DRAFT:'草稿', PENDING:'待评审', APPROVED:'已通过', REJECTED:'已驳回', ORDERED:'已转采购', CLOSED:'已关闭'};
+  return pageHeader('物料需求申请与评审', '计划员发起物料需求；评审必须由非本人计划员执行（职责分离）。状态流转受后端状态机与乐观锁保护。', '<button class="btn btn-primary" onclick="App.openDemandForm()">+ 新建物料需求申请</button>')+
+    '<div class="card"><div class="tabs"><button class="tab active">全部 ('+state.demands.length+')</button><button class="tab" onclick="App.toast(\'原型提示：正式版按 status 参数过滤查询，如 ?status=PENDING\',\'ok\')">待评审 ('+state.demands.filter(d=>d.status==='PENDING').length+')</button><button class="tab" onclick="App.toast(\'原型提示：正式版按 status=APPROVED 过滤\',\'ok\')">已通过</button><button class="tab" onclick="App.toast(\'原型提示：正式版按 status=ORDERED 过滤\',\'ok\')">已转采购</button></div>'+
+    '<div class="table-wrap"><table><thead><tr><th>申请单号</th><th>申请人</th><th>申请事由</th><th class="num">物料种类</th><th>期望到货</th><th>状态</th><th>版本</th><th style="width:260px">操作（主要交互入口）</th></tr></thead><tbody>'+
+    state.demands.map(d=>{
+      const isMine = d.applicantId === u.id;
+      const canEdit = isMine && (d.status==='DRAFT' || d.status==='REJECTED');
+      const canSubmit = isMine && (d.status==='DRAFT' || d.status==='REJECTED');
+      const canReview = d.status==='PENDING' && !isMine;
+      const selfReviewBlocked = d.status==='PENDING' && isMine;
+      return '<tr><td class="mono"><a style="color:var(--primary);cursor:pointer" onclick="App.go(\'demand-detail\',{id:'+d.id+'})">'+esc(d.applyNo)+'</a></td><td>'+esc(d.applicantName)+(isMine?' <span class="muted" style="font-size:11px">(我)</span>':'')+'</td><td style="max-width:200px;overflow:hidden;text-overflow:ellipsis">'+esc(d.reason)+'</td><td class="num">'+d.items.length+'</td><td>'+d.expectedDate+'</td><td>'+badge(d.status)+'</td><td class="mono">v'+d.version+'</td>'+
+        '<td style="white-space:normal">'+
+          '<button class="btn btn-sm" onclick="App.go(\'demand-detail\',{id:'+d.id+'})">详情</button> '+
+          (canEdit?'<button class="btn btn-sm" onclick="App.openDemandForm('+d.id+')">修改</button> ':'')+
+          (canSubmit?'<button class="btn btn-sm btn-primary" onclick="App.submitDemand('+d.id+')">提交评审</button> ':'')+
+          (canReview?'<button class="btn btn-sm btn-primary" onclick="App.openReview('+d.id+')">评审</button> ':'')+
+          (selfReviewBlocked?'<button class="btn btn-sm" title="职责分离：不能审批本人提交的申请" onclick="App.openReview('+d.id+')">试试点自审</button> ':'')+
+          ((d.status!=='CLOSED' && d.status!=='ORDERED') && (isMine||u.role==='ADMIN')?'<button class="btn btn-sm btn-danger" onclick="App.closeDemand('+d.id+')">关闭</button>':'')+
+        '</td></tr>';
+    }).join('')+
+    '</tbody></table></div>'+
+    '<div class="alert-box alert-info" style="margin-top:14px;margin-bottom:0">'+icon('info')+'<div><b>不会演示“换人审批”？</b>当前登录“张伟”时，您提交的申请按钮显示【试试点自审】（点后系统返回 40901 拦截）。点击右上角身份切换到<b>【计划员 · 刘芳（评审视角）】</b>，即可看到真正的【评审】按钮并执行通过/驳回。</div></div>'+
+    '</div>';
+}
+
+function renderDemandDetail(id){
+  const u = currentUser();
+  const d = state.demands.find(x=>x.id===Number(id)) || state.demands[0];
+  const isMine = d.applicantId === u.id;
+  const canEdit = isMine && (d.status==='DRAFT' || d.status==='REJECTED');
+  const canReview = d.status==='PENDING' && !isMine;
+  const flow = ['DRAFT','PENDING','APPROVED','ORDERED'];
+  const curIdx = d.status==='REJECTED' ? 0 : (flow.indexOf(d.status));
+  const flowHtml = flow.map((f,i)=>'<span class="flow-step '+(i===curIdx?'cur':(i<curIdx?'done':''))+'">'+['草稿','待评审','已通过','已转采购'][i]+'</span>').join('<span class="muted">→</span>');
+  return pageHeader('申请单详情 · ' + d.applyNo, '查看申请明细、状态流转轨迹与评审留痕记录。', '<button class="btn" onclick="App.goMenu(\'demands\')">返回列表</button>'+
+    (canEdit?'<button class="btn" onclick="App.openDemandForm('+d.id+')">修改草稿</button>':'')+
+    (canEdit?'<button class="btn btn-primary" onclick="App.submitDemand('+d.id+')">提交评审</button>':'')+
+    (canReview?'<button class="btn btn-primary" onclick="App.openReview('+d.id+')">执行评审</button>':''))+
+    '<div class="card"><div class="card-title">单据状态与流转进度</div>'+
+      '<div style="margin-bottom:12px">当前状态：'+badge(d.status)+'（乐观锁版本 <code>version = '+d.version+'</code>）</div>'+
+      '<div class="flow-steps">'+flowHtml+'</div>'+
+      (d.status==='REJECTED'?'<div class="alert-box alert-danger" style="margin-top:12px;margin-bottom:0">'+icon('warn')+'<div>该申请已被驳回，请查看下方评审意见。点击【修改草稿】调整后可重新提交评审。</div></div>':'')+
+    '</div>'+
+    '<div class="grid-2">'+
+      '<div class="card"><div class="card-title">基础信息</div><div class="kv-grid" style="grid-template-columns:1fr">'+
+        '<div class="kv"><span class="kv-k">申请单号</span><span class="kv-v mono">'+esc(d.applyNo)+'</span></div>'+
+        '<div class="kv"><span class="kv-k">申请人</span><span class="kv-v">'+esc(d.applicantName)+'（ID: '+d.applicantId+'）</span></div>'+
+        '<div class="kv"><span class="kv-k">期望到货日期</span><span class="kv-v">'+esc(d.expectedDate)+'</span></div>'+
+        '<div class="kv"><span class="kv-k">申请事由</span><span class="kv-v">'+esc(d.reason)+'</span></div>'+
+        '<div class="kv"><span class="kv-k">创建时间</span><span class="kv-v">'+esc(d.createdAt)+'</span></div>'+
+      '</div></div>'+
+      '<div class="card"><div class="card-title">评审历史留痕（review_record）</div>'+
+        (d.reviews.length ? '<ul class="timeline">'+d.reviews.map(r=>'<li><b>'+esc(r.reviewerName)+'</b> '+(r.decision==='APPROVED'?badge('APPROVED','评审通过'):badge('REJECTED','评审驳回'))+'<div class="muted" style="font-size:12px">'+esc(r.createdAt)+'</div><div style="margin-top:4px">意见：'+esc(r.opinion)+'</div></li>').join('')+'</ul>' : '<p class="muted">暂无评审记录（单据尚未完成首次评审）</p>')+
+      '</div>'+
+    '</div>'+
+    '<div class="card"><div class="card-title">申请物料明细</div><div class="table-wrap"><table><thead><tr><th>物料编码/名称</th><th class="num">申请数量</th><th class="num">已转采购数量</th><th class="num">剩余可下单</th><th>下单进度</th></tr></thead><tbody>'+
+      d.items.map(it=>'<tr><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.quantity+'</td><td class="num">'+it.orderedQty+'</td><td class="num">'+Math.max(0,it.quantity-it.orderedQty)+'</td><td>'+(it.orderedQty>=it.quantity?badge('COMPLETED','已全部下单'):(it.orderedQty>0?badge('PART_RECEIVED','部分下单'):badge('DRAFT','未下单')))+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderDemandPool(){
+  const approved = state.demands.filter(d=>d.status==='APPROVED');
+  let rowsHtml = '';
+  approved.forEach(d=>{
+    d.items.forEach(it=>{
+      const rem = it.quantity - it.orderedQty;
+      if(rem <= 0) return;
+      rowsHtml += '<tr><td>'+esc(d.applyNo)+'</td><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.quantity+'</td><td class="num">'+it.orderedQty+'</td><td class="num"><b>'+rem+'</b></td><td>'+d.expectedDate+'</td><td><button class="btn btn-sm btn-primary" onclick="App.openPoCreate('+it.id+')">核价转采购</button></td></tr>';
+    });
+  });
+  return pageHeader('待下单申请池', '汇总所有“评审已通过”但尚未下完采购单的物料明细。采购员核价后生成正式采购订单。', '')+
+    '<div class="alert-box alert-info">'+icon('info')+'<div><b>下单规则：</b>累计订购量不能超过剩余可下单量（数据库条件更新防并发超订）；订单生成后状态为“待供应商确认”，通过 MQ 推送至供应商门户。内部参考价和含税核价对采购员完全可见。</div></div>'+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>来源申请单号</th><th>物料</th><th class="num">已批准量</th><th class="num">已下单量</th><th class="num">剩余可下单</th><th>期望到货</th><th>操作</th></tr></thead><tbody>'+
+    (rowsHtml || '<tr><td colspan="7" class="empty">太棒了！当前所有已批准申请都已转成采购订单。可切换到计划员身份评审新的申请。</td></tr>')+
+    '</tbody></table></div></div>';
+}
+
+function renderBuyerDashboard(){
+  const pending = state.pos.filter(p=>p.status==='PENDING_CONFIRM');
+  const disputed = state.pos.filter(p=>p.status==='DISPUTED');
+  const shipping = state.deliveries.filter(d=>d.status!=='RECEIVED');
+  const poolCnt = state.demands.filter(d=>d.status==='APPROVED' && d.items.some(it=>it.orderedQty<it.quantity)).length;
+  return pageHeader('采购工作台', '欢迎，采购员 '+esc(currentUser().realName)+'。聚焦待下单、待确认、交期异议与待签收任务。', '<button class="btn btn-primary" onclick="App.goMenu(\'demand-pool\')">去待下单池转采购</button>')+
+    '<div class="grid-4">'+
+      '<div class="stat-card"><div class="stat-label">待下单已审申请</div><div class="stat-value">'+poolCnt+'</div><div class="stat-sub"><a style="color:var(--primary);cursor:pointer" onclick="App.goMenu(\'demand-pool\')">立即前往 →</a></div></div>'+
+      '<div class="stat-card"><div class="stat-label">待供应商确认 PO</div><div class="stat-value">'+pending.length+'</div><div class="stat-sub">超时未确认将触发催办（S02）</div></div>'+
+      '<div class="stat-card"><div class="stat-label">交期异议待处理</div><div class="stat-value" style="color:'+(disputed.length?'#b45309':'#1e293b')+'">'+disputed.length+'</div><div class="stat-sub">需采购员回复处理</div></div>'+
+      '<div class="stat-card"><div class="stat-label">在途 / 待签收送货单</div><div class="stat-value">'+shipping.length+'</div><div class="stat-sub">到货后及时签收入库</div></div>'+
+    '</div>'+
+    '<div class="grid-2">'+
+      '<div class="card"><div class="card-title">交期异议待办</div>'+(disputed.length ? disputed.map(p=>{
+        const n = p.negotiations.find(x=>x.status==='PENDING') || p.negotiations[0];
+        return '<div class="alert-box alert-warn"><div style="flex:1"><b>'+esc(p.poNo)+'</b>（'+esc(supplierName(p.supplierId))+'）<br>原交期 '+n.oldDate+' → 希望改至 <b>'+n.proposedDate+'</b><div class="muted" style="font-size:12px">原因：'+esc(n.reason)+'</div></div><button class="btn btn-sm btn-primary" onclick="App.go(\'order-detail\',{id:'+p.id+'})">去处理</button></div>';
+      }).join('') : '<div class="empty">暂无待处理交期异议</div>')+'</div>'+
+      '<div class="card"><div class="card-title">即将到货的送货单<button class="btn btn-sm" onclick="App.goMenu(\'deliveries\')">全部送货单</button></div>'+
+        '<div class="table-wrap"><table><thead><tr><th>送货单号</th><th>供应商</th><th>状态</th><th>操作</th></tr></thead><tbody>'+state.deliveries.slice(0,4).map(d=>'<tr><td class="mono">'+esc(d.asnNo)+'</td><td>'+esc(supplierName(d.supplierId))+'</td><td>'+badge(d.status)+'</td><td><button class="btn btn-sm" onclick="App.go(\'delivery-detail\',{id:'+d.id+'})">详情/签收</button></td></tr>').join('')+'</tbody></table></div></div>'+
+    '</div>';
+}
+
+function renderOrders(){
+  return pageHeader('采购订单管理', '查看采购订单状态、有效交期、协商记录与到货情况。当前角色可查看明文价格（脱敏对比可切换计划员查看）。', '<button class="btn" onclick="App.openExportForm()">导出采购订单</button>')+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>采购单号</th><th>供应商</th><th class="num">订购总额</th><th>约定交期</th><th>订单状态</th><th>收货进度</th><th style="width:180px">操作</th></tr></thead><tbody>'+
+    state.pos.map(p=>{
+      const qSum = p.items.reduce((a,b)=>a+b.quantity,0), rSum = p.items.reduce((a,b)=>a+b.receivedQty,0);
+      const hasNeg = p.negotiations.some(n=>n.status==='PENDING');
+      return '<tr><td class="mono"><a style="color:var(--primary);cursor:pointer" onclick="App.go(\'order-detail\',{id:'+p.id+'})">'+esc(p.poNo)+'</a></td><td>'+esc(supplierName(p.supplierId))+'</td><td class="num">'+priceText(p.totalAmount)+'</td><td>'+p.expectedDate+'</td><td>'+badge(p.status)+(hasNeg?' <span class="badge b-red">'+icon('warn')+'新异议</span>':'')+'</td><td class="num">'+rSum+' / '+qSum+'</td><td><button class="btn btn-sm" onclick="App.go(\'order-detail\',{id:'+p.id+'})">详情</button> '+(p.status==='PENDING_CONFIRM'?'<button class="btn btn-sm btn-danger" onclick="App.cancelPo('+p.id+')">取消</button>':'')+'</td></tr>';
+    }).join('')+'</tbody></table></div></div>';
+}
+
+function renderOrderDetail(id, isPortal){
+  const u = currentUser();
+  let po = state.pos.find(x=>x.id===Number(id));
+  if(isPortal){
+    if(!po || po.supplierId !== u.supplierId){
+      addOpLog(u.realName, 'SUPPLIER', '越权访问拦截（40301）', '尝试直接打开非本企业订单 ID='+id+'，已被拦截');
+      setTimeout(()=>App.testIdor(), 10);
+      return '<div></div>';
+    }
+  }
+  if(!po) return '<div class="card empty">未找到该订单</div>';
+  const flow = ['PENDING_CONFIRM','CONFIRMED','PART_RECEIVED','COMPLETED'];
+  const labels = ['待确认','已确认','部分到货','已完成'];
+  const curIdx = po.status==='CANCELLED' ? -1 : (po.status==='DISPUTED' ? 0 : flow.indexOf(po.status));
+  return pageHeader((isPortal?'我的采购订单 · ':'采购订单详情 · ') + po.poNo, isPortal ? '供应商协同视图：仅展示本企业订单信息与自身报价，已隐藏内部参考价与评审意见。' : '查看订单明细、交期异议协商轨迹、关联发货单与操作入口。', '<button class="btn" onclick="App.goMenu(\''+(isPortal?'portal-orders':'orders')+'\')">返回列表</button>'+
+    (isPortal && po.status==='PENDING_CONFIRM' ? '<button class="btn" onclick="App.openDispute('+po.id+')">提交交期异议</button><button class="btn btn-primary" onclick="App.supplierConfirm('+po.id+')">确认按期交货</button>' : '')+
+    (isPortal && po.status==='DISPUTED' ? '<button class="btn btn-primary" onclick="App.supplierConfirm('+po.id+')">按原/协商交期确认</button>' : '')+
+    (isPortal && (po.status==='CONFIRMED'||po.status==='PART_RECEIVED') ? '<button class="btn btn-primary" onclick="App.openAsnForm('+po.id+')">创建发货单发货</button>' : '')+
+    (!isPortal && u.role==='BUYER' && po.status==='PENDING_CONFIRM' ? '<button class="btn btn-danger" onclick="App.cancelPo('+po.id+')">取消订单</button>' : ''))+
+    '<div class="card"><div class="card-title">订单状态</div>'+
+      '<div style="margin-bottom:10px">'+badge(po.status)+' <span class="mono muted" style="font-size:12px">version = '+po.version+'</span></div>'+
+      '<div class="flow-steps">'+flow.map((f,i)=>'<span class="flow-step '+(i===curIdx?'cur':(i<curIdx?'done':''))+'">'+labels[i]+'</span>').join('<span class="muted">→</span>')+(po.status==='DISPUTED'?'<span class="muted">（当前分支：</span>'+badge('DISPUTED')+'<span class="muted">）</span>':'')+(po.status==='CANCELLED'?badge('CANCELLED'):'')+'</div>'+
+    '</div>'+
+    '<div class="card"><div class="card-title">'+(isPortal?'订单信息（供应商安全视图）':'订单基础信息')+'</div>'+
+      '<div class="kv-grid">'+
+        '<div class="kv"><span class="kv-k">供应商</span><span class="kv-v">'+esc(supplierName(po.supplierId))+'</span></div>'+
+        (isPortal ? '' : '<div class="kv"><span class="kv-k">下单采购员</span><span class="kv-v">'+esc(po.buyerName)+'</span></div>')+
+        '<div class="kv"><span class="kv-k">约定交期</span><span class="kv-v">'+po.expectedDate+'</span></div>'+
+        '<div class="kv"><span class="kv-k">订单总金额</span><span class="kv-v">'+(isPortal ? '¥ '+po.totalAmount.toFixed(2) : priceText(po.totalAmount, u))+'</span></div>'+
+        '<div class="kv"><span class="kv-k">下单时间</span><span class="kv-v">'+po.createdAt+'</span></div>'+
+        (po.cancelReason?'<div class="kv"><span class="kv-k">取消原因</span><span class="kv-v">'+esc(po.cancelReason)+'</span></div>':'')+
+      '</div>'+
+      (isPortal?'<div class="alert-box alert-ok" style="margin-top:14px;margin-bottom:0;font-size:12.5px">'+icon('shield')+'<div>数据隔离保护中：本接口为 <code>GET /api/portal/orders/'+po.id+'</code>，返回对象 VO 中<b>不包含</b>内部参考价（refPrice）与其他供应商任何信息。</div></div>':'')+
+    '</div>'+
+    '<div class="card"><div class="card-title">订购明细</div><div class="table-wrap"><table><thead><tr><th>物料</th><th class="num">订购数量</th><th class="num">含税单价</th><th class="num">行金额</th><th class="num">累计已签收</th><th class="num">未交数量</th></tr></thead><tbody>'+
+      po.items.map(it=>'<tr><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.quantity+'</td><td class="num">'+(isPortal?('¥ '+it.unitPrice.toFixed(2)):priceText(it.unitPrice,u))+'</td><td class="num">'+(isPortal?('¥ '+it.amount.toFixed(2)):priceText(it.amount,u))+'</td><td class="num">'+it.receivedQty+'</td><td class="num">'+(it.quantity-it.receivedQty)+'</td></tr>').join('')+
+    '</tbody></table></div></div>'+
+    '<div class="card"><div class="card-title">交期协商记录（po_negotiation）</div>'+
+      (po.negotiations.length ? '<div class="table-wrap"><table><thead><tr><th>原交期</th><th>希望新交期</th><th>供应商原因</th><th>状态</th><th>采购回复</th><th>操作</th></tr></thead><tbody>'+
+        po.negotiations.map(n=>'<tr><td>'+n.oldDate+'</td><td><b>'+n.proposedDate+'</b></td><td style="white-space:normal;max-width:220px">'+esc(n.reason)+'</td><td>'+(n.status==='PENDING'?badge('PENDING','待处理'):(n.status==='ACCEPTED'?badge('APPROVED','已接受'):badge('REJECTED','已拒绝')))+'</td><td style="white-space:normal;max-width:200px">'+esc(n.reply||'—')+'</td><td>'+(!isPortal && u.role==='BUYER' && n.status==='PENDING'?'<button class="btn btn-sm btn-primary" onclick="App.openHandleNeg('+po.id+','+n.id+')">处理异议</button>':'<span class="muted">—</span>')+'</td></tr>').join('')+'</tbody></table></div>' : '<p class="muted">双方未产生交期异议，按约定交期正常履约。</p>')+
+    '</div>';
+}
+
+function renderDeliveries(){
+  return pageHeader('交付跟踪与到货签收', '采购员/管理员跟踪供应商送货通知单（ASN），货到后按明细录入实收数量完成入库。', '')+
+    '<div class="alert-box alert-info">'+icon('info')+'<div>签收后<b>本地事务</b>立即完成库存增加、库存流水写入与订单状态更新；随后通过 MQ 异步触发<b>缺料预警重算</b>。可在弹窗中故意把实收数改大测试“超收拦截”。</div></div>'+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>送货单号(ASN)</th><th>关联采购单</th><th>供应商</th><th>物流单号</th><th>发货日期</th><th>状态</th><th style="width:180px">操作</th></tr></thead><tbody>'+
+    state.deliveries.map(d=>{
+      const po = state.pos.find(p=>p.id===d.poId);
+      const canRcv = d.items.some(it=>it.receivedQty < it.shipQty);
+      return '<tr><td class="mono">'+esc(d.asnNo)+'</td><td class="mono">'+esc(po?po.poNo:'')+'</td><td>'+esc(supplierName(d.supplierId))+'</td><td class="mono">'+esc(d.logisticsNo)+'</td><td>'+d.shipDate+'</td><td>'+badge(d.status)+'</td><td><button class="btn btn-sm" onclick="App.go(\'delivery-detail\',{id:'+d.id+'})">明细</button> '+(canRcv?'<button class="btn btn-sm btn-primary" onclick="App.openReceive('+d.id+')">到货签收</button>':'')+'</td></tr>';
+    }).join('')+'</tbody></table></div></div>';
+}
+
+function renderDeliveryDetail(id){
+  const d = state.deliveries.find(x=>x.id===Number(id)) || state.deliveries[0];
+  const canRcv = d.items.some(it=>it.receivedQty < it.shipQty);
+  return pageHeader('送货单明细 · ' + d.asnNo, '核对发货数量与累计签收数量，确认无误后办理入库。', '<button class="btn" onclick="App.goMenu(\'deliveries\')">返回交付列表</button>'+(canRcv?'<button class="btn btn-primary" onclick="App.openReceive('+d.id+')">立即到货签收</button>':''))+
+    '<div class="card"><div class="kv-grid">'+
+      '<div class="kv"><span class="kv-k">送货单号</span><span class="kv-v mono">'+esc(d.asnNo)+'</span></div><div class="kv"><span class="kv-k">状态</span><span class="kv-v">'+badge(d.status)+'</span></div>'+
+      '<div class="kv"><span class="kv-k">供应商</span><span class="kv-v">'+esc(supplierName(d.supplierId))+'</span></div><div class="kv"><span class="kv-k">物流单号</span><span class="kv-v mono">'+esc(d.logisticsNo)+'</span></div>'+
+      '<div class="kv"><span class="kv-k">发货日期</span><span class="kv-v">'+d.shipDate+'</span></div><div class="kv"><span class="kv-k">创建时间</span><span class="kv-v">'+d.createdAt+'</span></div>'+
+    '</div></div>'+
+    '<div class="card"><div class="card-title">送货明细</div><div class="table-wrap"><table><thead><tr><th>物料</th><th class="num">本次发货</th><th class="num">累计签收</th><th class="num">剩余未签</th><th>行状态</th></tr></thead><tbody>'+
+      d.items.map(it=>'<tr><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.shipQty+'</td><td class="num">'+it.receivedQty+'</td><td class="num">'+(it.shipQty-it.receivedQty)+'</td><td>'+(it.receivedQty>=it.shipQty?badge('RECEIVED'):badge('SHIPPED','部分在途'))+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderInventory(){
+  const u = currentUser();
+  return pageHeader('库存台账与出入库流水', '实时查看现有库存、在途采购量（SQL 实时汇总）与安全水位。计划员可登记领料出库。', (u.role==='PLANNER'||u.role==='ADMIN')?'<button class="btn btn-primary" onclick="App.openIssue(1)">登记领料出库</button><button class="btn" onclick="App.openExportForm()">导出库存</button>':'<button class="btn" onclick="App.openExportForm()">导出库存</button>')+
+    '<div class="alert-box alert-info">'+icon('info')+'<div><b>库存口径说明（BR-STK-01）：</b>在途量 = 状态为“已确认 / 部分到货”订单的剩余未收数量之和（不冗余存列，避免数据不一致）。领料出库会使库存下降，是触发缺料预警的直接方式。</div></div>'+
+    '<div class="card"><div class="card-title">实时库存台账</div><div class="table-wrap"><table><thead><tr><th>物料</th><th class="num">当前库存</th><th class="num">在途采购量</th><th class="num">可用供给合计</th><th class="num">安全库存</th><th class="num">可支撑天数</th><th>水位状态</th>'+((u.role==='PLANNER'||u.role==='ADMIN')?'<th>操作</th>':'')+'</tr></thead><tbody>'+
+      state.materials.map(m=>{
+        const st = stockObj(m.id);
+        const it = inTransitQty(m.id);
+        const s = computeShortage(m.id);
+        return '<tr><td><b>'+esc(m.code+' '+m.name)+'</b></td><td class="num">'+st.onHand+'</td><td class="num">'+it+'</td><td class="num"><b>'+(st.onHand+it)+'</b></td><td class="num">'+m.safetyStock+'</td><td class="num">'+s.coverDays+' 天</td><td>'+(s.triggered?badge(s.level):badge('CONFIRMED','水位正常'))+'</td>'+((u.role==='PLANNER'||u.role==='ADMIN')?'<td><button class="btn btn-sm" onclick="App.openIssue('+m.id+')">领料出库</button></td>':'')+'</tr>';
+      }).join('')+'</tbody></table></div></div>'+
+    '<div class="card"><div class="card-title">库存出入库流水（stock_txn，只增不改、带幂等键）</div><div class="table-wrap"><table><thead><tr><th>流水号</th><th>物料</th><th>类型</th><th class="num">变动数量</th><th class="num">变动后库存</th><th>来源业务</th><th>操作人</th><th>时间</th></tr></thead><tbody>'+
+      state.stockTxns.slice(0,10).map(t=>'<tr><td class="mono">'+esc(t.txnNo)+'</td><td>'+esc(materialName(t.materialId))+'</td><td>'+(t.changeType==='IN'?badge('CONFIRMED','入库 +'):badge('DISPUTED','出库 -'))+'</td><td class="num">'+t.quantity+'</td><td class="num">'+t.afterQty+'</td><td>'+esc(t.bizNo)+'</td><td>'+esc(t.operatorName)+'</td><td class="mono">'+esc(t.createdAt)+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderAlerts(){
+  const list = state.alerts.slice().sort((a,b)=>{ if((a.status!=='CLOSED') !== (b.status!=='CLOSED')) return a.status!=='CLOSED'?-1:1; return a.level==='HIGH'&&b.level!=='HIGH'?-1:1; });
+  return pageHeader('物料缺料预警中心', '规则：可用供给(库存+在途)不足以覆盖采购提前期需求+安全库存即预警。展示遵循“图标+文字+颜色”三通道无障碍规范。', '<button class="btn btn-primary" onclick="App.manualRecalc()">立即全量重算水位</button>')+
+    '<div class="alert-box alert-info">'+icon('info')+'<div><b>无障碍提示：</b>严重缺料不仅标红，还带有<b>三角警示图标</b>与<b>“严重缺料”文字</b>；一般提醒带<b>圆形信息图标</b>与<b>“一般提醒”文字</b>。即使黑白打印或红绿色盲用户也能一眼分辨。库存补足后未关闭预警将由 MQ 自动关闭。</div></div>'+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>物料</th><th>预警等级（三通道）</th><th class="num">现库存</th><th class="num">在途量</th><th class="num">可支撑天数</th><th class="num">建议补货量</th><th>状态</th><th>创建/更新时间</th><th style="width:150px">处置</th></tr></thead><tbody>'+
+      (list.length ? list.map(a=>{
+        const m = materialObj(a.materialId);
+        const closed = a.status==='CLOSED';
+        return '<tr class="'+(a.level==='HIGH'&&!closed?'alert-row-high':'')+'" style="'+(closed?'opacity:.65':'')+'"><td><b>'+esc(m.code+' '+m.name)+'</b></td><td>'+badge(a.level)+'</td><td class="num">'+a.onHandQty+' / 安全线'+m.safetyStock+'</td><td class="num">'+a.inTransitQty+'</td><td class="num">'+a.coverDays+' 天（提前期 '+m.leadTimeDays+'）</td><td class="num"><b>'+a.suggestedQty+'</b></td><td>'+(closed?badge('CLOSED','已关闭'):badge(a.status))+(a.closeReason?'<div class="muted" style="font-size:11.5px;max-width:150px;white-space:normal">'+esc(a.closeReason)+'</div>':'')+'</td><td class="mono" style="font-size:11.5px">'+esc(a.updatedAt||a.createdAt)+'</td><td>'+(!closed?'<button class="btn btn-sm btn-primary" onclick="App.openAlertHandle('+a.id+')">处置预警</button>':'<span class="muted">已归档</span>')+'</td></tr>';
+      }).join('') : '<tr><td colspan="9" class="empty">当前没有任何缺料预警记录，库存水位全部健康</td></tr>')+
+    '</tbody></table></div></div>';
+}
+
+/* 统一构造预测数据（与 Java demand-service 包装 ML 微服务后的接口 VO 结构一致） */
+function buildForecastData(mid){
+  const m = materialObj(mid);
+  const hist = (state.monthlyUsage[mid] || []).slice();
+  const k = 3;
+  const smaPred = hist.length>=k ? (hist[hist.length-3]+hist[hist.length-2]+hist[hist.length-1])/3 : 0;
+  const wmaPred = hist.length>=k ? (hist[hist.length-3]*1+hist[hist.length-2]*2+hist[hist.length-1]*3)/6 : 0;
+  function backtest(kind){
+    const errs = [], pairs = [];
+    for(let i=k;i<hist.length;i++){
+      const p = kind==='SMA' ? (hist[i-3]+hist[i-2]+hist[i-1])/3 : (hist[i-3]*1+hist[i-2]*2+hist[i-1]*3)/6;
+      errs.push(hist[i]-p); pairs.push({real:hist[i], pred:p});
+    }
+    const mae = errs.reduce((a,b)=>a+Math.abs(b),0)/errs.length;
+    const rmse = Math.sqrt(errs.reduce((a,b)=>a+b*b,0)/errs.length);
+    const wape = errs.reduce((a,b)=>a+Math.abs(b),0)/pairs.reduce((a,b)=>a+b.real,0)*100;
+    return {mae:+mae.toFixed(1), rmse:+rmse.toFixed(1), wape:+wape.toFixed(1)};
+  }
+  const btS = backtest('SMA'), btW = backtest('WMA');
+  // 原型假数据：模拟 Python ML 服务返回的 LightGBM / Holt-Winters 结果（真实训练结果见 forecast-service/experiment_report.json）
+  const lgbPred = +(wmaPred + (hist[hist.length-1]-hist[hist.length-2])*0.18 + 3.5).toFixed(1);
+  const hwPred = +(wmaPred + (hist[hist.length-1]-hist[hist.length-2])*0.32).toFixed(1);
+  const mlOnline = !state.mlServiceDown;
+  const lightgbm = mlOnline
+    ? {predictQty:lgbPred, mae:+(btW.mae*0.86).toFixed(1), rmse:+(btW.rmse*0.84).toFixed(1), wape:+(btW.wape*0.81).toFixed(1), available:true, modelVersion:'lgb_20261226_a1f3'}
+    : {predictQty:null, mae:null, rmse:null, wape:null, available:false, modelVersion:'fallback', fallbackReason:'ML 预测微服务连接超时，已触发 Resilience4j 降级'};
+  const holtWinters = mlOnline
+    ? {predictQty:hwPred, mae:+(btW.mae*0.95).toFixed(1), rmse:+(btW.rmse*0.94).toFixed(1), wape:+(btW.wape*0.92).toFixed(1), available:true, modelVersion:'hw_additive', note:'季节周期 12（原型模拟返回）'}
+    : {predictQty:null, mae:null, rmse:null, wape:null, available:false, modelVersion:'fallback', fallbackReason:'ML 预测微服务不可用，统计模型同步跳过'};
+  const sma = {predictQty:+smaPred.toFixed(1), mae:btS.mae, rmse:btS.rmse, wape:btS.wape, available:true, modelVersion:'sma_baseline'};
+  const wma = {predictQty:+wmaPred.toFixed(1), mae:btW.mae, rmse:btW.rmse, wape:btW.wape, available:true, modelVersion:'wma_1_2_3'};
+
+  const cands = [];
+  if(lightgbm.available) cands.push(['LIGHTGBM', lightgbm.wape, lightgbm.predictQty]);
+  if(holtWinters.available) cands.push(['HOLT_WINTERS', holtWinters.wape, holtWinters.predictQty]);
+  cands.push(['SMA', sma.wape, sma.predictQty], ['WMA', wma.wape, wma.predictQty]);
+  cands.sort((a,b)=>a[1]-b[1]);
+  const recommendedModel = cands[0][0];
+  const bestPred = cands[0][2];
+
+  return {
+    mid, m, hist, smaPred, wmaPred, lgbPred, hwPred, mlOnline,
+    vo: {
+      materialId: mid, materialCode: m.code, materialName: m.name, unit: m.unit, forecastMonth: '2027-01', windowMonths: k,
+      monthlyUsage: hist.map((q,i)=>({month:('0'+(7+i)).slice(-2)+'月', qty:q})),
+      lightgbm, holtWinters, sma, wma, recommendedModel,
+      mlAvailable: mlOnline, degraded: !mlOnline,
+      degradeReason: mlOnline ? null : 'ML 预测微服务暂不可用（连接超时已触发 Resilience4j 熔断降级），当前展示本地移动平均兜底建议，不影响正常业务',
+      featureImportance: mlOnline ? [
+        {feature:'month_cos', label:'月份周期特征 cos', importance:57.98},
+        {feature:'lag_1', label:'最近 1 个月消耗量', importance:16.31},
+        {feature:'trend_idx', label:'时间趋势序号', importance:11.32},
+        {feature:'lag_2', label:'前 2 个月消耗量', importance:8.07},
+        {feature:'roll_mean_3', label:'近 3 个月平均消耗', importance:4.31}
+      ] : [],
+      limitations: '模型基于历史领料出库数据拟合（原型展示为模拟数值），仅作采购建议，需人工确认并经非本人评审后生效（Human-in-the-loop）。'
+    },
+    recommendedName: ({LIGHTGBM:'LightGBM 机器学习', HOLT_WINTERS:'Holt-Winters 季节平滑', WMA:'WMA 加权移动平均', SMA:'SMA 简单移动平均'})[recommendedModel]
+  };
+}
+
+function renderForecast(qMid){
+  const mid = Number(qMid || (state.forecastRecords.length?state.forecastRecords[state.forecastRecords.length-1].materialId:1));
+  const f = buildForecastData(mid);
+  const {m, hist, mlOnline, vo} = f;
+  const W=760, H=260, PL=54, PR=24, PT=26, PB=40;
+  const lineSeries = [vo.sma.predictQty, vo.wma.predictQty].concat(mlOnline?[vo.lightgbm.predictQty, vo.holtWinters.predictQty]:[]);
+  const vals = hist.concat(lineSeries);
+  const maxV = Math.ceil(Math.max.apply(null, vals)*1.15/50)*50 || 100;
+  const xPos = i => PL + i * ((W-PL-PR)/7.4);
+  const yPos = v => PT + (maxV-v)/maxV * (H-PT-PB);
+  const realLine = hist.map((v,i)=>xPos(i).toFixed(1)+','+yPos(v).toFixed(1)).join(' ');
+  const lastX = xPos(hist.length-1), lastY = yPos(hist[hist.length-1]), nextX = xPos(hist.length);
+  const seg = (target, color, dash) => '<line x1="'+lastX+'" y1="'+lastY+'" x2="'+nextX+'" y2="'+yPos(target)+'" stroke="'+color+'" stroke-width="2" stroke-dasharray="'+dash+'"/><circle cx="'+nextX+'" cy="'+yPos(target)+'" r="4" fill="'+color+'"/>';
+  const linesHtml = seg(vo.sma.predictQty,'#0f766e','6 4') + seg(vo.wma.predictQty,'#b45309','3 3') +
+    (mlOnline ? seg(vo.lightgbm.predictQty,'#7c3aed','8 3') + seg(vo.holtWinters.predictQty,'#db2777','2 3') : '');
+  const labels = ['07月','08月','09月','10月','11月','12月'].map((mm,i)=>'<text x="'+xPos(i)+'" y="'+(H-14)+'" text-anchor="middle" font-size="12" fill="#475569">'+mm+'</text>').join('')+
+    '<text x="'+nextX+'" y="'+(H-14)+'" text-anchor="middle" font-size="12" font-weight="600" fill="#1d4ed8">下月预测</text>';
+  const gridLines = [0,0.25,0.5,0.75,1].map(t=>'<line x1="'+PL+'" y1="'+yPos(maxV*t)+'" x2="'+(W-PR)+'" y2="'+yPos(maxV*t)+'" stroke="#e2e8f0" stroke-width="1"/><text x="'+(PL-8)+'" y="'+(yPos(maxV*t)+4)+'" text-anchor="end" font-size="11" fill="#475569">'+Math.round(maxV*t)+'</text>').join('');
+
+  const row = (name, sub, tagHtml, obj, btnLabel, btnClass, isRec) => {
+    if(!obj.available){
+      return '<tr style="background:#f8fafc;color:#94a3b8"><td><b>'+name+'</b></td><td>'+sub+'</td><td colspan="3" style="text-align:center">'+tagHtml+'</td><td>—</td><td><button class="btn btn-sm" disabled>降级不可用</button></td></tr>';
+    }
+    return '<tr'+(isRec?' style="background:#f5f3ff"':'')+'><td><b>'+name+'</b> '+(isRec?'<span class="badge b-green">推荐</span>':'')+'</td><td style="font-size:12px">'+sub+'</td><td class="num">'+obj.mae+'</td><td class="num">'+obj.rmse+'</td><td class="num"><b>'+obj.wape+'%</b></td><td class="num"><b>'+obj.predictQty.toFixed(1)+'</b></td>'+
+      '<td><button class="btn btn-sm '+btnClass+'" onclick="App.openDemandForm(null,'+mid+','+Math.round(obj.predictQty)+',\''+btnLabel+'（预测值 '+obj.predictQty.toFixed(1)+'）\')">采纳生成草稿</button></td></tr>';
+  };
+
+  const statusBanner = mlOnline
+    ? '<div class="alert-box alert-ok">'+icon('check')+'<div><b>ML 预测微服务运行正常（forecast-service · http://127.0.0.1:8000）：</b>demand-service 通过 OpenFeign 调用 Python LightGBM 与 Holt-Winters 模型，结合本地 SMA/WMA 基线完成对比。下方为四模型滚动回测结果。</div></div>'
+    : '<div class="alert-box alert-danger">'+icon('warn')+'<div><b>Resilience4j 熔断降级已触发（ML 微服务已宕机 / 超时）：</b>demand-service 调用 http://127.0.0.1:8000/predict 失败，已自动降级为本地 Java SMA/WMA 兜底计算！接口仍返回 <b>HTTP 200</b>，但报文中 <code>degraded=true, mlAvailable=false</code>（可点右上角【查看接口原始返回】验证）。</div></div>';
+
+  const impHtml = mlOnline ? (
+    '<div class="card"><div class="card-title">LightGBM 特征重要性 Top5（机器学习可解释性：模型凭什么做这个预测？）</div>'+
+    vo.featureImportance.map(it=>'<div style="display:flex;align-items:center;gap:12px;margin:8px 0"><span style="width:200px;font-size:12.5px;color:#334155">'+esc(it.label)+'</span><div style="flex:1;background:#f1f5f9;border-radius:6px;height:18px;overflow:hidden"><div style="width:'+it.importance+'%;height:100%;background:linear-gradient(90deg,#7c3aed,#a78bfa)"></div></div><b style="width:56px;text-align:right;font-size:12.5px;color:#6d28d9">'+it.importance+'%</b></div>').join('')+
+    '<p class="muted" style="font-size:12px;margin:8px 0 0">特征严格只使用预测时点之前的历史数据（lag_1/2/3 与滚动均值），不偷看未来真实值（防数据泄漏）。月份周期用 sin/cos 编码，避免 12 月与 1 月被误判为相距很远。</p></div>'
+  ) : '';
+
+  return pageHeader('机器学习需求预测与多模型对比（Human-in-the-loop）', '基于历史真实领料出库数据，对比机器学习主模型 LightGBM、Holt-Winters 与移动平均基线误差，支持 ML 服务宕机降级。算法只给建议，人工确认后才生成申请草稿。',
+      '<button class="btn '+(mlOnline?'btn-danger':'btn-primary')+'" onclick="App.toggleMlService()">'+(mlOnline?'模拟 ML 微服务宕机（测降级）':'恢复 ML 微服务运行')+'</button><button class="btn btn-primary" onclick="App.runForecast('+mid+')">重新执行预测并留档</button>')+
+    statusBanner+
+    '<div class="card"><div class="toolbar-left"><label class="form-label" style="margin:0" for="fctMat">选择预测物料：</label><select id="fctMat" style="width:280px" onchange="App.go(\'forecast\',{mid:this.value})">'+
+      state.materials.map(x=>'<option value="'+x.id+'" '+(x.id===mid?'selected':'')+'>'+esc(x.code+' '+x.name)+'</option>').join('')+'</select></div></div>'+
+    '<div class="grid-4">'+
+      '<div class="stat-card" style="border:1.5px solid '+(vo.recommendedModel==='LIGHTGBM'?'#7c3aed':'#e2e8f0')+'"><div class="stat-label">LightGBM（机器学习主模型）</div><div class="stat-value" style="color:#6d28d9">'+(mlOnline?vo.lightgbm.predictQty.toFixed(1):'已降级')+'</div><div class="stat-sub">'+(mlOnline?'WAPE: '+vo.lightgbm.wape+'% ｜ 滞后特征+周期':'available=false，待 ML 服务恢复')+'</div></div>'+
+      '<div class="stat-card" style="border:1.5px solid '+(vo.recommendedModel==='HOLT_WINTERS'?'#db2777':'#e2e8f0')+'"><div class="stat-label">Holt-Winters（季节平滑基线）</div><div class="stat-value" style="color:#be185d">'+(mlOnline?vo.holtWinters.predictQty.toFixed(1):'已降级')+'</div><div class="stat-sub">'+(mlOnline?'WAPE: '+vo.holtWinters.wape+'%':'统计模型需 ML 微服务运行')+'</div></div>'+
+      '<div class="stat-card"><div class="stat-label">本地基线 WMA(3)（降级兜底）</div><div class="stat-value">'+vo.wma.predictQty.toFixed(1)+'</div><div class="stat-sub">权重 1:2:3 ｜ WAPE: '+vo.wma.wape+'%</div></div>'+
+      '<div class="stat-card" style="border:1.5px solid #2563eb"><div class="stat-label">系统推荐模型（按 WAPE 最小）</div><div class="stat-value" style="font-size:18px;color:#1d4ed8">'+esc(f.recommendedName)+'</div><div class="stat-sub">建议采纳 '+Math.round(f.vo[({LIGHTGBM:'lightgbm',HOLT_WINTERS:'holtWinters',WMA:'wma',SMA:'sma'})[vo.recommendedModel]].predictQty)+' '+m.unit+'（人工可改）</div></div>'+
+    '</div>'+
+    '<div class="card"><div class="card-title">历史出库消耗与四模型下月预测趋势（单位：'+m.unit+'）</div>'+
+      '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="物料历史消耗与多模型预测折线图">'+
+        gridLines+'<polyline fill="none" stroke="#1d4ed8" stroke-width="2.5" points="'+realLine+'"/>'+linesHtml+
+        hist.map((v,i)=>'<circle cx="'+xPos(i)+'" cy="'+yPos(v)+'" r="4" fill="#1d4ed8"/>').join('')+labels+
+      '</svg>'+
+      '<div style="display:flex;gap:16px;font-size:12px;color:#475569;flex-wrap:wrap;margin-top:4px"><span style="color:#1d4ed8">—— 历史领料出库</span><span style="color:#7c3aed">- - LightGBM</span><span style="color:#db2777">·· Holt-Winters</span><span style="color:#0f766e">- - SMA</span><span style="color:#b45309">··· WMA</span></div>'+
+    '</div>'+
+    '<div class="card"><div class="card-title">四模型滚动样本外回测误差对比（MAE / RMSE / WAPE 越小越准，不用 MAPE 防零需求除零）</div>'+
+      '<div class="table-wrap"><table><thead><tr><th>预测模型</th><th>模型类型 / 参数规则</th><th class="num">MAE</th><th class="num">RMSE</th><th class="num">WAPE</th><th class="num">下月预测量</th><th>操作</th></tr></thead><tbody>'+
+        row('LightGBM','梯度提升树 ML 主模型（7 维滞后与周期特征）', badge('DISPUTED','ML 已降级未启用'), vo.lightgbm, '采纳 LightGBM 模型预测建议', 'btn-primary', vo.recommendedModel==='LIGHTGBM')+
+        row('Holt-Winters','统计模型：季节周期 12 指数平滑', badge('DISPUTED','随 ML 服务降级'), vo.holtWinters, '采纳 Holt-Winters 模型预测建议', '', vo.recommendedModel==='HOLT_WINTERS')+
+        row('WMA(3) 加权移动平均','本地基线：近 3 个月按 1:2:3 加权', '', vo.wma, '采纳 WMA 模型预测建议', '', vo.recommendedModel==='WMA')+
+        row('SMA(3) 简单移动平均','本地基线：近 3 个月算术平均', '', vo.sma, '采纳 SMA 模型预测建议', '', vo.recommendedModel==='SMA')+
+      '</tbody></table></div>'+
+      '<p class="muted" style="font-size:12px;margin:10px 0 0">原型说明：本页预测数值为假界面模拟接口数据；真实可运行的 LightGBM 预测微服务代码见项目 <code>forecast-service/</code> 目录（已在开发者本机实测跑通，5 种物料平均 WAPE：LightGBM 9.91% vs Holt-Winters 11.23% vs WMA 12.43%，详见《03-架构说明.md》9.3 节）。点击“采纳”只生成申请草稿，绝不自动提交评审或下单。</p></div>'+
+    impHtml;
+}
+App.toggleMlService = function(){
+  state.mlServiceDown = !state.mlServiceDown;
+  const u = currentUser();
+  const curMid = Number(parseHash().mid || 1);
+  logApi('GET', '/api/forecasts/'+curMid+'/analysis', 200, {code:0, message: state.mlServiceDown ? 'ML 预测微服务暂不可用，已降级返回本地移动平均建议' : 'ok', data: buildForecastData(curMid).vo});
+  addOpLog(u.realName, u.role, state.mlServiceDown?'故障注入：停止 ML 微服务':'恢复 ML 预测微服务',
+    state.mlServiceDown ? '模拟 Ctrl+C 关闭 Python FastAPI 进程（127.0.0.1:8000 不可达），demand-service 触发 Resilience4j 降级' : '重启 Python ML 预测服务，健康检查通过，恢复 LightGBM 在线推理');
+  toast(state.mlServiceDown ? '已模拟 ML 预测微服务宕机：接口触发降级返回本地 WMA/SMA（点右上角“查看接口原始返回”看 degraded=true）' : 'ML 预测微服务已恢复，LightGBM 重新上线参与推荐', state.mlServiceDown?'warn':'ok');
+  render();
+};
+
+function renderExports(){
+  const u = currentUser();
+  const mine = u.role==='ADMIN' ? state.exports : state.exports.filter(e=>e.userId===u.id);
+  const typeNames = {PO:'采购订单', INVENTORY:'库存台账', DEMAND:'需求申请', DELIVERY:'送货签收'};
+  return pageHeader('数据导出', '导出 Excel 全程执行与页面一致的脱敏规则，并记录操作人、筛选条件、行数、SHA-256 文件指纹与下载次数。', '<button class="btn btn-primary" onclick="App.openExportForm()">+ 新建数据导出</button>')+
+    '<div class="card"><div class="card-title">'+(u.role==='ADMIN'?'全部导出审计记录':'我的导出记录（仅显示本人创建的任务）')+'</div>'+
+    '<div class="table-wrap"><table><thead><tr><th>导出单号</th><th>类型</th><th>导出人</th><th>脱敏策略（mask_rule）</th><th class="num">行数</th><th>文件 SHA-256 指纹</th><th>状态</th><th class="num">下载次数</th><th>操作</th></tr></thead><tbody>'+
+      mine.map(e=>'<tr><td class="mono">'+esc(e.exportNo)+'</td><td>'+(typeNames[e.exportType]||e.exportType)+'</td><td>'+esc(e.userName)+'</td><td style="white-space:normal;max-width:210px;font-size:12px">'+esc(e.maskRule)+'</td><td class="num">'+e.rowCount+'</td><td class="mono">'+esc(e.sha256)+'</td><td>'+(e.status==='READY'?badge('CONFIRMED','可下载'):(e.status==='PENDING'?badge('PENDING','待审批'):badge('REJECTED','已驳回')))+'</td><td class="num">'+e.downloadedCount+'</td><td><button class="btn btn-sm btn-primary" onclick="App.downloadExport('+e.id+')">下载 Excel</button></td></tr>').join('')+
+    '</tbody></table></div>'+
+    '<p class="muted" style="font-size:12.5px;margin:12px 0 0">原型演示：下载动作会真实累加“下载次数”并写入操作审计日志。若想测试下载他人导出文件被 403 拦截，可点击右侧按钮。</p>'+
+    (mine.length? '<button class="btn btn-sm btn-danger" onclick="App.simOtherDownload('+mine[0].id+')">模拟下载他人文件（测权限）</button>':'')+
+    '</div>';
+}
+App.simOtherDownload = function(id){
+  const u = currentUser();
+  const other = state.exports.find(e=>e.userId!==u.id && e.status==='READY');
+  if(!other){ toast('当前没有他人的可下载文件可测试，请切换其他身份后再试', 'warn'); return; }
+  App.downloadExport(other.id);
+};
+App.closeModal = closeModal;
+App.toast = toast;
+
+function renderPortalDashboard(){
+  const u = currentUser();
+  const myPos = state.pos.filter(p=>p.supplierId===u.supplierId);
+  const toConfirm = myPos.filter(p=>p.status==='PENDING_CONFIRM');
+  const toShip = myPos.filter(p=>p.status==='CONFIRMED' || p.status==='PART_RECEIVED');
+  const myAsns = state.deliveries.filter(d=>d.supplierId===u.supplierId);
+  return pageHeader('供应商协同工作台', '欢迎，'+esc(u.realName)+'！这里是「'+esc(supplierName(u.supplierId))+'」的专属工作台。今天您只需要关注下面几件事：', '')+
+    '<div class="alert-box alert-ok">'+icon('shield')+'<div><b>专属数据隔离已开启：</b>您只能查看「'+esc(supplierName(u.supplierId))+'」自己的订单、报价与发货记录。其他供应商的信息对您完全不可见。如需方便年长员工阅读，可点右上角【大字简洁模式】。</div></div>'+
+    '<div class="grid-3">'+
+      '<div class="card" style="border-top:4px solid #2563eb"><h3 style="margin:0 0 8px">1. 今天要确认的订单</h3><p class="stat-value">'+toConfirm.length+' <span style="font-size:14px;font-weight:400">张</span></p><p class="muted" style="margin:0 0 12px">确认能不能按交期交货，不能就提异议</p><button class="btn btn-primary" onclick="App.goMenu(\'portal-orders\')">去确认订单 →</button></div>'+
+      '<div class="card" style="border-top:4px solid #16a34a"><h3 style="margin:0 0 8px">2. 已确认可发货的订单</h3><p class="stat-value">'+toShip.length+' <span style="font-size:14px;font-weight:400">张</span></p><p class="muted" style="margin:0 0 12px">准备发货了？一键填写数量和物流单号</p><button class="btn btn-primary" onclick="App.openAsnForm()">新建发货单 →</button></div>'+
+      '<div class="card" style="border-top:4px solid #d97706"><h3 style="margin:0 0 8px">3. 发货与签收进度</h3><p class="stat-value">'+myAsns.length+' <span style="font-size:14px;font-weight:400">单</span></p><p class="muted" style="margin:0 0 12px">查看客户已经签收了哪些货</p><button class="btn btn-primary" onclick="App.goMenu(\'portal-deliveries\')">查看发货记录 →</button></div>'+
+    '</div>'+
+    '<div class="card"><div class="card-title">我的最新订单</div><div class="table-wrap"><table><thead><tr><th>采购单号</th><th>物料摘要</th><th>约定交期</th><th>状态</th><th>操作</th></tr></thead><tbody>'+
+      myPos.map(p=>'<tr><td class="mono">'+esc(p.poNo)+'</td><td>'+esc(materialName(p.items[0].materialId))+(p.items.length>1?' 等':'')+'</td><td>'+p.expectedDate+'</td><td>'+badge(p.status)+'</td><td><button class="btn btn-sm" onclick="App.go(\'portal-order-detail\',{id:'+p.id+'})">查看处理</button></td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderPortalOrders(){
+  const u = currentUser();
+  const myPos = state.pos.filter(p=>p.supplierId===u.supplierId);
+  return pageHeader('我的采购订单（仅本企业）', '系统自动按您所属企业（supplier_id = '+u.supplierId+'）过滤订单，前端无法通过修改参数越权。', '<button class="btn btn-danger" onclick="App.testIdor()">模拟篡改参数访问别家订单</button>')+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>采购单号</th><th>物料</th><th class="num">数量</th><th class="num">本企业订单单价</th><th>约定交期</th><th>状态</th><th style="width:220px">操作</th></tr></thead><tbody>'+
+      myPos.map(p=>{
+        const it = p.items[0];
+        return '<tr><td class="mono">'+esc(p.poNo)+'</td><td>'+esc(materialName(it.materialId))+'</td><td class="num">'+it.quantity+'</td><td class="num">¥ '+it.unitPrice.toFixed(2)+'</td><td>'+p.expectedDate+'</td><td>'+badge(p.status)+'</td>'+
+          '<td><button class="btn btn-sm" onclick="App.go(\'portal-order-detail\',{id:'+p.id+'})">详情</button> '+
+          (p.status==='PENDING_CONFIRM'?'<button class="btn btn-sm btn-primary" onclick="App.supplierConfirm('+p.id+')">确认</button> <button class="btn btn-sm" onclick="App.openDispute('+p.id+')">提异议</button> ':'')+
+          ((p.status==='CONFIRMED'||p.status==='PART_RECEIVED')?'<button class="btn btn-sm btn-primary" onclick="App.openAsnForm('+p.id+')">发货</button>':'')+
+          '</td></tr>';
+      }).join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderPortalDeliveries(){
+  const u = currentUser();
+  const list = state.deliveries.filter(d=>d.supplierId===u.supplierId);
+  return pageHeader('发货通知管理（ASN / 送货单）', '为已确认交期的订单创建发货单并填写物流单号，实时跟踪客户签收结果。', '<button class="btn btn-primary" onclick="App.openAsnForm()">+ 新建发货单</button>')+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>送货单号</th><th>采购单号</th><th>物流单号</th><th>发货日期</th><th>明细与签收进度</th><th>状态</th></tr></thead><tbody>'+
+      (list.length ? list.map(d=>{
+        const po = state.pos.find(p=>p.id===d.poId);
+        return '<tr><td class="mono">'+esc(d.asnNo)+'</td><td class="mono">'+esc(po?po.poNo:'')+'</td><td class="mono">'+esc(d.logisticsNo)+'</td><td>'+d.shipDate+'</td><td style="white-space:normal">'+d.items.map(it=>esc(materialObj(it.materialId).name)+'：'+it.receivedQty+' / '+it.shipQty+' 已签收').join('<br>')+'</td><td>'+badge(d.status)+'</td></tr>';
+      }).join('') : '<tr><td colspan="6" class="empty">暂无发货记录</td></tr>')+
+    '</tbody></table></div></div>';
+}
+
+function renderAdminDashboard(){
+  const secLogs = state.opLogs.filter(l=>l.action.indexOf('拦截')>=0 || l.action.indexOf('越权')>=0);
+  const pendingExp = state.exports.filter(e=>e.status==='PENDING');
+  return pageHeader('系统管理工作台', '负责账号权限、供应商主数据维护、导出审批与安全审计监督，不直接介入业务审批（最小权限与职责分离）。', '')+
+    '<div class="grid-4">'+
+      '<div class="stat-card"><div class="stat-label">系统用户数</div><div class="stat-value">'+state.users.length+'</div><div class="stat-sub">4 种角色（含供应商隔离绑定）</div></div>'+
+      '<div class="stat-card"><div class="stat-label">待审批导出任务</div><div class="stat-value">'+pendingExp.length+'</div><div class="stat-sub">大批量敏感数据导出需审批</div></div>'+
+      '<div class="stat-card"><div class="stat-label">安全越权拦截次数</div><div class="stat-value" style="color:'+(secLogs.length?'#b91c1c':'#166534')+'">'+secLogs.length+'</div><div class="stat-sub">全部已记录审计日志并阻断</div></div>'+
+      '<div class="stat-card"><div class="stat-label">审计日志总条数</div><div class="stat-value">'+state.opLogs.length+'</div><div class="stat-sub">不可修改 / 不可删除</div></div>'+
+    '</div>'+
+    '<div class="grid-2">'+
+      '<div class="card"><div class="card-title">快捷入口</div><div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn btn-primary" onclick="App.goMenu(\'users\')">管理用户账号</button><button class="btn btn-primary" onclick="App.goMenu(\'audit\')">查看审计与审批</button><button class="btn" onclick="App.goMenu(\'mq-monitor\')">查看 MQ 消息状态</button></div></div>'+
+      '<div class="card"><div class="card-title">最近安全事件</div>'+(secLogs.length?secLogs.slice(0,3).map(l=>'<div class="alert-box alert-danger" style="margin-bottom:8px;font-size:12.5px"><div><b>'+esc(l.action)+'</b>：'+esc(l.detail)+'<div class="muted" style="font-size:11px">'+esc(l.createdAt)+' ｜ 来源 IP：'+l.ip+'</div></div></div>').join(''):'<p class="muted">暂未发生越权或拦截事件。可点左侧【模拟越权拦截测试】生成一条。</p>')+'</div>'+
+    '</div>';
+}
+
+function renderUsers(){
+  return pageHeader('用户与角色权限管理', '供应商账号必须绑定唯一 supplier_id 才能登录门户；密码仅保存 BCrypt 哈希。', '<button class="btn btn-primary" onclick="App.toast(\'原型提示：正式版弹出新建账号表单（角色、所属供应商、初始密码）\',\'ok\')">+ 新建系统用户</button>')+
+    '<div class="card"><div class="table-wrap"><table><thead><tr><th>登录账号</th><th>姓名</th><th>角色</th><th>绑定供应商（supplier_id）</th><th>密码存储方式</th><th>状态</th></tr></thead><tbody>'+
+      state.users.map(u=>'<tr><td class="mono">'+esc(u.username)+'</td><td>'+esc(u.realName)+'</td><td>'+badge('CONFIRMED', roleLabel(u.role))+'</td><td>'+(u.supplierId?esc(supplierName(u.supplierId))+'（'+u.supplierId+'）':'<span class="muted">内部员工，无需绑定</span>')+'</td><td class="mono">$2a$10$••••••••（BCrypt）</td><td>'+badge('CONFIRMED','正常启用')+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderAudit(){
+  const pendingExp = state.exports.filter(e=>e.status==='PENDING');
+  return pageHeader('审计日志与导出审批', '审计数据只增不改：记录谁在何时何地做了什么操作、导出了什么数据。', '')+
+    '<div class="card"><div class="card-title">待审批导出任务（S01 敏感导出审批）</div>'+
+      (pendingExp.length ? '<div class="table-wrap"><table><thead><tr><th>导出单号</th><th>申请人</th><th>类型</th><th class="num">行数</th><th>脱敏规则</th><th>操作</th></tr></thead><tbody>'+pendingExp.map(e=>'<tr><td class="mono">'+esc(e.exportNo)+'</td><td>'+esc(e.userName)+'</td><td>'+e.exportType+'</td><td class="num">'+e.rowCount+'</td><td>'+esc(e.maskRule)+'</td><td><button class="btn btn-sm btn-primary" onclick="App.approveExport('+e.id+',true)">批准</button> <button class="btn btn-sm btn-danger" onclick="App.approveExport('+e.id+',false)">驳回</button></td></tr>').join('')+'</tbody></table></div>' : '<p class="muted">当前没有待审批的导出任务。（可在【数据导出】页勾选“模拟 6000 行大批量导出”生成一条）</p>')+
+    '</div>'+
+    '<div class="card"><div class="card-title">操作与安全审计日志（operation_log）</div><div class="table-wrap"><table><thead><tr><th>时间</th><th>操作人</th><th>角色</th><th>动作</th><th>详细内容</th><th>来源 IP</th></tr></thead><tbody>'+
+      state.opLogs.slice(0,20).map(l=>'<tr'+(l.action.indexOf('拦截')>=0?' class="alert-row-high"':'')+'><td class="mono" style="font-size:12px">'+esc(l.createdAt)+'</td><td>'+esc(l.userName)+'</td><td>'+esc(l.role)+'</td><td><b>'+esc(l.action)+'</b></td><td style="white-space:normal;max-width:420px">'+esc(l.detail)+'</td><td class="mono">'+esc(l.ip)+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderMqMonitor(){
+  const newCnt = state.mqOutbox.filter(m=>m.status==='NEW').length;
+  const sentCnt = state.mqOutbox.filter(m=>m.status==='SENT').length;
+  const btnOutbox = 'SC_STOCK_EVENT:inbound';
+  return pageHeader('RocketMQ 跨微服务物料状态同步与可靠性演示台', '演示微服务间通过 RocketMQ（Topic + Tag + 消费组）异步同步：Broker 宕机主业务不丢单（Outbox）、恢复自动补发异步入库、重复投递不重算（幂等表）。', '')+
+    '<div class="alert-box '+(state.mqPaused?'alert-danger':'alert-ok')+'">'+(state.mqPaused?icon('warn'):icon('check'))+'<div><b>当前 RocketMQ Broker 状态：'+(state.mqPaused?'已停止（模拟 Broker 宕机 / docker stop sc-rmq-broker）':'运行正常（NameServer :9876 + Broker :10911）')+'</b><br>'+
+      (state.mqPaused ? '业务微服务本地事务照常提交（采购签收入库照常返回成功！）。跨服务事件以 NEW 状态写入各服务库的 mq_outbox，当前共积压 <b>'+newCnt+'</b> 条，下游库存与预警暂未同步。' : '各生产微服务的 Outbox Relay 自动投递消息到 RocketMQ。累计已投递 '+sentCnt+' 条，当前积压 '+newCnt+' 条。')
+    + '</div></div>'+
+    '<div class="card"><div class="card-title">交互演练控制台（现场制造微服务消息故障）</div>'+
+      '<div style="display:flex;gap:10px;flex-wrap:wrap">'+
+        (state.mqPaused ? '<button class="btn btn-primary" onclick="App.toggleMq()">① 恢复 RocketMQ 并自动补发积压消息（'+newCnt+' 条）</button>' : '<button class="btn btn-danger" onclick="App.toggleMq()">① 模拟 RocketMQ Broker 宕机（停止投递）</button>')+
+        '<button class="btn" onclick="App.retryMqAll()">手动触发 Outbox 补偿扫描</button>'+
+        '<button class="btn btn-primary" onclick="App.simulateDuplicateMq()">② 模拟重复投递同一消息（测消费幂等）</button>'+
+        '<button class="btn btn-primary" onclick="App.simulateStaleMq()">③ 模拟乱序旧版本消息（测版本防乱序）</button>'+
+      '</div>'+
+      '<p class="muted" style="font-size:12.5px;margin:12px 0 0;line-height:1.7"><b>王牌演示剧本（跨微服务异步入库）</b>：先点【① 模拟 RocketMQ Broker 宕机】→ 顶部切到“采购员 · 李娜”→ 进入【交付跟踪与签收】做一笔【到货签收】（注意：订单状态立即变为已签收/部分到货，本地强一致！）→ 去【库存台账】看该物料库存<b>没有立刻增加</b>（因为入库消息还压在 Outbox 里没发给 inventory-service）→ 回到本页点【① 恢复 RocketMQ】→ 看到 CG_INV_STOCK 消费组日志显示异步入库成功，库存自动补齐！再点【② 模拟重复投递】→ 消费日志出现“幂等拦截跳过”，库存不会加第二次。</p>'+
+    '</div>'+
+    '<div class="card"><div class="card-title">Outbox 本地消息表（mq_outbox，各微服务在本库与业务表同事务写入；routing_key 存 TOPIC:TAG）</div><div class="table-wrap"><table><thead><tr><th>event_id</th><th>Topic : Tag（routing_key）</th><th>业务摘要</th><th class="num">bizVersion</th><th>发送状态</th><th class="num">重试次数</th><th>入表时间</th></tr></thead><tbody>'+
+      (state.mqOutbox.length ? state.mqOutbox.slice(0,12).map(m=>'<tr><td class="mono">'+esc(m.eventId)+'</td><td class="mono" style="font-size:11.5px">'+esc(m.routingKey)+'</td><td style="white-space:normal;max-width:270px">'+esc(m.summary)+(m.inboundItems?('<br><span class="badge b-blue">待异步入库 '+m.inboundItems.reduce((a,b)=>a+b.qty,0)+' 件</span>'):'')+'</td><td class="num">'+m.bizVersion+'</td><td>'+(m.status==='SENT'?badge('CONFIRMED','SENT 已投递'):badge('PENDING','NEW 待投递'))+'</td><td class="num">'+m.retryCount+'</td><td class="mono" style="font-size:11.5px">'+m.createdAt+'</td></tr>').join('') : '<tr><td colspan="7" class="empty">暂无消息</td></tr>')+
+    '</tbody></table></div></div>'+
+    '<div class="card"><div class="card-title">消费幂等日志表（mq_consume_log，与本库业务表同一事务写入；(event_id, consumer_group) 联合唯一索引）</div><div class="table-wrap"><table><thead><tr><th>event_id</th><th>RocketMQ 消费者组（consumer_group）</th><th class="num">处理 bizVersion</th><th>处理结果</th><th>消费时间</th></tr></thead><tbody>'+
+      state.mqConsumeLogs.slice(0,14).map(l=>'<tr><td class="mono">'+esc(l.eventId)+'</td><td style="font-size:12px">'+esc(l.consumerGroup)+'</td><td class="num">'+l.bizVersion+'</td><td style="white-space:normal;max-width:360px">'+(l.result.indexOf('处理成功')===0?badge('CONFIRMED','成功'):(l.result.indexOf('幂等')===0?badge('DISPUTED','幂等拦截'):badge('CANCELLED','防乱序忽略')))+' '+esc(l.result)+'</td><td class="mono" style="font-size:11.5px">'+l.createdAt+'</td></tr>').join('')+
+    '</tbody></table></div></div>';
+}
+
+function renderForbidden(q){
+  const targetId = q && q.targetPo ? Number(q.targetPo) : 2;
+  const po = state.pos.find(x=>x.id===targetId) || state.pos[0];
+  const lastErr = state.lastApi;
+  return '<div class="card forbidden-wrap">'+
+    '<div class="forbidden-code">403</div>'+
+    '<h1 style="font-size:22px;margin:0 0 8px">访问被拒绝：越权操作已被安全策略拦截</h1>'+
+    '<p class="muted">您尝试访问不属于您所在企业的数据，系统已阻断请求并记录安全审计日志。</p>'+
+    '<div class="alert-box alert-danger" style="text-align:left;margin-top:20px">'+icon('shield')+'<div><b>服务端拦截详情（BR-SEC-01）：</b><br>• 供应商接口强制条件：<code>WHERE id = #{id} AND supplier_id = 当前登录人supplierId</code><br>• 即使您在 URL 中手动添加 <code>?supplierId='+po.supplierId+'</code> 参数，后端也会直接忽略。<br>• 本次尝试已写入 <code>operation_log</code>，系统管理员可在【审计与导出审批】页面看到这条记录（答辩渗透测试证据）。</div></div>'+
+    '<div class="card" style="text-align:left;background:#f8fafc"><p style="margin:0 0 6px;font-weight:600">后端返回的标准失败报文（与接口文档格式一致）：</p><pre class="json" style="max-height:180px;margin:0">'+esc(JSON.stringify({code:40301, message:'无权访问该数据（单据不存在或不属于当前供应商）', data:null}, null, 2))+'</pre></div>'+
+    '<div style="display:flex;gap:10px;justify-content:center;margin-top:22px;flex-wrap:wrap">'+
+      '<button class="btn btn-primary" onclick="App.goMenu(\''+DEFAULT_PAGE[currentUser().role]+'\')">返回我的专属工作台</button>'+
+      '<button class="btn" onclick="App.switchPersona(\'admin\');setTimeout(function(){App.go(\'audit\')},50)">切到管理员查看审计日志</button>'+
+    '</div>'+
+  '</div>';
+}
+
+/* 启动初始化 */
+recalcAlertsForMaterials(state.materials.map(m=>m.id), '初始化');
+window.addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>

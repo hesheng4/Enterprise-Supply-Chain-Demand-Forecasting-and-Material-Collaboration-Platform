@@ -1,0 +1,398 @@
+{
+  "dataset": "synthetic_30m_trend_seasonal_promo",
+  "materials": [
+    {
+      "materialId": 1,
+      "materialCode": "M-1001",
+      "materialName": "铝合金外壳",
+      "lightgbm": {
+        "mae": 34.53,
+        "rmse": 46.07,
+        "wape": 9.04,
+        "predictQty": 420.34,
+        "forecastPath": [
+          420.34
+        ],
+        "available": true,
+        "modelVersion": "lgb_7d6768d3fa59"
+      },
+      "holtWinters": {
+        "mae": 47.08,
+        "rmse": 58.05,
+        "wape": 12.33,
+        "predictQty": 438.7,
+        "available": true,
+        "modelVersion": "hw_additive",
+        "note": "加法季节 Holt-Winters（季节周期 12 个月）"
+      },
+      "sma": {
+        "mae": 38.98,
+        "rmse": 54.16,
+        "wape": 10.05,
+        "predictQty": 435.5,
+        "available": true,
+        "modelVersion": "sma_baseline"
+      },
+      "wma": {
+        "mae": 41.43,
+        "rmse": 52.53,
+        "wape": 10.68,
+        "predictQty": 438.08,
+        "available": true,
+        "modelVersion": "wma_1_2_3"
+      },
+      "recommendedModel": "LIGHTGBM",
+      "featureImportance": [
+        {
+          "feature": "month_cos",
+          "label": "月份周期特征 cos(2πm/12)",
+          "importance": 57.98
+        },
+        {
+          "feature": "lag_1",
+          "label": "最近 1 个月消耗量(lag1)",
+          "importance": 16.31
+        },
+        {
+          "feature": "trend_idx",
+          "label": "时间趋势序号",
+          "importance": 11.32
+        },
+        {
+          "feature": "lag_2",
+          "label": "前 2 个月消耗量(lag2)",
+          "importance": 8.07
+        },
+        {
+          "feature": "roll_mean_3",
+          "label": "近 3 个月平均消耗",
+          "importance": 4.31
+        }
+      ],
+      "blindTestMonth": "2026-01",
+      "blindTruth": 425.3,
+      "blindAbsErr": {
+        "LGB": 4.960000000000036,
+        "HW": 13.399999999999977,
+        "WMA": 12.779999999999973
+      },
+      "elapsedMs": 651
+    },
+    {
+      "materialId": 2,
+      "materialCode": "M-1002",
+      "materialName": "精密轴承 6204",
+      "lightgbm": {
+        "mae": 56.82,
+        "rmse": 67.8,
+        "wape": 9.87,
+        "predictQty": 570.43,
+        "forecastPath": [
+          570.43
+        ],
+        "available": true,
+        "modelVersion": "lgb_d43d9dcfbdfa"
+      },
+      "holtWinters": {
+        "mae": 55.39,
+        "rmse": 77.11,
+        "wape": 9.62,
+        "predictQty": 580.45,
+        "available": true,
+        "modelVersion": "hw_additive",
+        "note": "加法季节 Holt-Winters（季节周期 12 个月）"
+      },
+      "sma": {
+        "mae": 65.74,
+        "rmse": 80.88,
+        "wape": 11.46,
+        "predictQty": 629.07,
+        "available": true,
+        "modelVersion": "sma_baseline"
+      },
+      "wma": {
+        "mae": 69.64,
+        "rmse": 81.55,
+        "wape": 12.14,
+        "predictQty": 636.5,
+        "available": true,
+        "modelVersion": "wma_1_2_3"
+      },
+      "recommendedModel": "HOLT_WINTERS",
+      "featureImportance": [
+        {
+          "feature": "month_cos",
+          "label": "月份周期特征 cos(2πm/12)",
+          "importance": 52.33
+        },
+        {
+          "feature": "lag_3",
+          "label": "前 3 个月消耗量(lag3)",
+          "importance": 16.6
+        },
+        {
+          "feature": "roll_mean_3",
+          "label": "近 3 个月平均消耗",
+          "importance": 10.62
+        },
+        {
+          "feature": "lag_2",
+          "label": "前 2 个月消耗量(lag2)",
+          "importance": 7.03
+        },
+        {
+          "feature": "lag_1",
+          "label": "最近 1 个月消耗量(lag1)",
+          "importance": 6.08
+        }
+      ],
+      "blindTestMonth": "2026-01",
+      "blindTruth": 542.6,
+      "blindAbsErr": {
+        "LGB": 27.829999999999927,
+        "HW": 37.85000000000002,
+        "WMA": 93.89999999999998
+      },
+      "elapsedMs": 606
+    },
+    {
+      "materialId": 3,
+      "materialCode": "M-1003",
+      "materialName": "伺服电机驱动器",
+      "lightgbm": {
+        "mae": 6.88,
+        "rmse": 9.91,
+        "wape": 11.99,
+        "predictQty": 65.76,
+        "forecastPath": [
+          65.76
+        ],
+        "available": true,
+        "modelVersion": "lgb_58cf1eb57304"
+      },
+      "holtWinters": {
+        "mae": 4.47,
+        "rmse": 8.66,
+        "wape": 7.79,
+        "predictQty": 69.0,
+        "available": true,
+        "modelVersion": "hw_additive",
+        "note": "加法季节 Holt-Winters（季节周期 12 个月）"
+      },
+      "sma": {
+        "mae": 6.79,
+        "rmse": 9.72,
+        "wape": 11.76,
+        "predictQty": 64.53,
+        "available": true,
+        "modelVersion": "sma_baseline"
+      },
+      "wma": {
+        "mae": 5.91,
+        "rmse": 9.21,
+        "wape": 10.23,
+        "predictQty": 68.03,
+        "available": true,
+        "modelVersion": "wma_1_2_3"
+      },
+      "recommendedModel": "HOLT_WINTERS",
+      "featureImportance": [
+        {
+          "feature": "month_cos",
+          "label": "月份周期特征 cos(2πm/12)",
+          "importance": 78.25
+        },
+        {
+          "feature": "trend_idx",
+          "label": "时间趋势序号",
+          "importance": 7.39
+        },
+        {
+          "feature": "roll_mean_3",
+          "label": "近 3 个月平均消耗",
+          "importance": 5.0
+        },
+        {
+          "feature": "lag_2",
+          "label": "前 2 个月消耗量(lag2)",
+          "importance": 3.12
+        },
+        {
+          "feature": "lag_3",
+          "label": "前 3 个月消耗量(lag3)",
+          "importance": 2.63
+        }
+      ],
+      "blindTestMonth": "2026-01",
+      "blindTruth": 71.0,
+      "blindAbsErr": {
+        "LGB": 5.239999999999995,
+        "HW": 2.0,
+        "WMA": 2.969999999999999
+      },
+      "elapsedMs": 363
+    },
+    {
+      "materialId": 4,
+      "materialCode": "M-1004",
+      "materialName": "不锈钢内六角螺丝 M6",
+      "lightgbm": {
+        "mae": 106.19,
+        "rmse": 147.59,
+        "wape": 7.72,
+        "predictQty": 1444.4,
+        "forecastPath": [
+          1444.4
+        ],
+        "available": true,
+        "modelVersion": "lgb_883237af34c3"
+      },
+      "holtWinters": {
+        "mae": 109.34,
+        "rmse": 135.06,
+        "wape": 7.95,
+        "predictQty": 1654.35,
+        "available": true,
+        "modelVersion": "hw_additive",
+        "note": "加法季节 Holt-Winters（季节周期 12 个月）"
+      },
+      "sma": {
+        "mae": 147.41,
+        "rmse": 174.59,
+        "wape": 10.62,
+        "predictQty": 1437.0,
+        "available": true,
+        "modelVersion": "sma_baseline"
+      },
+      "wma": {
+        "mae": 149.98,
+        "rmse": 184.02,
+        "wape": 10.8,
+        "predictQty": 1460.38,
+        "available": true,
+        "modelVersion": "wma_1_2_3"
+      },
+      "recommendedModel": "LIGHTGBM",
+      "featureImportance": [
+        {
+          "feature": "trend_idx",
+          "label": "时间趋势序号",
+          "importance": 43.74
+        },
+        {
+          "feature": "month_sin",
+          "label": "月份季节特征 sin(2πm/12)",
+          "importance": 15.42
+        },
+        {
+          "feature": "month_cos",
+          "label": "月份周期特征 cos(2πm/12)",
+          "importance": 14.38
+        },
+        {
+          "feature": "lag_3",
+          "label": "前 3 个月消耗量(lag3)",
+          "importance": 13.0
+        },
+        {
+          "feature": "lag_1",
+          "label": "最近 1 个月消耗量(lag1)",
+          "importance": 9.94
+        }
+      ],
+      "blindTestMonth": "2026-01",
+      "blindTruth": 1464.1,
+      "blindAbsErr": {
+        "LGB": 19.699999999999818,
+        "HW": 190.25,
+        "WMA": 3.7199999999998
+      },
+      "elapsedMs": 359
+    },
+    {
+      "materialId": 5,
+      "materialCode": "M-1005",
+      "materialName": "绝缘PCB基板",
+      "lightgbm": {
+        "mae": 26.09,
+        "rmse": 32.07,
+        "wape": 10.93,
+        "predictQty": 272.62,
+        "forecastPath": [
+          272.62
+        ],
+        "available": true,
+        "modelVersion": "lgb_b7223600b16e"
+      },
+      "holtWinters": {
+        "mae": 44.02,
+        "rmse": 51.37,
+        "wape": 18.44,
+        "predictQty": 241.11,
+        "available": true,
+        "modelVersion": "hw_additive",
+        "note": "加法季节 Holt-Winters（季节周期 12 个月）"
+      },
+      "sma": {
+        "mae": 45.63,
+        "rmse": 52.24,
+        "wape": 18.29,
+        "predictQty": 276.13,
+        "available": true,
+        "modelVersion": "sma_baseline"
+      },
+      "wma": {
+        "mae": 45.66,
+        "rmse": 53.95,
+        "wape": 18.3,
+        "predictQty": 286.65,
+        "available": true,
+        "modelVersion": "wma_1_2_3"
+      },
+      "recommendedModel": "LIGHTGBM",
+      "featureImportance": [
+        {
+          "feature": "month_cos",
+          "label": "月份周期特征 cos(2πm/12)",
+          "importance": 55.59
+        },
+        {
+          "feature": "roll_mean_3",
+          "label": "近 3 个月平均消耗",
+          "importance": 15.58
+        },
+        {
+          "feature": "lag_2",
+          "label": "前 2 个月消耗量(lag2)",
+          "importance": 9.97
+        },
+        {
+          "feature": "month_sin",
+          "label": "月份季节特征 sin(2πm/12)",
+          "importance": 6.06
+        },
+        {
+          "feature": "lag_1",
+          "label": "最近 1 个月消耗量(lag1)",
+          "importance": 5.56
+        }
+      ],
+      "blindTestMonth": "2026-01",
+      "blindTruth": 254.5,
+      "blindAbsErr": {
+        "LGB": 18.120000000000005,
+        "HW": 13.389999999999986,
+        "WMA": 32.14999999999998
+      },
+      "elapsedMs": 1558
+    }
+  ],
+  "summary": {
+    "avgWapePercent": {
+      "LIGHTGBM": 9.91,
+      "HOLT_WINTERS": 11.23,
+      "SMA": 12.44,
+      "WMA": 12.43
+    }
+  }
+}

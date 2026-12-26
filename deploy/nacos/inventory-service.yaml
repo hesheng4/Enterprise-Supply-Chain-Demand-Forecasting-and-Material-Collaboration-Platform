@@ -1,0 +1,33 @@
+# Nacos Data ID: inventory-service.yaml  (Group: DEFAULT_GROUP, 格式: YAML)
+server:
+  port: 8084
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://127.0.0.1:3307/db_inventory?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root123456
+  cloud:
+    openfeign:
+      circuitbreaker:
+        enabled: false
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+rocketmq:
+  name-server: 127.0.0.1:9876
+  producer:
+    group: PG_INVENTORY_SERVICE
+    send-message-timeout: 3000
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:sc-supply-chain-jwt-secret-key-2026-at-least-32chars}
+
+alert:
+  trigger-mode: mq        # 预警触发策略（能耗实验 S07 对照开关）：mq = 事件驱动 MQ 触发；polling = 定时轮询触发
+  poll-interval-ms: 60000
+  moq-round-up: true

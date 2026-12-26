@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 1080" width="1440" height="1080" font-family="PingFang SC, Microsoft YaHei, Segoe UI, sans-serif">
+  <defs>
+    <marker id="arr-solid" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#334155"/>
+    </marker>
+    <marker id="arr-mq" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 L9 5 L1 9 Z" fill="#ea580c"/>
+    </marker>
+  </defs>
+
+  <rect x="0" y="0" width="1440" height="1080" fill="#ffffff"/>
+  <text x="40" y="36" font-size="24" font-weight="700" fill="#0f172a">企业供应链需求预测与物料协同平台 · 简化总体架构图</text>
+  <text x="40" y="62" font-size="14" fill="#475569">Spring Boot 3 模块化单体 + MySQL 8 + RabbitMQ（同 jar 包 Web / Worker 双进程演示跨进程消息同步，不引入微服务框架）</text>
+
+  <!-- L0 界面层 -->
+  <rect x="40" y="80" width="1360" height="104" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="58" y="103" font-size="14" font-weight="700" fill="#1d4ed8">【界面层 · 浏览器】正式前端：Vue 3 + Element Plus ｜ 本次原型：纯 HTML/CSS/JS（只做展示与表单收集，不决定业务规则）</text>
+
+  <g>
+    <rect x="56" y="114" width="318" height="56" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="215" y="136" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">计划员工作台</text>
+    <text x="215" y="156" font-size="11.5" fill="#475569" text-anchor="middle">需求申请 / 预测 / 库存 / 预警</text>
+
+    <rect x="394" y="114" width="318" height="56" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="553" y="136" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">采购管理工作台</text>
+    <text x="553" y="156" font-size="11.5" fill="#475569" text-anchor="middle">需求池下单 / 异议处理 / 到货签收</text>
+
+    <rect x="732" y="114" width="318" height="56" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="891" y="136" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">供应商专属门户</text>
+    <text x="891" y="156" font-size="11.5" fill="#475569" text-anchor="middle">只能访问 /api/portal/** 本企业数据</text>
+
+    <rect x="1070" y="114" width="318" height="56" rx="6" fill="#ffffff" stroke="#93c5fd"/>
+    <text x="1229" y="136" font-size="13.5" font-weight="700" fill="#1e3a8a" text-anchor="middle">系统管理后台</text>
+    <text x="1229" y="156" font-size="11.5" fill="#475569" text-anchor="middle">账号管理 / 导出审批 / 审计与 MQ</text>
+  </g>
+
+  <line x1="720" y1="184" x2="720" y2="220" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-solid)"/>
+  <rect x="365" y="192" width="710" height="22" rx="4" fill="#ffffff"/>
+  <text x="720" y="207" font-size="12.5" fill="#334155" text-anchor="middle">HTTP / HTTPS（JSON）｜请求头 Authorization: Bearer JWT ｜内部接口 /api/** 与门户 /api/portal/** 分开</text>
+
+  <!-- L1 接口接入层 -->
+  <rect x="40" y="224" width="1360" height="134" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.6"/>
+  <text x="58" y="247" font-size="14" font-weight="700" fill="#0f766e">【1. 接口接入层 Controller】只做：收参数 → 格式校验 → 调 Service → 组装 VO 返回（绝不直接返回数据库 Entity）</text>
+
+  <g>
+    <rect x="56" y="262" width="200" height="80" rx="6" fill="#ffffff" stroke="#5eead4"/>
+    <text x="156" y="290" font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">JWT 登录拦截器</text>
+    <text x="156" y="312" font-size="11.5" fill="#475569" text-anchor="middle">校验令牌有效性</text>
+    <text x="156" y="330" font-size="11.5" fill="#475569" text-anchor="middle">写入 UserContext</text>
+
+    <rect x="272" y="262" width="240" height="80" rx="6" fill="#ffffff" stroke="#5eead4"/>
+    <text x="392" y="290" font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">角色与路径隔离</text>
+    <text x="392" y="312" font-size="11.5" fill="#475569" text-anchor="middle">内部接口拒绝 SUPPLIER(403)</text>
+    <text x="392" y="330" font-size="11.5" fill="#475569" text-anchor="middle">门户接口强制带 supplier_id</text>
+
+    <rect x="528" y="262" width="340" height="80" rx="6" fill="#ffffff" stroke="#5eead4"/>
+    <text x="698" y="288" font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">各模块 Controller（DTO 入参校验）</text>
+    <text x="698" y="311" font-size="11.5" fill="#475569" text-anchor="middle">Auth / Material / Demand / Order / Portal</text>
+    <text x="698" y="330" font-size="11.5" fill="#475569" text-anchor="middle">Inventory / Forecast / Alert / Export / Demo</text>
+
+    <rect x="884" y="262" width="280" height="80" rx="6" fill="#ffffff" stroke="#5eead4"/>
+    <text x="1024" y="290" font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">全局异常处理器</text>
+    <text x="1024" y="312" font-size="11.5" fill="#475569" text-anchor="middle">BizException → HTTP 状态码</text>
+    <text x="1024" y="330" font-size="11.5" fill="#475569" text-anchor="middle">统一 {code, message, data}</text>
+
+    <rect x="1180" y="262" width="200" height="80" rx="6" fill="#ffffff" stroke="#5eead4"/>
+    <text x="1280" y="290" font-size="13" font-weight="700" fill="#115e59" text-anchor="middle">VO 出口脱敏</text>
+    <text x="1280" y="312" font-size="11.5" fill="#475569" text-anchor="middle">PriceMaskUtil</text>
+    <text x="1280" y="330" font-size="11.5" fill="#475569" text-anchor="middle">价格 "***" / 无 refPrice</text>
+  </g>
+
+  <line x1="720" y1="358" x2="720" y2="394" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-solid)"/>
+  <rect x="590" y="367" width="260" height="22" rx="4" fill="#ffffff"/>
+  <text x="720" y="382" font-size="12.5" fill="#334155" text-anchor="middle">同步 Java 调用（只调 Service 接口）</text>
+
+  <!-- L2 业务逻辑层 -->
+  <rect x="40" y="398" width="1360" height="288" rx="10" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+  <text x="58" y="421" font-size="14" font-weight="700" fill="#6d28d9">【2. 业务逻辑层 Service】状态机校验 + 业务规则计算 + @Transactional 事务边界（7 个业务模块 + 1 个消息基础组件）</text>
+
+  <!-- Row 1 modules -->
+  <g>
+    <rect x="56" y="436" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="72" y="462" font-size="13.5" font-weight="700" fill="#5b21b6">M-A 用户权限（user）</text>
+    <text x="72" y="486" font-size="11.5" fill="#334155">表：sys_user</text>
+    <text x="72" y="508" font-size="11.5" fill="#475569">登录认证、JWT 签发、账号角色维护</text>
+    <text x="72" y="526" font-size="11.5" fill="#475569">最底层模块，不依赖其他业务模块</text>
+
+    <rect x="394" y="436" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="410" y="462" font-size="13.5" font-weight="700" fill="#5b21b6">M-B 基础主数据（master）</text>
+    <text x="410" y="486" font-size="11.5" fill="#334155">表：material、supplier</text>
+    <text x="410" y="508" font-size="11.5" fill="#475569">物料档案、MOQ、提前期、安全库存</text>
+    <text x="410" y="526" font-size="11.5" fill="#475569">物料字典 Caffeine 缓存（替代 Redis）</text>
+
+    <rect x="732" y="436" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="748" y="462" font-size="13.5" font-weight="700" fill="#5b21b6">M-C 需求与预测（demand）</text>
+    <text x="748" y="486" font-size="11.5" fill="#334155">表：demand_apply、demand_item 等 4 表</text>
+    <text x="748" y="508" font-size="11.5" fill="#475569">申请草稿/提交、防自审+乐观锁评审</text>
+    <text x="748" y="526" font-size="11.5" fill="#475569">SMA / WMA 预测与 MAE/RMSE 回测</text>
+
+    <rect x="1070" y="436" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="1086" y="462" font-size="13.5" font-weight="700" fill="#5b21b6">M-D 采购协同（purchase）</text>
+    <text x="1086" y="486" font-size="11.5" fill="#334155">表：purchase_order、po_item 等 3 表</text>
+    <text x="1086" y="508" font-size="11.5" fill="#475569">核价下单（防超量）、取消回退</text>
+    <text x="1086" y="526" font-size="11.5" fill="#475569">供应商确认、交期异议协商与处理</text>
+
+    <!-- Row 2 modules -->
+    <rect x="56" y="552" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="72" y="578" font-size="13.5" font-weight="700" fill="#5b21b6">M-E 交付与库存（inventory）</text>
+    <text x="72" y="602" font-size="11.5" fill="#334155">表：delivery_note、stock_balance 等 5 表</text>
+    <text x="72" y="624" font-size="11.5" fill="#475569">ASN 发货、防超收签收、防负数出库</text>
+    <text x="72" y="642" font-size="11.5" fill="#475569">只增不改库存流水 stock_txn 对账</text>
+
+    <rect x="394" y="552" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="410" y="578" font-size="13.5" font-weight="700" fill="#5b21b6">M-F 缺料预警（alert）</text>
+    <text x="410" y="602" font-size="11.5" fill="#334155">表：alert_event</text>
+    <text x="410" y="624" font-size="11.5" fill="#475569">净缺口 Gap 公式与严重/一般分级</text>
+    <text x="410" y="642" font-size="11.5" fill="#475569">未关闭预警合并去重、补足自动关闭</text>
+
+    <rect x="732" y="552" width="318" height="102" rx="6" fill="#ffffff" stroke="#c4b5fd"/>
+    <text x="748" y="578" font-size="13.5" font-weight="700" fill="#5b21b6">M-G 审计与导出（audit）</text>
+    <text x="748" y="602" font-size="11.5" fill="#334155">表：export_audit_log、operation_log</text>
+    <text x="748" y="624" font-size="11.5" fill="#475569">复用 VO 脱敏导出 Excel、SHA-256</text>
+    <text x="748" y="642" font-size="11.5" fill="#475569">下载归属校验、操作/越权留痕</text>
+
+    <rect x="1070" y="552" width="318" height="102" rx="6" fill="#ffffff" stroke="#ea580c" stroke-width="1.4"/>
+    <text x="1086" y="578" font-size="13.5" font-weight="700" fill="#c2410c">基础组件：消息中心（message）</text>
+    <text x="1086" y="602" font-size="11.5" fill="#334155">表：mq_outbox、mq_consume_log</text>
+    <text x="1086" y="624" font-size="11.5" fill="#475569">Outbox 同事务落库 + Relay 定时投递</text>
+    <text x="1086" y="642" font-size="11.5" fill="#475569">幂等防重、bizVersion 防乱序、死信</text>
+  </g>
+
+  <text x="58" y="675" font-size="12" font-weight="600" fill="#5b21b6">★ 解耦纪律：跨模块强一致操作（下单回写申请量、签收入库更新订单进度）在本层同步调对方 Service 接口，同一事务提交；禁止跨模块直接注入 Mapper。</text>
+
+  <!-- Arrows to tracks -->
+  <line x1="350" y1="686" x2="350" y2="742" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-solid)"/>
+  <rect x="150" y="708" width="360" height="22" rx="4" fill="#ffffff"/>
+  <text x="330" y="723" font-size="12.5" fill="#334155" text-anchor="middle">同步通道：调用本模块 Mapper（强一致）</text>
+
+  <line x1="1229" y1="686" x2="1229" y2="712" stroke="#ea580c" stroke-width="1.8"/>
+  <line x1="1229" y1="712" x2="860" y2="712" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 4"/>
+  <line x1="860" y1="712" x2="860" y2="742" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-mq)"/>
+  <rect x="940" y="695" width="270" height="20" rx="4" fill="#ffffff"/>
+  <text x="1075" y="709" font-size="12" fill="#c2410c" text-anchor="middle">异步通道：Outbox Relay 投递 MQ</text>
+
+  <!-- L3 tracks -->
+  <rect x="40" y="748" width="620" height="118" rx="10" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+  <text x="58" y="776" font-size="14" font-weight="700" fill="#15803d">【3. 数据访问层 Mapper】MyBatis-Plus + XML（只负责 SQL，不写业务判断）</text>
+  <text x="58" y="804" font-size="12.5" fill="#334155">• 每张表只有唯一归属模块的 Mapper 能直接读写，其余模块走 Service</text>
+  <text x="58" y="828" font-size="12.5" fill="#334155">• 数据库兜底防错：条件 UPDATE 防负库存/超量、行锁防超发、唯一索引防重</text>
+  <text x="58" y="852" font-size="12.5" fill="#475569">• 高频查询已建联合索引（如 purchase_order(supplier_id, status)）</text>
+
+  <!-- MQ Broker -->
+  <rect x="700" y="748" width="320" height="118" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.6"/>
+  <text x="716" y="774" font-size="13.5" font-weight="700" fill="#c2410c">RabbitMQ（Docker 单容器）</text>
+  <text x="716" y="797" font-size="12" fill="#334155">交换机：material.topic（持久化）</text>
+  <text x="716" y="819" font-size="12" fill="#334155">队列：q.stock.alert</text>
+  <text x="716" y="840" font-size="12" fill="#334155">队列：q.biz.projection</text>
+  <text x="716" y="859" font-size="11.5" fill="#9a3412">死信兜底：material.dlx → q.dlq</text>
+
+  <line x1="1020" y1="807" x2="1050" y2="807" stroke="#ea580c" stroke-width="1.8" marker-end="url(#arr-mq)"/>
+  <text x="1035" y="797" font-size="11" fill="#c2410c" text-anchor="middle">消费</text>
+
+  <!-- Worker process -->
+  <rect x="1056" y="748" width="344" height="118" rx="10" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <text x="1072" y="774" font-size="13.5" font-weight="700" fill="#c2410c">Worker 消费进程（独立进程，端口 8081）</text>
+  <text x="1072" y="797" font-size="12" fill="#334155">同一 jar 包：--app.role=worker 启动</text>
+  <text x="1072" y="819" font-size="12" fill="#334155">Web 进程（8080）：--app.role=web</text>
+  <text x="1072" y="841" font-size="11.5" fill="#9a3412">两进程间无 Java 方法调用，全靠 MQ 传递</text>
+  <text x="1072" y="859" font-size="11.5" fill="#9a3412">Web 与 Relay 在同一 8080 进程内</text>
+
+  <!-- Arrows to storage -->
+  <line x1="350" y1="866" x2="350" y2="906" stroke="#334155" stroke-width="1.8" marker-end="url(#arr-solid)"/>
+  <line x1="1228" y1="866" x2="1228" y2="906" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arr-mq)"/>
+  <rect x="1030" y="878" width="380" height="20" rx="4" fill="#ffffff"/>
+  <text x="1220" y="892" font-size="12" fill="#c2410c" text-anchor="middle">Worker 消费结果仍调 Service → Mapper 落库</text>
+
+  <!-- L4 Storage -->
+  <rect x="40" y="910" width="1360" height="122" rx="10" fill="#f8fafc" stroke="#334155" stroke-width="1.6"/>
+  <text x="58" y="933" font-size="14" font-weight="700" fill="#1e293b">【数据存储与文件层】全部强一致数据集中在一个 MySQL 8 库中（本地事务即可保证 ACID，无需分布式事务框架 Seata）</text>
+
+  <rect x="56" y="946" width="520" height="68" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="316" y="973" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">MySQL 8（20 张表，utf8mb4 / InnoDB）</text>
+  <text x="316" y="996" font-size="12" fill="#475569" text-anchor="middle">业务表 + mq_outbox 同一本地事务写入；binlog 支撑备份恢复</text>
+
+  <rect x="596" y="946" width="390" height="68" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="791" y="973" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">本地磁盘目录 data/exports/</text>
+  <text x="791" y="996" font-size="12" fill="#475569" text-anchor="middle">存放脱敏导出 Excel（替代 MinIO 对象存储）</text>
+
+  <rect x="1006" y="946" width="376" height="68" rx="6" fill="#ffffff" stroke="#94a3b8"/>
+  <text x="1194" y="973" font-size="13.5" font-weight="700" fill="#0f172a" text-anchor="middle">Caffeine 本地缓存（JVM 内存）</text>
+  <text x="1194" y="996" font-size="12" fill="#475569" text-anchor="middle">缓存物料字典 / 登录失败计数（替代 Redis）</text>
+
+  <text x="40" y="1060" font-size="12.5" fill="#475569">图例：实线箭头 = 同步调用（强一致事务）　｜　橙色虚线 = MQ 异步事件流（最终一致）　｜　橙色虚线外框 = 独立进程边界（跨进程只靠 RabbitMQ 与 MySQL 通信）</text>
+</svg>

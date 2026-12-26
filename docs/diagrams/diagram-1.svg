@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 680 562" width="680" height="562" role="img">
+  <title>供应链需求预测与物料协同平台分层架构</title>
+  <desc>展示接入与访问控制层、六个领域微服务、消息与算法支撑层以及数据存储与可观测运维层。</desc>
+  <style>
+
+:root {
+  --background: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0f172a;
+  --muted: #f1f5f9;
+  --muted-foreground: #475569;
+  --foreground: #0f172a;
+  --secondary: #f1f5f9;
+  --secondary-foreground: #0f172a;
+  --border: #cbd5e1;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-xl: 16px;
+  --viz-series-1: #3b82f6;
+  --viz-series-2: #14b8a6;
+  --viz-series-3: #f97316;
+  --viz-series-4: #8b5cf6;
+  --viz-series-5: #ec4899;
+  --viz-series-6: #f59e0b;
+  --viz-series-7: #22c55e;
+  --viz-series-8: #ef4444;
+  --viz-series-9: #64748b;
+  --status-info: #2563eb;
+  --status-info-surface: #eff6ff;
+  --status-success: #16a34a;
+  --status-success-surface: #f0fdf4;
+  --status-warning: #d97706;
+  --status-warning-surface: #fffbeb;
+  --status-danger: #dc2626;
+  --status-danger-surface: #fef2f2;
+}
+.c-blue { --node-bg: #eff6ff; --node-border: #93c5fd; --node-text: #1e3a8a; --node-text-sub: #1d4ed8; }
+.c-teal { --node-bg: #f0fdfa; --node-border: #5eead4; --node-text: #134e4a; --node-text-sub: #0f766e; }
+.c-coral { --node-bg: #fff7ed; --node-border: #fdba74; --node-text: #7c2d12; --node-text-sub: #c2410c; }
+.c-purple { --node-bg: #f5f3ff; --node-border: #c4b5fd; --node-text: #4c1d95; --node-text-sub: #6d28d9; }
+.c-pink { --node-bg: #fdf2f8; --node-border: #f9a8d4; --node-text: #831843; --node-text-sub: #be185d; }
+.c-amber { --node-bg: #fffbeb; --node-border: #fcd34d; --node-text: #78350f; --node-text-sub: #b45309; }
+.c-green { --node-bg: #f0fdf4; --node-border: #86efac; --node-text: #14532d; --node-text-sub: #15803d; }
+.c-red { --node-bg: #fef2f2; --node-border: #fca5a5; --node-text: #7f1d1d; --node-text-sub: #b91c1c; }
+.c-gray { --node-bg: #f8fafc; --node-border: #cbd5e1; --node-text: #1e293b; --node-text-sub: #475569; }
+body { font-family: var(--font-sans); margin: 24px; background: #f8fafc; color: var(--foreground); line-height: 1.6; }
+.wrap { max-width: 960px; margin: 0 auto; background: var(--card); color: var(--card-foreground); padding: 24px 28px; border-radius: 12px; border: 1px solid #e2e8f0; }
+h1 { font-size: 18px; font-weight: 600; margin: 0 0 18px; color: var(--foreground); }
+svg { font-family: var(--font-sans); fill: var(--foreground); display: block; }
+.th { font-family: var(--font-sans); font-size: 14px; font-weight: 500; }
+.ts { font-family: var(--font-sans); font-size: 12px; font-weight: 400; }
+.box { fill: var(--card); stroke: var(--border); stroke-width: 0.5px; }
+.arr { stroke: var(--muted-foreground); stroke-width: 1.5px; fill: none; marker-end: url(#arrowhead); }
+.leader { stroke: var(--muted-foreground); stroke-width: 0.5px; stroke-dasharray: 3 3; fill: none; }
+
+</style>
+  <defs>
+    <marker id="arrowhead" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="40" y="40" width="600" height="502" rx="22" fill="var(--card)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="th" x="58" y="62" fill="var(--foreground)" dominant-baseline="central">供应链需求预测与物料协同平台 · 分层架构</text>
+
+  <rect x="52" y="74" width="576" height="80" rx="12" fill="var(--muted)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="ts" x="64" y="92" fill="var(--muted-foreground)" dominant-baseline="central">接入与访问控制层（计划员 / 采购员 / 供应商三类工作台）</text>
+  <g class="c-blue">
+    <rect x="72" y="102" width="125" height="42" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="134.5" y="123" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">Web 计划端</text>
+    <rect x="209" y="102" width="125" height="42" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="271.5" y="123" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">供应商门户</text>
+    <rect x="346" y="102" width="125" height="42" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="408.5" y="123" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">网关认证鉴权</text>
+    <rect x="483" y="102" width="125" height="42" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="545.5" y="123" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">统一脱敏切面</text>
+  </g>
+
+  <line class="arr" x1="340" y1="154" x2="340" y2="172"/>
+
+  <rect x="52" y="174" width="576" height="152" rx="12" fill="var(--muted)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="ts" x="64" y="192" fill="var(--muted-foreground)" dominant-baseline="central">领域微服务层（按业务域拆分，数据库逻辑隔离、独立 Schema）</text>
+  <g class="c-blue">
+    <rect x="72" y="200" width="172" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="158" y="218" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">主数据与预测服务</text>
+    <text class="ts" x="158" y="238" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">物料 · BOM · 需求预测</text>
+    <rect x="254" y="200" width="172" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="340" y="218" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">需求与评审服务</text>
+    <text class="ts" x="340" y="238" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">申请 · 审批 · 净需求</text>
+    <rect x="436" y="200" width="172" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="522" y="218" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">采购协同服务</text>
+    <text class="ts" x="522" y="238" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">下单 · 确认 · 订单变更</text>
+    <rect x="72" y="264" width="172" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="158" y="282" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">库存与预警服务</text>
+    <text class="ts" x="158" y="302" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">库存台账 · 缺料预警</text>
+    <rect x="254" y="264" width="172" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="340" y="282" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">交付跟踪服务</text>
+    <text class="ts" x="340" y="302" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">发货通知 · 到货签收</text>
+    <rect x="436" y="264" width="172" height="56" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="522" y="282" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">审计与导出服务</text>
+    <text class="ts" x="522" y="302" text-anchor="middle" dominant-baseline="central" fill="var(--node-text-sub)">脱敏导出 · 审计留痕</text>
+  </g>
+
+  <line class="arr" x1="340" y1="326" x2="340" y2="344"/>
+
+  <rect x="52" y="346" width="576" height="80" rx="12" fill="var(--muted)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="ts" x="64" y="364" fill="var(--muted-foreground)" dominant-baseline="central">消息、算法与调度支撑</text>
+  <g class="c-teal">
+    <rect x="72" y="372" width="125" height="40" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="134.5" y="392" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">RocketMQ</text>
+    <rect x="209" y="372" width="125" height="40" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="271.5" y="392" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">预测引擎服务</text>
+    <rect x="346" y="372" width="125" height="40" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="408.5" y="392" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">Redis 缓存锁</text>
+    <rect x="483" y="372" width="125" height="40" rx="8" fill="var(--node-bg)" stroke="var(--node-border)" stroke-width="0.5"/>
+    <text class="th" x="545.5" y="392" text-anchor="middle" dominant-baseline="central" fill="var(--node-text)">定时对账调度</text>
+  </g>
+
+  <line class="arr" x1="340" y1="426" x2="340" y2="444"/>
+
+  <rect x="52" y="446" width="576" height="80" rx="12" fill="var(--muted)" stroke="var(--border)" stroke-width="0.5"/>
+  <text class="ts" x="64" y="464" fill="var(--muted-foreground)" dominant-baseline="central">数据存储与可观测运维</text>
+  <rect class="box" x="72" y="472" width="125" height="40" rx="8"/>
+  <text class="th" x="134.5" y="492" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">MySQL 业务库</text>
+  <rect class="box" x="209" y="472" width="125" height="40" rx="8"/>
+  <text class="th" x="271.5" y="492" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">Outbox 消息表</text>
+  <rect class="box" x="346" y="472" width="125" height="40" rx="8"/>
+  <text class="th" x="408.5" y="492" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">MinIO 文件库</text>
+  <rect class="box" x="483" y="472" width="125" height="40" rx="8"/>
+  <text class="th" x="545.5" y="492" text-anchor="middle" dominant-baseline="central" fill="var(--foreground)">监控告警栈</text>
+</svg>

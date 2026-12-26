@@ -1,0 +1,89 @@
+# =============================================================================
+# 供应链平台微服务 · 中间件一键启动编排（仅启动 MySQL 8 / Nacos 2.3.2 / RocketMQ 4.9.6）
+# Java 微服务（Gateway + 4 个业务服务）请在 IDEA 中启动，Python ML 服务用 uvicorn 启动，方便断点调试。
+#
+# 使用方法（先启动 Docker Desktop 等待鲸鱼图标变绿）：
+#   cd deploy
+#   docker compose up -d
+# 查看状态：
+#   docker compose ps
+# 停止（保留数据）：docker compose down
+# =============================================================================
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sc-mysql8
+    restart: unless-stopped
+    ports:
+      - "3307:3306"   # 宿主机 3307 映射到容器 3306（避开本机 Windows 服务已占用的 3306）
+    environment:
+      MYSQL_ROOT_PASSWORD: "root123456"
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+      - --default-time-zone=+08:00
+      - --server-id=1
+      - --log-bin=mysql-bin
+      - --binlog-expire-logs-seconds=604800
+    volumes:
+      - mysql-data:/var/lib/mysql
+      # 首次初始化 MySQL 数据卷时自动执行本项目的 4 库建表脚本（含 4 个 database 与全部 26 张表）
+      - ../database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-proot123456"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: sc-nacos
+    restart: unless-stopped
+    ports:
+      - "8848:8848"   # Nacos 控制台与 OpenAPI（访问 http://localhost:8848/nacos ，账号密码 nacos/nacos）
+      - "9848:9848"   # Nacos 2.x 客户端 gRPC 通信端口（漏映射此端口会导致 Java 服务注册失败！）
+    environment:
+      MODE: "standalone"               # 单机模式（内嵌 Derby 存储配置，不需要额外 MySQL 表）
+      SPRING_DATASOURCE_PLATFORM: "derby"
+      NACOS_AUTH_ENABLE: "false"       # 仅本机内网开发关闭鉴权；若外网部署必须改 true 并配置 NACOS_AUTH_TOKEN
+      JVM_XMS: "256m"
+      JVM_XMX: "512m"
+      JVM_XMN: "128m"
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  rmqnamesrv:
+    image: apache/rocketmq:4.9.6
+    container_name: sc-rmq-namesrv
+    restart: unless-stopped
+    ports:
+      - "9876:9876"
+    environment:
+      # RocketMQ 默认启动参数对内存需求很大，开发机强制限制为 256~512MB，避免电脑卡死
+      JAVA_OPT_EXT: "-Xms256m -Xmx512m -Xmn128m"
+    command: sh mqnamesrv
+
+  rmqbroker:
+    image: apache/rocketmq:4.9.6
+    container_name: sc-rmq-broker
+    restart: unless-stopped
+    ports:
+      - "10909:10909"   # VIP 快速通道端口（默认映射避免客户端使用 VIP 通道连不上）
+      - "10911:10911"   # 主通信端口
+      - "10912:10912"   # 主从同步端口
+    environment:
+      NAMESRV_ADDR: "rmqnamesrv:9876"
+      JAVA_OPT_EXT: "-Xms256m -Xmx512m -Xmn128m"
+    volumes:
+      - ./rocketmq/broker.conf:/home/rocketmq/rocketmq-4.9.6/conf/broker.conf:ro
+      - rmq-store:/home/rocketmq/store
+    command: sh mqbroker -c /home/rocketmq/rocketmq-4.9.6/conf/broker.conf
+    depends_on:
+      - rmqnamesrv
+
+volumes:
+  mysql-data:
+  rmq-store:
