@@ -35,6 +35,19 @@ python tests/e2e/smoke_test.py
 | **ML 预测微服务** | `forecast-service/` | FastAPI + LightGBM + Holt-Winters（实验平均 WAPE 9.91%），与 `demand-service` 完成在线预测、强制重训、宕机降级、熔断与恢复全流程联调 |
 | **Vue 3 正式前端工程** | `frontend/`（`src/views/` 14 个业务视图） | 已 `vite build` 构建成功；14 张高清实机截图位于 **`docs/screenshots/frontend/`**（可直接贴进论文“系统实现”章节） |
 | **一键运维与自动化测试** | `tools/local_runtime.py`<br>`tests/e2e/smoke_test.py`<br>`deploy/broker-local.conf` | 便携中间件（MySQL 独立实例 3307、Nacos 8848、RocketMQ 9876/10911）+ 微服务 + 前端全生命周期管理与回归测试脚本 |
+| **正式设计 / 接口 / 部署手册（Word + PDF）** | `docs/` 下编号 **SCDF-SDD-001**、**SCDF-API-001**、**SCDF-SDM-001** 的 `.docx` / `.pdf`（明细见下方专节） | 按工程正式文档规范排版（封面、文档信息与修订记录、自动目录、页眉页脚与连续页码），内容 100% 对照本仓库真实源码、DDL、接口扫描与实测记录重制 |
+
+### 正式工程文档专节（Word / PDF 排版版）
+
+以下三份文档基于本仓库当前真实代码与配置重制，可直接用于毕业设计附件、归档或打印：
+
+| 文档编号 | 文档名称 | Word 源文件 | PDF 阅读版 | 核心内容 |
+|---|---|---|---|---|
+| SCDF-SDD-001 | **系统设计文档** | [`.docx`](docs/企业供应链需求预测与物料协同平台系统设计文档（SCDF-SDD-001）.docx) | [`.pdf`](docs/企业供应链需求预测与物料协同平台系统设计文档（SCDF-SDD-001）.pdf) | 10 章 + 附录 A/B/C：Spring Cloud 微服务总体架构、4 业务服务 + ML 服务划分与职责边界、端到端业务流程与状态机、4 库 26 表全字段数据字典与 E-R 图、MQ Outbox 最终一致性/双层幂等/延迟催办、非功能与安全脱敏设计、55 个对外端点互斥分组汇总、42 条 `BR-*` 业务规则追溯矩阵、6 个演示账号、12 张架构/流程/实机截图插图 |
+| SCDF-API-001 | **接口设计文档** | [`.docx`](docs/企业供应链需求预测与物料协同平台接口设计文档（SCDF-API-001）.docx) | [`.pdf`](docs/企业供应链需求预测与物料协同平台接口设计文档（SCDF-API-001）.pdf) | 8 章 + 附录 A/B：统一网关 `:8080` 与 `/api` 规范、`Result{code,message,data}` 与错误码、JWT + `@RequireRole` 鉴权矩阵、`PriceMaskUtil` 价格脱敏矩阵、**全量 55 个对外端点唯一编号清单**（15 个域前缀）、20 个核心接口逐字段参数表与请求/响应 JSON 样例、内部 `/internal/**` Feign 接口与 ML `/predict` `/train` `/health` 契约、RocketMQ Topic/Tag/消费组/Outbox 消息体与幂等契约 |
+| SCDF-SDM-001 | **系统部署手册** | [`.docx`](docs/企业供应链需求预测与物料协同平台系统部署手册（SCDF-SDM-001）.docx) | [`.pdf`](docs/企业供应链需求预测与物料协同平台系统部署手册（SCDF-SDM-001）.pdf) | 前言 + 10 章 + 附录 A～E：11 个受管组件清单与全端口矩阵、原生便携一键部署（`tools/local_runtime.py`）与 Docker Compose 双方案、Nacos 5 份配置与**真实热刷新边界**（仅 `PurchaseProps` 支持 `@RefreshScope`）、Maven/前端/ML `.venv` 构建、绿色低碳运行与能耗采样脚本、S06 全量+binlog PITR 备份恢复演练、12 类真实故障排查表、4 大递进故障注入剧本与运维记录表模板 |
+
+配套高清架构、业务流程、MQ 可靠性、部署拓扑与 API 请求生命周期插图源文件位于 `docs/diagrams/formal/`（PNG）。
 
 ### 实机验证核心数字摘要
 
